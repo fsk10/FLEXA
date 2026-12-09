@@ -1,0 +1,413 @@
+// main/db.js
+const fs = require("fs");
+const path = require("path");
+const Database = require("better-sqlite3");
+const { app } = require("electron");
+const { migrate, SCHEMA_VERSION } = require("./migrations");
+const log = require("./log");
+const appConfig = require("./appConfig");
+
+const DEFAULTS = appConfig.defaults;
+
+const DB_FILE = "flexa.sqlite";
+const BACKUP_DIR = "backups";
+const BACKUPS_KEPT = 5;
+
+let db;
+
+/**
+ * Returns the absolute path to the SQLite DB in the per-user Electron data folder.
+ */
+function getDbPath() {
+  const userDataDir = app.getPath("userData");
+  return path.join(userDataDir, DB_FILE);
+}
+
+/**
+ * Copies the database into userData/backups before a schema upgrade and keeps
+ * only the newest BACKUPS_KEPT copies. VACUUM INTO gives a consistent snapshot
+ * of an open connection.
+ */
+function backupBeforeUpgrade(conn, fromVersion) {
+  const dir = path.join(app.getPath("userData"), BACKUP_DIR);
+  fs.mkdirSync(dir, { recursive: true });
+
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  const stamp =
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_` +
+    `${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  const file = path.join(dir, `flexa-schema${fromVersion}-${stamp}.sqlite`);
+  conn.prepare("VACUUM INTO ?").run(file);
+  log.info("db", `säkerhetskopia före uppgradering från schema ${fromVersion}`);
+
+  const old = fs
+    .readdirSync(dir)
+    .filter((f) => /^flexa-schema\d+-.*\.sqlite$/.test(f))
+    .map((f) => ({ f, t: fs.statSync(path.join(dir, f)).mtimeMs }))
+    .sort((a, b) => b.t - a.t)
+    .slice(BACKUPS_KEPT);
+  for (const { f } of old) fs.unlinkSync(path.join(dir, f));
+}
+
+function openDb() {
+  if (db) return db;
+
+  const conn = new Database(getDbPath());
+
+  try {
+    // Make foreign keys work in SQLite
+    conn.pragma("foreign_keys = ON");
+
+    // An existing database on an older schema is backed up before it is changed.
+    // If the backup fails the upgrade does not run.
+    const current = conn.pragma("user_version", { simple: true });
+    if (current > 0 && current < SCHEMA_VERSION) backupBeforeUpgrade(conn, current);
+
+    migrate(conn);
+    seedDefaults(conn);
+    log.info(
+      "db",
+      current === 0 ? `ny databas skapad (schema ${SCHEMA_VERSION})` : `öppnad (schema ${current})`
+    );
+  } catch (err) {
+    log.error("db", "databasen kunde inte öppnas eller uppgraderas", err);
+    conn.close();
+    throw new Error("Databasen kunde inte öppnas eller uppgraderas.", { cause: err });
+  }
+
+  db = conn;
+  return db;
+}
+
+function seedDefaults(dbConn) {
+  const existingCount = dbConn.prepare("SELECT COUNT(*) AS c FROM settings").get().c;
+  const isFirstInstall = existingCount === 0;
+
+  const insert = dbConn.prepare(`
+        INSERT INTO settings(key, value)
+        VALUES (?, ?)
+        ON CONFLICT(key) DO NOTHING
+    `);
+
+  const defaults = appConfig.defaults;
+
+  insert.run("defaults.fulldayStart", JSON.stringify(defaults.fulldayStart));
+  insert.run("defaults.fulldayEnd", JSON.stringify(defaults.fulldayEnd));
+  insert.run("defaults.halfdayStart", JSON.stringify(defaults.halfdayStart));
+  insert.run("defaults.halfdayEnd", JSON.stringify(defaults.halfdayEnd));
+  insert.run("defaults.lunchMinutes", JSON.stringify(defaults.lunchMinutes));
+
+  insert.run("defaults.vacationDaysPerYear", JSON.stringify(defaults.vacationDaysPerYear));
+  insert.run("defaults.workplaceDefault", JSON.stringify(defaults.workplaceDefault));
+  insert.run("defaults.officeTargetPercent", JSON.stringify(defaults.officeTargetPercent));
+
+  insert.run("ui.timePickerMode", JSON.stringify("dropdown")); // "analog" | "dropdown"
+
+  // Opening flex balance (set once at first run, never changed via settings UI)
+  insert.run("balance.openingFlexMinutes", JSON.stringify(0));
+
+  // First-run wizard: mark as done for upgrades, pending for new installs
+  insert.run("app.setupDone", JSON.stringify(!isFirstInstall));
+}
+
+function getSetting(key) {
+  const dbConn = openDb();
+  const row = dbConn.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+  if (!row) return null;
+  return JSON.parse(row.value);
+}
+
+function setSetting(key, value) {
+  const dbConn = openDb();
+  dbConn
+    .prepare(
+      `
+        INSERT INTO settings(key, value)
+        VALUES (?, ?)
+        ON CONFLICT(key) DO UPDATE SET value=excluded.value
+    `
+    )
+    .run(key, JSON.stringify(value));
+}
+
+function getDefaultYearConfig() {
+  return {
+    year: null,
+    fullday_start: DEFAULTS.fulldayStart,
+    fullday_end: DEFAULTS.fulldayEnd,
+    halfday_start: DEFAULTS.halfdayStart,
+    halfday_end: DEFAULTS.halfdayEnd,
+    lunch_minutes: DEFAULTS.lunchMinutes,
+    vacation_days_per_year: DEFAULTS.vacationDaysPerYear,
+    vacation_days_carryover: 0,
+  };
+}
+
+function getYearConfig(year) {
+  const dbConn = openDb();
+  return dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(year) ?? null;
+}
+
+function setYearConfig(year, data) {
+  const dbConn = openDb();
+  dbConn
+    .prepare(
+      `
+        INSERT INTO year_config(
+            year, fullday_start, fullday_end, halfday_start, halfday_end,
+            lunch_minutes, vacation_days_per_year, vacation_days_carryover
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(year) DO UPDATE SET
+            fullday_start          = COALESCE(excluded.fullday_start,          fullday_start),
+            fullday_end            = COALESCE(excluded.fullday_end,            fullday_end),
+            halfday_start          = COALESCE(excluded.halfday_start,          halfday_start),
+            halfday_end            = COALESCE(excluded.halfday_end,            halfday_end),
+            lunch_minutes          = COALESCE(excluded.lunch_minutes,          lunch_minutes),
+            vacation_days_per_year = COALESCE(excluded.vacation_days_per_year, vacation_days_per_year)
+    `
+    )
+    .run(
+      year,
+      data.fullday_start ?? DEFAULTS.fulldayStart,
+      data.fullday_end ?? DEFAULTS.fulldayEnd,
+      data.halfday_start ?? DEFAULTS.halfdayStart,
+      data.halfday_end ?? DEFAULTS.halfdayEnd,
+      data.lunch_minutes ?? DEFAULTS.lunchMinutes,
+      data.vacation_days_per_year ?? DEFAULTS.vacationDaysPerYear,
+      data.vacation_days_carryover ?? 0
+    );
+}
+
+// Only call for the current year. Auto-creates a row with working hours
+// copied from the previous year's config (or app defaults) and calculates
+// the carryover of unused vacation days from year-1.
+function getOrCreateYearConfig(year) {
+  const dbConn = openDb();
+
+  const existing = dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(year);
+  if (existing) return existing;
+
+  const prevYear = year - 1;
+  const prevConfig = dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(prevYear);
+
+  // Copy working hours from previous year (or use defaults)
+  const fulldayStart = prevConfig?.fullday_start ?? DEFAULTS.fulldayStart;
+  const fulldayEnd = prevConfig?.fullday_end ?? DEFAULTS.fulldayEnd;
+  const halfdayStart = prevConfig?.halfday_start ?? DEFAULTS.halfdayStart;
+  const halfdayEnd = prevConfig?.halfday_end ?? DEFAULTS.halfdayEnd;
+  const lunchMinutes = prevConfig?.lunch_minutes ?? DEFAULTS.lunchMinutes;
+
+  // Vacation days per year always starts at the app default for new years
+  const vacationDaysPerYear = DEFAULTS.vacationDaysPerYear;
+
+  // Calculate carryover: unused vacation days from previous year
+  let vacationDaysCarryover = 0;
+  if (prevConfig) {
+    const totalPrev = prevConfig.vacation_days_per_year + prevConfig.vacation_days_carryover;
+    const usedRow = dbConn
+      .prepare(
+        `
+            SELECT COUNT(*) AS cnt FROM pass
+            WHERE type = 'vacation'
+              AND date >= ? AND date <= ?
+        `
+      )
+      .get(`${prevYear}-01-01`, `${prevYear}-12-31`);
+    const usedDays = usedRow?.cnt ?? 0;
+    vacationDaysCarryover = Math.max(0, totalPrev - usedDays);
+  }
+
+  dbConn
+    .prepare(
+      `
+        INSERT INTO year_config(
+            year, fullday_start, fullday_end, halfday_start, halfday_end,
+            lunch_minutes, vacation_days_per_year, vacation_days_carryover
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `
+    )
+    .run(
+      year,
+      fulldayStart,
+      fulldayEnd,
+      halfdayStart,
+      halfdayEnd,
+      lunchMinutes,
+      vacationDaysPerYear,
+      vacationDaysCarryover
+    );
+
+  return dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(year);
+}
+
+function listDayExceptions(year) {
+  const dbConn = openDb();
+  if (year == null) {
+    return dbConn.prepare(`SELECT date, name, type FROM day_exception ORDER BY date ASC`).all();
+  }
+  const y = String(year).padStart(4, "0");
+  return dbConn
+    .prepare(
+      `
+        SELECT date, name, type FROM day_exception
+        WHERE date >= ? AND date < ?
+        ORDER BY date ASC
+    `
+    )
+    .all(`${y}-01-01`, `${Number(y) + 1}-01-01`);
+}
+
+function upsertDayException(date, name, type) {
+  const dbConn = openDb();
+  dbConn
+    .prepare(
+      `
+        INSERT INTO day_exception(date, name, type)
+        VALUES (?, ?, ?)
+        ON CONFLICT(date) DO UPDATE SET name=excluded.name, type=excluded.type
+    `
+    )
+    .run(date, name, type);
+}
+
+function deleteDayException(date) {
+  const dbConn = openDb();
+  dbConn.prepare(`DELETE FROM day_exception WHERE date = ?`).run(date);
+}
+
+// ── Projects ──────────────────────────────────────────────────────────────────
+
+function listAllProjects(dbConn) {
+  return dbConn.prepare("SELECT id, name FROM project ORDER BY name ASC").all();
+}
+
+function getOrCreateProject(dbConn, name) {
+  dbConn.prepare("INSERT OR IGNORE INTO project(name) VALUES (?)").run(name);
+  return dbConn.prepare("SELECT id FROM project WHERE name = ?").get(name).id;
+}
+
+function addProjectToMonth(dbConn, year, month, projId) {
+  const maxOrder = dbConn
+    .prepare(
+      "SELECT COALESCE(MAX(sort_order), -1) AS m FROM month_project WHERE year = ? AND month = ?"
+    )
+    .get(year, month).m;
+  dbConn
+    .prepare(
+      "INSERT OR IGNORE INTO month_project(year, month, project_id, sort_order) VALUES (?, ?, ?, ?)"
+    )
+    .run(year, month, projId, maxOrder + 1);
+}
+
+function removeProjectFromMonth(dbConn, year, month, projId) {
+  const yyyy = String(year).padStart(4, "0");
+  const mm = String(month).padStart(2, "0");
+  dbConn.transaction(() => {
+    dbConn
+      .prepare("DELETE FROM activity_entry WHERE project_id = ? AND date LIKE ?")
+      .run(projId, `${yyyy}-${mm}-%`);
+    dbConn
+      .prepare("DELETE FROM month_project WHERE year = ? AND month = ? AND project_id = ?")
+      .run(year, month, projId);
+  })();
+}
+
+function listMonthProjects(dbConn, year, month) {
+  return dbConn
+    .prepare(
+      `SELECT mp.project_id AS id, p.name, mp.sort_order
+       FROM month_project mp
+       JOIN project p ON p.id = mp.project_id
+       WHERE mp.year = ? AND mp.month = ?
+       ORDER BY mp.sort_order ASC, p.name ASC`
+    )
+    .all(year, month);
+}
+
+function copyPrevMonthProjects(dbConn, year, month) {
+  const prevMonth = month === 1 ? 12 : month - 1;
+  const prevYear = month === 1 ? year - 1 : year;
+
+  const prevProjects = dbConn
+    .prepare(
+      "SELECT project_id FROM month_project WHERE year = ? AND month = ? ORDER BY sort_order ASC"
+    )
+    .all(prevYear, prevMonth);
+
+  if (prevProjects.length === 0) return;
+
+  const maxOrder = dbConn
+    .prepare(
+      "SELECT COALESCE(MAX(sort_order), -1) AS m FROM month_project WHERE year = ? AND month = ?"
+    )
+    .get(year, month).m;
+
+  const insert = dbConn.prepare(
+    "INSERT OR IGNORE INTO month_project(year, month, project_id, sort_order) VALUES (?, ?, ?, ?)"
+  );
+
+  dbConn.transaction(() => {
+    prevProjects.forEach((p, idx) => {
+      insert.run(year, month, p.project_id, maxOrder + 1 + idx);
+    });
+  })();
+}
+
+function listActivityEntries(dbConn, year) {
+  const yyyy = String(year).padStart(4, "0");
+  return dbConn
+    .prepare(
+      `SELECT ae.date, ae.project_id, ae.minutes, p.name
+       FROM activity_entry ae
+       JOIN project p ON p.id = ae.project_id
+       WHERE ae.date >= ? AND ae.date < ?
+       ORDER BY ae.date ASC`
+    )
+    .all(`${yyyy}-01-01`, `${year + 1}-01-01`);
+}
+
+function setActivity(dbConn, date, projectId, minutes) {
+  if (!minutes || minutes <= 0) {
+    dbConn
+      .prepare("DELETE FROM activity_entry WHERE date = ? AND project_id = ?")
+      .run(date, projectId);
+  } else {
+    dbConn
+      .prepare(
+        `INSERT INTO activity_entry(date, project_id, minutes)
+         VALUES (?, ?, ?)
+         ON CONFLICT(date, project_id) DO UPDATE SET minutes = excluded.minutes`
+      )
+      .run(date, projectId, minutes);
+  }
+}
+
+function renameProject(dbConn, projectId, newName) {
+  dbConn.prepare("UPDATE project SET name = ? WHERE id = ?").run(String(newName).trim(), projectId);
+}
+
+module.exports = {
+  openDb,
+  getDbPath,
+  getSetting,
+  setSetting,
+  getYearConfig,
+  setYearConfig,
+  getOrCreateYearConfig,
+  getDefaultYearConfig,
+  listDayExceptions,
+  upsertDayException,
+  deleteDayException,
+  listAllProjects,
+  getOrCreateProject,
+  addProjectToMonth,
+  removeProjectFromMonth,
+  listMonthProjects,
+  copyPrevMonthProjects,
+  listActivityEntries,
+  setActivity,
+  renameProject,
+};

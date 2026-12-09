@@ -1,0 +1,104 @@
+{
+  "name": "flexa",
+  "productName": "FLEXA",
+  "version": "1.0.0",
+  "description": "FLEXA: tidsregistrering och flexsaldo",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "eslint main.js main/ preload/ scripts/ test/ renderer/renderer.js renderer/periods.js renderer/news.js",
+    "lint:fix": "eslint --fix main.js main/ preload/ scripts/ test/ renderer/renderer.js renderer/periods.js renderer/news.js",
+    "format": "prettier --write main.js main/ preload/ scripts/ test/ renderer/renderer.js renderer/periods.js renderer/news.js",
+    "format:check": "prettier --check main.js main/ preload/ scripts/ test/ renderer/renderer.js renderer/periods.js renderer/news.js",
+    "dist": "electron-builder --win && node scripts/checksums.js",
+    "postinstall": "electron-builder install-app-deps",
+    "installer-images": "electron scripts/installer-images.js"
+  },
+  "build": {
+    "appId": "se.fsk10.flexa",
+    "productName": "FLEXA",
+    "files": [
+      "main.js",
+      "main/**/*",
+      "preload/**/*",
+      "renderer/**/*",
+      "package.json",
+      "LICENSE",
+      "!node_modules/better-sqlite3/{deps,src}/**",
+      "!node_modules/better-sqlite3/prebuilds/!(win32-x64.node)"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "renderer/assets/logo.png",
+      "artifactName": "FLEXA-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "include": "installer/installer.nsh",
+      "installerLanguages": [
+        "sv_SE"
+      ],
+      "language": "1053",
+      "artifactName": "FLEXA-Setup-${version}.${ext}",
+      "installerSidebar": "installer/sidebar.bmp",
+      "uninstallerSidebar": "installer/sidebar.bmp",
+      "installerHeader": "installer/header.bmp"
+    },
+    "publish": null,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false
+    },
+    "electronLanguages": [
+      "sv",
+      "en-US"
+    ]
+  },
+  "keywords": [
+    "tidsregistrering",
+    "flextid",
+    "flex",
+    "electron"
+  ],
+  "author": "Peter Hedman",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/fsk10/FLEXA#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fsk10/FLEXA.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fsk10/FLEXA/issues"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.9.10"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "chart.js": "^4.6.2",
+    "timepicker-ui": "^4.7.0"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.4"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+todo.txt
+.planning/
+tasks/
+
+# Local editor and assistant settings
+.claude/

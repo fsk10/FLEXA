@@ -1,0 +1,12 @@
+# Keep LF in the working tree on every platform. Without this Git checks files
+# out with CRLF on Windows, and Prettier — which expects LF — then reports every
+# untouched file as badly formatted, which blocks the pre-commit hook.
+* text=auto eol=lf
+
+# Binary assets must never be line-ending converted
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.woff2 binary
+*.avi   binary
+*.sqlite binary

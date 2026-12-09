@@ -1,0 +1,3209 @@
+{
+  "type": "full",
+  "exported": "2026-01-01T00:00:00.000Z",
+  "holidays": [
+    {
+      "date": "2026-01-01",
+      "name": "Nyårsdagen",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-01-05",
+      "name": "Trettondagsafton",
+      "type": "halfday"
+    },
+    {
+      "date": "2026-01-06",
+      "name": "Trettondedag jul",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-04-02",
+      "name": "Skärtorsdag",
+      "type": "halfday"
+    },
+    {
+      "date": "2026-04-03",
+      "name": "Långfredagen",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-04-04",
+      "name": "Påskafton",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-04-05",
+      "name": "Påskdagen",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-04-06",
+      "name": "Annandag påsk",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-04-30",
+      "name": "Valborgsmässoafton",
+      "type": "halfday"
+    },
+    {
+      "date": "2026-05-01",
+      "name": "Första maj",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-05-14",
+      "name": "Kristi himmelsfärdsdag",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-05-15",
+      "name": "Fredag efter Kristi himmelsfärdsdag",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-06-06",
+      "name": "Nationaldagen",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-06-18",
+      "name": "Torsdagen före midsommarafton",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-06-19",
+      "name": "Midsommarafton",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-06-20",
+      "name": "Midsommardagen",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-10-30",
+      "name": "Dagen före Alla helgons dag",
+      "type": "halfday"
+    },
+    {
+      "date": "2026-10-31",
+      "name": "Alla helgons dag",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-12-24",
+      "name": "Julafton",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Juldagen",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-12-26",
+      "name": "Annandag jul",
+      "type": "holiday"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "Nyårsafton",
+      "type": "holiday"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-01-02",
+      "workplace": "office",
+      "note": "Första dagen efter julledigheten"
+    },
+    {
+      "date": "2026-01-05",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-01-07",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-01-08",
+      "workplace": "office",
+      "note": "Lång dag – plusflex"
+    },
+    {
+      "date": "2026-01-09",
+      "workplace": "remote",
+      "note": "Sen start – minusflex"
+    },
+    {
+      "date": "2026-01-12",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-01-13",
+      "workplace": "office",
+      "note": "Lunch-pass registrerat separat"
+    },
+    {
+      "date": "2026-01-14",
+      "workplace": "office",
+      "note": "Sjuk"
+    },
+    {
+      "date": "2026-01-15",
+      "workplace": "office",
+      "note": "Sjuk dag 2"
+    },
+    {
+      "date": "2026-01-16",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-01-19",
+      "workplace": "office",
+      "note": "VAB"
+    },
+    {
+      "date": "2026-01-20",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-01-21",
+      "workplace": "office",
+      "note": "Övertid kväll"
+    },
+    {
+      "date": "2026-01-22",
+      "workplace": "remote",
+      "note": "Tidig start – plusflex"
+    },
+    {
+      "date": "2026-01-23",
+      "workplace": "office",
+      "note": "Sprint-avslutning"
+    },
+    {
+      "date": "2026-01-26",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-01-27",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-01-28",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-01-29",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-01-30",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-02-02",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-02-03",
+      "workplace": "remote",
+      "note": "Plusflex – lång dag"
+    },
+    {
+      "date": "2026-02-04",
+      "workplace": "office",
+      "note": "Workshop med kund"
+    },
+    {
+      "date": "2026-02-05",
+      "workplace": "office",
+      "note": "Flextid uttagen"
+    },
+    {
+      "date": "2026-02-06",
+      "workplace": "office",
+      "note": "Flextid uttagen"
+    },
+    {
+      "date": "2026-02-09",
+      "workplace": "office",
+      "note": "Föräldraledig v1"
+    },
+    {
+      "date": "2026-02-10",
+      "workplace": "office",
+      "note": "Föräldraledig v1"
+    },
+    {
+      "date": "2026-02-11",
+      "workplace": "office",
+      "note": "Föräldraledig v1"
+    },
+    {
+      "date": "2026-02-12",
+      "workplace": "office",
+      "note": "Föräldraledig v1"
+    },
+    {
+      "date": "2026-02-13",
+      "workplace": "office",
+      "note": "Föräldraledig v1"
+    },
+    {
+      "date": "2026-02-16",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-02-17",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-02-18",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-02-19",
+      "workplace": "remote",
+      "note": "Tidig sluttid – minusflex"
+    },
+    {
+      "date": "2026-02-20",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-02-23",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-02-24",
+      "workplace": "office",
+      "note": "VAB"
+    },
+    {
+      "date": "2026-02-25",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-02-26",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-02-27",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-02-28",
+      "workplace": "remote",
+      "note": "Helgarbete lördag – akut produktionsproblem"
+    },
+    {
+      "date": "2026-03-02",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-03-03",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-03-04",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-03-05",
+      "workplace": "office",
+      "note": "Övertid – release-förberedelse"
+    },
+    {
+      "date": "2026-03-06",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-03-09",
+      "workplace": "office",
+      "note": "Sen start – minusflex"
+    },
+    {
+      "date": "2026-03-10",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-03-11",
+      "workplace": "office",
+      "note": "Sjuk"
+    },
+    {
+      "date": "2026-03-12",
+      "workplace": "office",
+      "note": "Sjuk dag 2"
+    },
+    {
+      "date": "2026-03-13",
+      "workplace": "office",
+      "note": "Sjuk dag 3"
+    },
+    {
+      "date": "2026-03-16",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-03-17",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-03-18",
+      "workplace": "office",
+      "note": "Läkarbesök, gick tidigare"
+    },
+    {
+      "date": "2026-03-19",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-03-20",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-03-23",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-03-24",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-03-25",
+      "workplace": "office",
+      "note": "Plusflex"
+    },
+    {
+      "date": "2026-03-26",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-03-27",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-03-30",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-03-31",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-04-01",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-04-02",
+      "workplace": "remote",
+      "note": "Sista dagen innan påskledigheten"
+    },
+    {
+      "date": "2026-04-07",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-04-08",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-04-09",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-04-10",
+      "workplace": "office",
+      "note": "Klämd dag – flextid uttagen"
+    },
+    {
+      "date": "2026-04-13",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-04-14",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-04-15",
+      "workplace": "office",
+      "note": "Kvartalsmöte"
+    },
+    {
+      "date": "2026-04-16",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-04-17",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-04-20",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-04-21",
+      "workplace": "office",
+      "note": "Lång dag – plusflex"
+    },
+    {
+      "date": "2026-04-22",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-04-23",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-04-24",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-04-27",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-04-28",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-04-29",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-04-30",
+      "workplace": "office",
+      "note": "Valborgsafton – halvdag"
+    },
+    {
+      "date": "2026-05-04",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-05",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-05-06",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-07",
+      "workplace": "remote",
+      "note": "Plusflex"
+    },
+    {
+      "date": "2026-05-08",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-11",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-05-12",
+      "workplace": "office",
+      "note": "Delårsbokslut"
+    },
+    {
+      "date": "2026-05-13",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-05-18",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-19",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-05-20",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-21",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-05-22",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-25",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-05-26",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-27",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-05-28",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-05-29",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-06-01",
+      "workplace": "office",
+      "note": "Plusflex – samlar ihop inför semester"
+    },
+    {
+      "date": "2026-06-02",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-06-03",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-06-04",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-06-05",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-06-08",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-06-09",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-06-10",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-06-11",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-06-12",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-06-15",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-16",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-17",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-22",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-23",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-24",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-25",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-26",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-29",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-06-30",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-01",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-02",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-03",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-06",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-07",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-08",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-09",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-10",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-07-13",
+      "workplace": "office",
+      "note": "Tillbaka från semester!"
+    },
+    {
+      "date": "2026-07-14",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-07-15",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-07-16",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-07-17",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-07-20",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-07-21",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-07-22",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-07-23",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-07-24",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-07-27",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-07-28",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-07-29",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-07-30",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-07-31",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-03",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-04",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-08-05",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-06",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-08-07",
+      "workplace": "office",
+      "note": "Teambuilding-lunch"
+    },
+    {
+      "date": "2026-08-10",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-08-11",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-12",
+      "workplace": "remote",
+      "note": "Plusflex"
+    },
+    {
+      "date": "2026-08-13",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-14",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-08-17",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-18",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-08-19",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-20",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-08-21",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-08-24",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-08-25",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-08-26",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-08-27",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-08-28",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-08-31",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-09-01",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-09-02",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-09-03",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-09-04",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-09-07",
+      "workplace": "office",
+      "note": "Höst-kickoff"
+    },
+    {
+      "date": "2026-09-08",
+      "workplace": "remote",
+      "note": "Intensiv dag – plusflex"
+    },
+    {
+      "date": "2026-09-09",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-09-10",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-09-11",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-09-14",
+      "workplace": "office",
+      "note": "VAB"
+    },
+    {
+      "date": "2026-09-15",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-09-16",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-09-17",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-09-18",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-09-21",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-09-22",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-09-23",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-09-24",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-09-25",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-09-28",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-09-29",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-09-30",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-10-01",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-10-02",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-10-05",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-10-06",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-10-07",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-10-08",
+      "workplace": "office",
+      "note": "Övertid – kritisk leverans"
+    },
+    {
+      "date": "2026-10-09",
+      "workplace": "remote",
+      "note": "Sista dagen i gamla projektet"
+    },
+    {
+      "date": "2026-10-12",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-10-13",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-10-14",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-10-15",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-10-16",
+      "workplace": "office",
+      "note": "Flextid uttagen"
+    },
+    {
+      "date": "2026-10-19",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-10-20",
+      "workplace": "office",
+      "note": "Sjuk"
+    },
+    {
+      "date": "2026-10-21",
+      "workplace": "office",
+      "note": "Sjuk dag 2"
+    },
+    {
+      "date": "2026-10-22",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-10-23",
+      "workplace": "remote",
+      "note": "Minusflex – sen start"
+    },
+    {
+      "date": "2026-10-26",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-10-27",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-10-28",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-10-29",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-10-30",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-11-02",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-11-03",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-11-04",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-11-05",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-11-06",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-11-09",
+      "workplace": "remote",
+      "note": "Plusflex"
+    },
+    {
+      "date": "2026-11-10",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-11-11",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-11-12",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-11-13",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-11-16",
+      "workplace": "office",
+      "note": "VAB dag 1"
+    },
+    {
+      "date": "2026-11-17",
+      "workplace": "office",
+      "note": "VAB dag 2"
+    },
+    {
+      "date": "2026-11-18",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-11-19",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-11-20",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-11-23",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-11-24",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-11-25",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-11-26",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-11-27",
+      "workplace": "remote",
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "workplace": "office",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-12-02",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-12-03",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-12-04",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-12-07",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-12-08",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-12-09",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-12-10",
+      "workplace": "remote",
+      "note": "Sista sprint-dagen"
+    },
+    {
+      "date": "2026-12-11",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-12-14",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-12-15",
+      "workplace": "office"
+    },
+    {
+      "date": "2026-12-16",
+      "workplace": "remote"
+    },
+    {
+      "date": "2026-12-17",
+      "workplace": "office",
+      "note": "Halvdag inför julledigheten"
+    },
+    {
+      "date": "2026-12-18",
+      "workplace": "office",
+      "note": "Flextid inför jul"
+    },
+    {
+      "date": "2026-12-21",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-12-22",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-12-23",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-12-28",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-12-29",
+      "workplace": "office",
+      "note": "Semester"
+    },
+    {
+      "date": "2026-12-30",
+      "workplace": "office",
+      "note": "Semester"
+    }
+  ],
+  "passes": [
+    {
+      "date": "2026-01-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-05",
+      "start_time": "08:00",
+      "end_time": "11:57",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-07",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-08",
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-09",
+      "start_time": "09:30",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-12",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-13",
+      "start_time": "08:00",
+      "end_time": "12:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-13",
+      "start_time": "12:00",
+      "end_time": "12:30",
+      "type": "lunch",
+      "sort_order": 1
+    },
+    {
+      "date": "2026-01-13",
+      "start_time": "12:30",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 2
+    },
+    {
+      "date": "2026-01-14",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "sick",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-15",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "sick",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-19",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "vab",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-21",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-21",
+      "start_time": "17:00",
+      "end_time": "19:00",
+      "type": "overtime",
+      "sort_order": 1
+    },
+    {
+      "date": "2026-01-22",
+      "start_time": "07:30",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-23",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-26",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-28",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-29",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-01-30",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-03",
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-05",
+      "start_time": null,
+      "end_time": null,
+      "type": "flexleave",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-06",
+      "start_time": null,
+      "end_time": null,
+      "type": "flexleave",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-09",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "parental",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-10",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "parental",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "parental",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-12",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "parental",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "parental",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-17",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-18",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-19",
+      "start_time": "08:00",
+      "end_time": "15:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-23",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-24",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "vab",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-25",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-26",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-02-28",
+      "start_time": "10:00",
+      "end_time": "14:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-03",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-05",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-05",
+      "start_time": "17:00",
+      "end_time": "19:30",
+      "type": "overtime",
+      "sort_order": 1
+    },
+    {
+      "date": "2026-03-06",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-09",
+      "start_time": "10:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-10",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "sick",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-12",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "sick",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "sick",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-17",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-18",
+      "start_time": "08:00",
+      "end_time": "13:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-19",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-23",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-24",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-25",
+      "start_time": "08:00",
+      "end_time": "17:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-26",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-30",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-03-31",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-01",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-02",
+      "start_time": "08:00",
+      "end_time": "11:57",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-07",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-08",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-09",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-10",
+      "start_time": null,
+      "end_time": null,
+      "type": "flexleave",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-14",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-15",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-17",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-21",
+      "start_time": "07:00",
+      "end_time": "17:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-22",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-23",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-24",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-28",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-29",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-04-30",
+      "start_time": "08:00",
+      "end_time": "11:57",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-05",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-06",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-07",
+      "start_time": "08:00",
+      "end_time": "17:30",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-08",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-12",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-18",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-19",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-21",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-22",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-25",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-26",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-28",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-05-29",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-01",
+      "start_time": "07:30",
+      "end_time": "18:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-03",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-05",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-08",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-09",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-10",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-12",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-15",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-16",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-17",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-22",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-23",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-24",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-25",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-26",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-29",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-06-30",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-01",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-02",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-03",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-06",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-07",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-08",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-09",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-10",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-14",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-15",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-17",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-21",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-22",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-23",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-24",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-28",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-29",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-30",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-07-31",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-03",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-05",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-06",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-07",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-10",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-12",
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-14",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-17",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-18",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-19",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-21",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-24",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-25",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-26",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-28",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-08-31",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-01",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-03",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-07",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-08",
+      "start_time": "07:30",
+      "end_time": "18:00",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-09",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-10",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-14",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "vab",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-15",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-17",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-18",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-21",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-22",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-23",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-24",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-25",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-28",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-29",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-09-30",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-01",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-05",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-06",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-07",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-08",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-08",
+      "start_time": "17:00",
+      "end_time": "20:00",
+      "type": "overtime",
+      "sort_order": 1
+    },
+    {
+      "date": "2026-10-09",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-12",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-14",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-15",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-16",
+      "start_time": null,
+      "end_time": null,
+      "type": "flexleave",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-19",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "sick",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-21",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "sick",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-22",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-23",
+      "start_time": "09:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-26",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-28",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-29",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-10-30",
+      "start_time": "08:00",
+      "end_time": "11:57",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-03",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-05",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-06",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-09",
+      "start_time": "08:00",
+      "end_time": "18:30",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-10",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-12",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-13",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "vab",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-17",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "vab",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-18",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-19",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-20",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-23",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-24",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-25",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-26",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-27",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-11-30",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-01",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-02",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-03",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-04",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-07",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-08",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-09",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-10",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-11",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-14",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-15",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-16",
+      "start_time": "08:00",
+      "end_time": "16:27",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-17",
+      "start_time": "08:00",
+      "end_time": "11:57",
+      "type": "work",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-18",
+      "start_time": null,
+      "end_time": null,
+      "type": "flexleave",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-21",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-22",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-23",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-28",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-29",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    },
+    {
+      "date": "2026-12-30",
+      "start_time": null,
+      "end_time": null,
+      "type": "vacation",
+      "sort_order": 0
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "name": "Intern administration"
+    },
+    {
+      "id": 2,
+      "name": "Kundprojekt Alpha"
+    },
+    {
+      "id": 3,
+      "name": "Utbildning & kompetensutveckling"
+    }
+  ],
+  "monthProjects": [
+    {
+      "year": 2026,
+      "month": 1,
+      "project_id": 1,
+      "sort_order": 0
+    },
+    {
+      "year": 2026,
+      "month": 1,
+      "project_id": 2,
+      "sort_order": 1
+    },
+    {
+      "year": 2026,
+      "month": 2,
+      "project_id": 1,
+      "sort_order": 0
+    },
+    {
+      "year": 2026,
+      "month": 2,
+      "project_id": 2,
+      "sort_order": 1
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "project_id": 1,
+      "sort_order": 0
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "project_id": 2,
+      "sort_order": 1
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "project_id": 3,
+      "sort_order": 2
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "project_id": 2,
+      "sort_order": 0
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "project_id": 3,
+      "sort_order": 1
+    }
+  ],
+  "activityEntries": [
+    {
+      "date": "2026-01-02",
+      "project_id": 2,
+      "minutes": 420
+    },
+    {
+      "date": "2026-01-07",
+      "project_id": 2,
+      "minutes": 360
+    },
+    {
+      "date": "2026-01-07",
+      "project_id": 1,
+      "minutes": 60
+    },
+    {
+      "date": "2026-01-08",
+      "project_id": 2,
+      "minutes": 480
+    },
+    {
+      "date": "2026-01-09",
+      "project_id": 1,
+      "minutes": 240
+    },
+    {
+      "date": "2026-01-20",
+      "project_id": 2,
+      "minutes": 390
+    },
+    {
+      "date": "2026-01-20",
+      "project_id": 1,
+      "minutes": 60
+    },
+    {
+      "date": "2026-01-22",
+      "project_id": 2,
+      "minutes": 420
+    },
+    {
+      "date": "2026-01-23",
+      "project_id": 1,
+      "minutes": 120
+    },
+    {
+      "date": "2026-01-23",
+      "project_id": 2,
+      "minutes": 300
+    },
+    {
+      "date": "2026-02-02",
+      "project_id": 1,
+      "minutes": 480
+    },
+    {
+      "date": "2026-02-03",
+      "project_id": 2,
+      "minutes": 480
+    },
+    {
+      "date": "2026-02-04",
+      "project_id": 2,
+      "minutes": 420
+    },
+    {
+      "date": "2026-03-02",
+      "project_id": 2,
+      "minutes": 360
+    },
+    {
+      "date": "2026-03-02",
+      "project_id": 3,
+      "minutes": 120
+    },
+    {
+      "date": "2026-03-04",
+      "project_id": 2,
+      "minutes": 420
+    },
+    {
+      "date": "2026-03-04",
+      "project_id": 1,
+      "minutes": 60
+    },
+    {
+      "date": "2026-03-16",
+      "project_id": 3,
+      "minutes": 480
+    },
+    {
+      "date": "2026-03-17",
+      "project_id": 2,
+      "minutes": 480
+    },
+    {
+      "date": "2026-04-07",
+      "project_id": 2,
+      "minutes": 480
+    },
+    {
+      "date": "2026-04-09",
+      "project_id": 2,
+      "minutes": 360
+    },
+    {
+      "date": "2026-04-09",
+      "project_id": 3,
+      "minutes": 120
+    },
+    {
+      "date": "2026-04-15",
+      "project_id": 2,
+      "minutes": 480
+    }
+  ]
+}

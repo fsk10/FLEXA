@@ -1,0 +1,5500 @@
+/* ===== Fonts ============================================================= */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+/* Carlito is metric-compatible with Calibri, and stands in for it wherever
+   Calibri is not installed (see .sidebarBrand) */
+@font-face {
+  font-family: "Carlito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/carlito-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Carlito";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/carlito-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/jetbrains-mono-600.woff2") format("woff2");
+}
+
+/* ===== Design tokens =====================================================
+   body.theme-light and body.theme-dark hold the tokens for each mode. Every
+   theme further down picks one of them and overrides its own gradient,
+   accent and weekend tint. Theme-independent scales live in the shared
+   `body` rule after the themes.
+   ========================================================================= */
+
+body.theme-light {
+  /* Surfaces & ink */
+  --bg: #edeff4;
+  /* Ambient gradient stops, overridden per theme (see Themes) */
+  --bg1: #b9c0ee;
+  --bg2: #cfc7e6;
+  --bg3: #e8cdbe;
+  /* Glass surfaces: --glass controls how translucent the floating cards are */
+  --glass: 0.55;
+  --surface: rgba(255, 255, 255, var(--glass));
+  --surface2: rgba(236, 240, 250, calc(var(--glass) - 0.12));
+  --glassBorder: rgba(255, 255, 255, 0.55);
+  /* Opaque surfaces for overlays (modals, popovers, tooltips), never glassy */
+  --surfaceSolid: #ffffff;
+  --surfaceSolid2: #f1f3f7;
+  --scrollThumb: rgba(27, 33, 48, 0.16);
+  --scrollThumbHover: rgba(27, 33, 48, 0.3);
+  /* Lines are translucent ink so they keep their contrast whatever the
+     glass level and theme tint underneath */
+  --border: rgba(27, 33, 48, 0.15);
+  --borderStrong: rgba(27, 33, 48, 0.3);
+  /* Calendar grid: a step firmer than other dividers so the month reads as a grid */
+  --gridLine: rgba(27, 33, 48, 0.19);
+  --text: #1b2130;
+  --text2: #4b5468;
+  --text3: #5b6376;
+
+  /* Accent, overridden per theme */
+  --accent: #4f5fd6;
+  --accentFill: #4f5fd6;
+  --accentStrong: #3d4cc0;
+  --accentSoft: #eef0fc;
+  --onAccent: #ffffff;
+  --focusRing: rgba(79, 95, 214, 0.5);
+  /* Resting fill for secondary buttons and segmented tracks. Translucent ink,
+     so a button reads as a button on cards and on solid modals alike */
+  --controlBg: rgba(27, 33, 48, 0.055);
+
+  /* Elevation & overlays */
+  --scrim: rgba(23, 26, 45, 0.4);
+  --shadowXs: 0 1px 3px rgba(23, 26, 45, 0.1);
+  --shadowSm: 0 1px 2px rgba(23, 26, 45, 0.05), 0 10px 30px -12px rgba(23, 26, 45, 0.18);
+  --shadowMd: 0 8px 24px -8px rgba(23, 26, 45, 0.2);
+  --shadowRail: 0 1px 4px rgba(23, 26, 45, 0.05), 0 12px 32px -18px rgba(23, 26, 45, 0.16);
+
+  /* Charts & signed values */
+  --chartGrid: rgba(27, 33, 48, 0.07);
+  --chartTick: #6b7386;
+  --pos: #4b8a5a;
+  --neg: #c05b4c;
+  /* Higher-contrast pair for the one place a signed value is the headline
+     rather than an annotation: the flex view's day cells. */
+  --posStrong: #2f6e40;
+  --negStrong: #a8402f;
+
+  /* Danger (errors, destructive actions), derived from --neg */
+  --dangerBg: rgba(192, 91, 76, 0.1);
+  --dangerBorder: rgba(192, 91, 76, 0.35);
+  --dangerText: #a14434;
+
+  /* Status palette: Bg (tint) / Strong (spine, chart) / Text (on tint) */
+  --stWorkBg: #e7eafa;
+  --stWorkStrong: #4f5fd6;
+  --stWorkText: #39439a;
+  /* Office share in the workplace bars: data, so it keeps its colour in
+     every theme instead of following the accent */
+  --wpOffice: #4f5fd6;
+  --stOvertimeStrong: #2c3690;
+  /* Vacation is turquoise, not red: red is kept for deficit and errors */
+  --stVacationBg: #ddf1f1;
+  --stVacationStrong: #3f9ea6;
+  --stVacationText: #1f5d63;
+  --stSickBg: #ece9f7;
+  --stSickStrong: #9084c9;
+  --stSickText: #554a87;
+  --stVabBg: #f7eedc;
+  --stVabStrong: #c9a254;
+  --stVabText: #77591f;
+  --stParentalBg: #e7efe4;
+  --stParentalStrong: #82a578;
+  --stParentalText: #47603e;
+  --stFlexLeaveBg: #e8ecf3;
+  --stFlexLeaveStrong: #8494ac;
+  --stFlexLeaveText: #4a586e;
+  --stHolidayBg: #e9ebf1;
+  --stHolidayText: #676e7e;
+  /* Named public holidays. Weekends and red days share the same quiet cell
+     tint, so this badge on the date is the only thing telling them apart.
+     It stays warm on purpose while the cell stays calm. */
+  --stRedDayBg: #fcebbc;
+  --stRedDayStrong: #e8c25c;
+  --stRedDayText: #9a5b12;
+  /* Ongoing registration icon: the logo's orange, used for nothing else */
+  --ongoingIcon: #e8641a;
+  /* Table header: darker than body text and a firmer rule beneath, so the
+     header row is clearly a header and not just another band of text */
+  --tblHeadText: #3c4049;
+  --tblHeadBorder: #acb2bd;
+}
+
+body.theme-dark {
+  /* Surfaces & ink */
+  --bg: #12141b;
+  /* Ambient gradient stops, overridden per theme (see Themes) */
+  --bg1: #232a4d;
+  --bg2: #241f3d;
+  --bg3: #16303c;
+  /* Glass surfaces: --glass controls how translucent the floating cards are */
+  --glass: 0.6;
+  --surface: rgba(26, 29, 40, var(--glass));
+  --surface2: rgba(38, 43, 58, calc(var(--glass) - 0.12));
+  --glassBorder: rgba(255, 255, 255, 0.09);
+  /* Opaque surfaces for overlays (modals, popovers, tooltips), never glassy */
+  --surfaceSolid: #1a1d26;
+  --surfaceSolid2: #232735;
+  --scrollThumb: rgba(255, 255, 255, 0.14);
+  --scrollThumbHover: rgba(255, 255, 255, 0.28);
+  --border: rgba(255, 255, 255, 0.11);
+  --borderStrong: rgba(255, 255, 255, 0.22);
+  --gridLine: rgba(255, 255, 255, 0.15);
+  --text: #e6e9f0;
+  --text2: #a9b1c3;
+  --text3: #8a93a8;
+
+  /* Accent, overridden per theme */
+  --accent: #8c98e8;
+  --accentFill: #5a6adf;
+  --accentStrong: #a5afef;
+  --accentSoft: rgba(140, 152, 232, 0.14);
+  --onAccent: #ffffff;
+  --focusRing: rgba(140, 152, 232, 0.55);
+  --controlBg: rgba(255, 255, 255, 0.07);
+
+  /* Elevation & overlays */
+  --scrim: rgba(0, 0, 0, 0.55);
+  --shadowXs: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadowSm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadowMd: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --shadowRail: 0 1px 4px rgba(0, 0, 0, 0.35), 0 12px 32px -18px rgba(0, 0, 0, 0.5);
+
+  /* Charts & signed values */
+  --chartGrid: rgba(230, 233, 240, 0.07);
+  --chartTick: #8790a4;
+  --pos: #7cb98b;
+  --neg: #dd8a78;
+  --posStrong: #9bd9a9;
+  --negStrong: #f2a390;
+
+  /* Danger (errors, destructive actions), derived from --neg */
+  --dangerBg: rgba(221, 138, 120, 0.14);
+  --dangerBorder: rgba(221, 138, 120, 0.4);
+  --dangerText: #e8a493;
+
+  /* Status palette: Bg (tint) / Strong (spine, chart) / Text (on tint) */
+  --stWorkBg: rgba(140, 152, 232, 0.16);
+  --stWorkStrong: #8c98e8;
+  --stWorkText: #b7bff2;
+  --wpOffice: #5a6adf;
+  --stOvertimeStrong: #4c58b8;
+  --stVacationBg: rgba(108, 196, 203, 0.16);
+  --stVacationStrong: #6cc4cb;
+  --stVacationText: #a9e0e4;
+  --stSickBg: rgba(144, 132, 201, 0.2);
+  --stSickStrong: #a89ddb;
+  --stSickText: #c6bfe9;
+  --stVabBg: rgba(201, 162, 84, 0.16);
+  --stVabStrong: #d0ae64;
+  --stVabText: #e2c88f;
+  --stParentalBg: rgba(130, 165, 120, 0.18);
+  --stParentalStrong: #94b58a;
+  --stParentalText: #b7d0af;
+  --stFlexLeaveBg: rgba(132, 148, 172, 0.16);
+  --stFlexLeaveStrong: #93a3bb;
+  --stFlexLeaveText: #b6c2d4;
+  --stHolidayBg: rgba(255, 255, 255, 0.05);
+  --stHolidayText: #99a1b2;
+  --stRedDayBg: rgba(232, 194, 92, 0.18);
+  --stRedDayStrong: rgba(232, 194, 92, 0.42);
+  --ongoingIcon: #fb8a3c;
+  --stRedDayText: #e8c07a;
+  --tblHeadText: #c3cad8;
+  --tblHeadBorder: rgba(255, 255, 255, 0.28);
+}
+
+/* ===== Themes ============================================================
+   Each theme picks light or dark mode (the token blocks above) and sets its
+   own ambient gradient, accent and weekend tint. Status colours stay the
+   same in every theme so charts and the legend mean the same thing. The list
+   and the mode of each theme live in THEMES in renderer.js.
+   ========================================================================= */
+
+/* Linne: nearly neutral with a hint of warmth */
+body[data-theme="linne"] {
+  --bg1: #e6e2da;
+  --bg2: #e8e6df;
+  --bg3: #e0e1de;
+  --accent: #4656cc;
+  --accentFill: #4f5fd6;
+  --accentStrong: #3d4cc0;
+  --accentSoft: #eef0fc;
+  --focusRing: rgba(70, 86, 204, 0.5);
+  --stHolidayBg: rgba(96, 84, 60, 0.08);
+}
+
+/* Dimma: cool misty blue, barely tinted */
+body[data-theme="dimma"] {
+  --bg1: #dce4ec;
+  --bg2: #e4e8ec;
+  --bg3: #dfe7e7;
+  --accent: #3d6896;
+  --accentFill: #3d6896;
+  --accentStrong: #2f557e;
+  --accentSoft: #e7eef6;
+  --focusRing: rgba(61, 104, 150, 0.5);
+  --stHolidayBg: rgba(50, 70, 100, 0.08);
+}
+
+/* Sand: warm beige and clay */
+body[data-theme="sand"] {
+  --bg1: #ebe2d4;
+  --bg2: #e9dcd2;
+  --bg3: #e3d8d2;
+  --accent: #9c5130;
+  --accentFill: #9c5130;
+  --accentStrong: #7f4026;
+  --accentSoft: #f6e9e1;
+  --focusRing: rgba(156, 81, 48, 0.5);
+  --stHolidayBg: rgba(110, 80, 50, 0.08);
+}
+
+/* Salvia: muted greyish green */
+body[data-theme="salvia"] {
+  --bg1: #dee5dc;
+  --bg2: #e4e7dd;
+  --bg3: #e0e4e0;
+  --accent: #3a7056;
+  --accentFill: #3a7056;
+  --accentStrong: #2d5a44;
+  --accentSoft: #e5efe9;
+  --focusRing: rgba(58, 112, 86, 0.5);
+  --stHolidayBg: rgba(55, 80, 60, 0.08);
+}
+
+/* Hav: cool blue towards teal. Default. */
+body[data-theme="hav"] {
+  --bg1: #bdd5ef;
+  --bg2: #c0e0e8;
+  --bg3: #cae5da;
+  --accent: #1a6470;
+  --accentFill: #1d6e7a;
+  --accentStrong: #165963;
+  --accentSoft: #e0eff1;
+  --focusRing: rgba(26, 100, 112, 0.5);
+  --stHolidayBg: rgba(30, 80, 100, 0.08);
+}
+
+/* Glöd: the logo's yellow, orange and red */
+body[data-theme="glod"] {
+  --bg1: #f6dcb3;
+  --bg2: #f2c8b0;
+  --bg3: #ebb6ac;
+  --accent: #8f4513;
+  --accentFill: #a14e17;
+  --accentStrong: #853f11;
+  --accentSoft: #fbeadc;
+  --focusRing: rgba(143, 69, 19, 0.5);
+  --stHolidayBg: rgba(130, 70, 30, 0.08);
+}
+
+/* Lavendel: soft lilac */
+body[data-theme="lavendel"] {
+  --bg1: #e0dfec;
+  --bg2: #e6e2ec;
+  --bg3: #e4e4ea;
+  --accent: #6a46b0;
+  --accentFill: #6a46b0;
+  --accentStrong: #573896;
+  --accentSoft: #f0eafa;
+  --focusRing: rgba(106, 70, 176, 0.5);
+  --stHolidayBg: rgba(70, 55, 110, 0.08);
+}
+
+/* Midnatt: neutral dark. Default dark theme. */
+body[data-theme="midnatt"] {
+  --bg1: #101218;
+  --bg2: #0d0f14;
+  --bg3: #0d1417;
+  --accent: #8c98e8;
+  --accentFill: #5a6adf;
+  --accentStrong: #a5afef;
+  --accentSoft: rgba(140, 152, 232, 0.14);
+  --focusRing: rgba(140, 152, 232, 0.55);
+}
+
+/* Skog: dark moss green */
+body[data-theme="skog"] {
+  --bg1: #15281d;
+  --bg2: #192817;
+  --bg3: #222616;
+  --accent: #7fbf99;
+  --accentFill: #2f7a4f;
+  --accentStrong: #a0d3b4;
+  --accentSoft: rgba(127, 191, 153, 0.14);
+  --focusRing: rgba(127, 191, 153, 0.55);
+}
+
+/* Djuphav: dark blue towards teal */
+body[data-theme="djuphav"] {
+  --bg1: #102438;
+  --bg2: #0d2832;
+  --bg3: #0f2c26;
+  --accent: #6cc2ce;
+  --accentFill: #1f7480;
+  --accentStrong: #91d3dc;
+  --accentSoft: rgba(108, 194, 206, 0.14);
+  --focusRing: rgba(108, 194, 206, 0.55);
+}
+
+/* Plommon: dark wine red towards purple */
+body[data-theme="plommon"] {
+  --bg1: #1f111a;
+  --bg2: #1a1123;
+  --bg3: #141228;
+  --accent: #d895c6;
+  --accentFill: #9a4985;
+  --accentStrong: #e7b3da;
+  --accentSoft: rgba(216, 149, 198, 0.14);
+  --focusRing: rgba(216, 149, 198, 0.55);
+}
+
+/* Theme-independent scales (radius, spacing, type, fonts) */
+body {
+  --radiusSm: 6px;
+  --radiusMd: 10px;
+  --radiusLg: 14px;
+  --sp1: 4px;
+  --sp2: 8px;
+  --sp3: 12px;
+  --sp4: 16px;
+  --sp5: 24px;
+  --fs0: 0.72rem;
+  --fs1: 0.8125rem;
+  --fs2: 0.875rem;
+  --fs3: 1rem;
+  --fs4: 1.25rem;
+  --fs5: 1.75rem;
+  --fontUI: "Inter", system-ui, sans-serif;
+  --fontMono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --calWeeklyW: 114px; /* fits "+00:00 övertid" on one line */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===== App layout ======================================================== */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--fontUI);
+  background:
+    radial-gradient(1100px 700px at 12% -10%, var(--bg1) 0%, transparent 62%),
+    radial-gradient(900px 620px at 108% 108%, var(--bg3) 0%, transparent 58%),
+    linear-gradient(155deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--sp4);
+  gap: 0;
+  box-sizing: border-box;
+}
+
+/* ===== App body (below topbar) ========================================== */
+
+.appBody {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  min-height: 0;
+  gap: var(--sp4);
+}
+
+/* Prevent layout shift when libraries lock body scrolling (scrollbar disappears) */
+html.scrollLockCompensate,
+body.scrollLockCompensate {
+  padding-right: var(--scrollbar-comp, 0px);
+}
+
+/* ===== Sidebar =========================================================== */
+
+/* Floating capsule sidebar with the logo (top) and settings (bottom) */
+.sidebar {
+  width: 190px;
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glassBorder);
+  border-radius: 24px;
+  box-shadow: var(--shadowRail);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+body.sidebarCollapsed .sidebar {
+  width: 64px;
+}
+
+/* Expanded: the logo sits centred on the nav icon column (icons are 20px and
+   start at sp2 + sp4 from the edge; the 30px logo is pulled 5px left to share
+   that centre). The wordmark then sits tight against it. */
+/* Height is explicit and animated: letting it follow the content means it snaps
+   the moment the letters leave, and the nav below jumps 25px in one frame.
+   fitBrand() measures both states and writes them to the two vars. */
+.sidebarTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--sp4) var(--sp3) var(--sp3);
+  height: var(--headerExpanded, auto);
+  flex-shrink: 0;
+  transition: height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.sidebarCollapsed .sidebarTop {
+  height: var(--headerCollapsed, auto);
+}
+
+/* Wordmark: FLEXA over TIDSREGISTRERING, both in the same face, with the
+   hourglass mark standing in for the X. The four vars below are the only
+   things worth touching: the mark's size, its vertical position and the
+   subtitle's size and tracking are all derived from them by fitBrand() in
+   renderer.js. Change a var, then call fitBrand() in the console to re-fit. */
+.sidebarBrand {
+  --brandSize: 38px; /* drives the cap height of FLEXA */
+  --brandTrack: 0.15em; /* letter-spacing of FLEXA */
+  --markScale: 1.083; /* mark height as a multiple of that cap height */
+  --markGap: 0.07em; /* optical space either side of the mark */
+  --subTrack: 0.02em; /* tracking of the subtitle; its size is solved to suit */
+  --markCollapsed: 1; /* how much the mark grows once it is the lone icon */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* --brandShiftX is the optical correction from fitBrand() */
+  transform: translateX(var(--brandShiftX, 0px));
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Calibri ships with Windows, so on the target platform we get the real
+     thing. It is Microsoft-licensed and must not be bundled. Carlito is the
+     metric-compatible stand-in for anywhere it is missing. fitBrand() derives
+     every size from whichever face actually resolves, so either one fits. */
+  font-family: "Calibri", "Carlito", var(--fontUI);
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Regular weight so the dotted mark standing in for the X carries the same
+   visual weight as the rest of the word */
+.brandName {
+  font-size: var(--brandSize);
+  font-weight: 400;
+  letter-spacing: var(--brandTrack);
+}
+
+/* Sits on the baseline; height and the vertical nudge that centres it on the
+   cap-height band both come from fitBrand(). letter-spacing trails every real
+   character but not the SVG, so the right margin carries one extra step to
+   keep the gap to "A" equal to the gap from "E". */
+.brandMark {
+  display: inline-block;
+  vertical-align: baseline;
+  height: 1em;
+  margin-left: var(--markGap);
+  margin-right: calc(var(--markGap) + var(--brandTrack));
+  /* Scaling rather than resizing keeps the growth off the layout, so the
+     letters around it do not reflow while it animates */
+  transform: translateY(var(--markShiftY, 0px)) scale(var(--markStateScale, 1));
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brandSub {
+  font-weight: 700;
+  color: var(--text2);
+  /* size and letter-spacing set by fitBrand() */
+  font-size: 10px;
+  margin-top: 2px;
+  height: var(--subH, auto);
+  overflow: hidden;
+  transition:
+    height 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-top 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.16s ease;
+}
+
+.brandSide {
+  transition: opacity 0.16s ease;
+}
+
+/* fitBrand() briefly forces the expanded state to take its measurements */
+body.brandMeasuring *,
+body.brandMeasuring *::before,
+body.brandMeasuring *::after {
+  transition: none !important;
+}
+
+/* Collapsing: the letters and the subtitle drop away, the mark slides to the
+   centre of the rail and grows into the app icon. Nothing changes display, so
+   every step of it is animatable. */
+body.sidebarCollapsed .brandSide {
+  opacity: 0;
+}
+
+body.sidebarCollapsed .brandSub {
+  height: 0;
+  margin-top: 0;
+  opacity: 0;
+}
+
+body.sidebarCollapsed .brandMark {
+  --markStateScale: var(--markCollapsed);
+}
+
+/* Both offsets are measured by fitBrand() against the real collapsed layout,
+   and put the mark dead centre in the rail */
+body.sidebarCollapsed .sidebarBrand {
+  transform: translate(var(--brandCollapseX, 0px), var(--brandCollapseY, 0px));
+}
+
+.sidebarBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp1);
+  padding: var(--sp2) var(--sp2) 0;
+}
+
+/* Bottom rows read like nav items when expanded: icon + label */
+.sidebarBottom .topbarIconBtn {
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  justify-content: flex-start;
+  gap: var(--sp3);
+  padding: 0 var(--sp4);
+  font-size: var(--fs2);
+  font-weight: 600;
+  color: var(--text2);
+  font-family: var(--fontUI);
+}
+
+.sidebarBottom .topbarIconBtn svg {
+  flex-shrink: 0;
+}
+
+body.sidebarCollapsed .sidebarBottom {
+  align-items: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body.sidebarCollapsed .sidebarBottom .topbarIconBtn {
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+}
+
+body.sidebarCollapsed .sidebarLabel {
+  display: none;
+}
+
+body.sidebarCollapsed .sidebarNavItem {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+body.sidebarCollapsed .sidebarTop {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Collapsed: shrink to a 36px circle centred in the rail */
+body.sidebarCollapsed .sidebarToggleBtn {
+  width: 36px;
+  margin: var(--sp1) auto var(--sp3);
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp2);
+  gap: var(--sp1);
+  flex: 1;
+}
+
+.sidebarNavItem {
+  display: flex;
+  align-items: center;
+  gap: var(--sp3);
+  padding: var(--sp2) var(--sp4);
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: var(--fs2);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.sidebarNavItem svg {
+  flex-shrink: 0;
+}
+
+.sidebarNavItem:hover {
+  background: var(--surface2);
+  color: var(--accent);
+}
+
+.sidebarNavItem.active {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+/* Full-width pill while expanded; morphs into a circle as the menu collapses */
+.sidebarToggleBtn {
+  margin: var(--sp1) var(--sp2) var(--sp3);
+  width: auto;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--controlBg);
+  cursor: pointer;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    margin 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebarToggleBtn:hover {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+body.sidebarCollapsed .sidebarToggleBtn svg {
+  transform: rotate(180deg);
+}
+
+/* ===== Content area (right of sidebar) ================================== */
+
+.contentArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ===== Sidebar icon buttons (fit-to-screen, settings) =================== */
+
+.topbarIconBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+#btnSettings {
+  color: var(--text2);
+}
+
+#btnSettings.active {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+.topbarIconBtn:active {
+  background: var(--accentSoft);
+}
+
+.topbarIconBtn:hover {
+  background: var(--surface2);
+  color: var(--accent);
+}
+
+/* Month nav bar: title + nav on the left, view switcher pinned right */
+.monthNavBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  padding: var(--sp1) var(--sp1) 0;
+}
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+}
+
+/* Month label acts as the page title (click opens the month picker).
+   Sits right of the nav buttons, so its width can flow freely. */
+.pageTitleBtn {
+  border: none;
+  background: transparent;
+  font-family: var(--fontUI);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  cursor: pointer;
+  padding: 0 0 0 var(--sp2);
+  transition: color 0.15s;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pageTitleBtn:hover {
+  color: var(--accent);
+}
+
+.btnTodayPill {
+  padding: 0 var(--sp4);
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(140%);
+  color: var(--text2);
+  font-weight: 600;
+  font-size: var(--fs1);
+  box-shadow: var(--shadowXs);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+
+.btnTodayPill:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Small nav buttons, round and floating */
+.navBtnSmall {
+  border: none;
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--shadowXs);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text2);
+  font-weight: 600;
+  font-size: var(--fs4);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+
+.navBtnSmall:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Right-hand cluster: zoom, window fit, view switcher */
+.navRight {
+  position: absolute;
+  right: var(--sp1);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+}
+
+/* Zoom-out control: − slider + with the percentage alongside */
+.zoomControl {
+  display: flex;
+  align-items: center;
+  gap: var(--sp1);
+  height: 34px;
+  padding: 0 var(--sp2) 0 var(--sp1);
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--shadowXs);
+}
+
+.zoomBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text2);
+  font-size: var(--fs3);
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.zoomBtn:hover:not(:disabled) {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+.zoomBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.zoomSlider {
+  width: 76px;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--borderStrong);
+  appearance: none;
+  cursor: pointer;
+}
+
+.zoomSlider::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accentFill);
+  border: 2px solid var(--surfaceSolid);
+  box-shadow: var(--shadowXs);
+  cursor: pointer;
+}
+
+.zoomValue {
+  font-family: var(--fontMono);
+  font-size: var(--fs1);
+  font-variant-numeric: tabular-nums;
+  color: var(--text2);
+  min-width: 40px;
+  text-align: right;
+}
+
+.navRight .topbarIconBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--shadowXs);
+  color: var(--text2);
+}
+
+.navRight .topbarIconBtn:hover {
+  color: var(--accent);
+}
+
+/* View switcher chips (Kalender | Tabell) */
+.viewChips {
+  display: flex;
+  gap: var(--sp1);
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: var(--shadowXs);
+}
+
+.chipBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: var(--fs1);
+  font-weight: 600;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.chipBtn:hover {
+  color: var(--accent);
+}
+
+.chipBtn.active {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+/* Hide internal selects */
+.hiddenControls {
+  display: none;
+}
+
+/* Month picker overlay */
+/* Covers the whole window */
+.pickerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 88px 20px 20px;
+  z-index: 1000;
+}
+
+.pickerPanel {
+  width: min(320px, 100%);
+  background: var(--surfaceSolid);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowMd);
+  overflow: hidden;
+}
+
+.pickerHeader {
+  padding: var(--sp3) var(--sp4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surfaceSolid2);
+  border-bottom: 1px solid var(--border);
+}
+
+.pickerTitle {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pickerBody {
+  padding: var(--sp4);
+}
+
+.pickerRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp2);
+  margin-bottom: var(--sp3);
+}
+
+.pickerYearLabel {
+  font-weight: 700;
+  font-size: var(--fs4);
+  font-family: var(--fontMono);
+  font-variant-numeric: tabular-nums;
+  min-width: 90px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* ===== Timepicker ======================================================== */
+
+/* timepicker-ui requires a wrapper, which must not affect the grid layout */
+.timepicker-ui {
+  display: contents; /* wrapper won't add extra layout box */
+}
+
+.timeInput {
+  width: 150px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.2;
+  outline: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accentSoft);
+}
+
+.timeInput:focus::placeholder {
+  color: transparent;
+}
+
+.disabledTime {
+  opacity: 0.55;
+  background: var(--accentSoft);
+  cursor: not-allowed;
+}
+
+/* Ensure timepicker-ui modal sits above our modal/backdrop */
+.timepicker-ui-modal,
+.timepicker-ui-wrapper,
+.timepicker-ui {
+  z-index: 5000 !important;
+}
+
+/* Scope to just your picker */
+.tids-tp .tp-ui-circle-hand {
+  width: 34px; /* mindre ring */
+  height: 34px;
+}
+
+/* OUTER ring (default): longer hand */
+.tids-tp .tp-ui-clock-hand.expanded {
+  height: 33.5%; /* lands exactly on the outer numbers */
+}
+
+/* INNER ring (24h inner circle): shorter hand */
+.tids-tp .tp-ui-clock-hand.expanded.tp-ui-clock-hand-24h {
+  height: 31%; /* lands exactly on the inner numbers */
+}
+
+/* Month grid */
+.pickerMonths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pickerMonthBtn {
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  padding: 12px 10px;
+  border-radius: var(--radiusMd);
+  cursor: pointer;
+  font-weight: 600;
+}
+.pickerMonthBtn:hover {
+  background: var(--accentSoft);
+  border-color: var(--accent);
+}
+
+.pickerMonthBtn.active {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+/* Mobile: allow wrap */
+@media (max-width: 640px) {
+  .pickerMonths {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== Layout ============================================================ */
+.content {
+  padding: 0;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Main content sits directly on --bg; the cards inside carry the surfaces */
+#mainContent > .card {
+  flex: 1;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  /* No bottom gutter: the sidebar floats 16px above the window edge. A bottom
+     padding here would make the table view clip its scrolling content on a
+     line above the sidebar's. */
+  padding: 0 var(--sp5) 0;
+  gap: var(--sp4);
+}
+
+/* The scalable part of the calendar page fills what the nav bar leaves */
+#mainContent .zoomArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--sp4);
+}
+
+/* The calendar fills the window at 100 % and shrinks with the zoom level in
+   both directions, centred. Container units, unlike percentages, are scaled
+   by zoom: 100cqw and 100cqh minus the month nav bar (54px) are the full
+   size, so 80 % zoom gives 80 % of it. The floors are the size the layout
+   needs (WINDOW_MIN.contentW and contentH). */
+#mainContent .zoomArea:has(#calCard:not(.hidden)) {
+  width: 100%;
+  max-width: max(100cqw, 1260px);
+  max-height: max(calc(100cqh - 54px), 839px);
+  margin-inline: auto;
+}
+
+.card {
+  padding: 4px;
+}
+
+/* The registration page scales with the zoom control; the sidebar and the
+   top-right controls deliberately stay at 100 % so they never shrink. The
+   other pages always show at 100 %. */
+.zoomArea {
+  zoom: var(--contentZoom, 1);
+}
+
+.sectionTitle {
+  font-size: var(--fs2);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monthSummaryWrap,
+  .sidebar {
+    transition: none;
+  }
+}
+
+/* ===== Month summary =====================================================
+   Three standalone cards. The wrapper exists only to animate them away when
+   the toolbar's Översikt button is switched off: a grid row going 1fr -> 0fr. */
+.monthSummaryWrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.monthSummaryWrap.collapsed {
+  grid-template-rows: 0fr;
+}
+
+.monthSummaryInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.monthSummary {
+  display: flex;
+  gap: var(--sp4);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Same surface and border as the other floating cards, but no drop shadow:
+   three cards this close throw overlapping shadows into the 16px gaps, and the
+   collapse wrapper's overflow:hidden cuts them off in a hard line at the
+   bottom. The border carries the edge on its own at this size. */
+.summaryBox {
+  flex: 1;
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glassBorder);
+  border-radius: var(--radiusLg);
+  padding: var(--sp4);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.summaryBoxTitle {
+  font-size: var(--fs0);
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--sp2);
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.summaryBoxTitleText {
+  flex: 1;
+}
+
+.summaryBoxHero {
+  font-family: var(--fontMono);
+  font-size: var(--fs5);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.summaryBoxHeroLabel {
+  font-size: var(--fs0);
+  color: var(--text3);
+  margin-bottom: var(--sp2);
+}
+
+.summaryBoxColHeaders {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+}
+
+/* Box 1: 3-column table layout */
+.summaryTableRow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0 12px;
+  align-items: baseline;
+}
+
+.summaryTableRows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.summaryColLabel {
+  color: var(--text2);
+  font-size: var(--fs1);
+}
+
+.summaryColMonth,
+.summaryColTotal {
+  font-family: var(--fontMono);
+  font-weight: 600;
+  font-size: var(--fs1);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 52px;
+  color: var(--text);
+}
+
+.summaryColTotal {
+  color: var(--text3);
+}
+
+.summaryColTotalEmpty {
+  color: var(--text3);
+  opacity: 0.4;
+  font-weight: 400;
+}
+
+/* Box 2: absence grid (2 columns) */
+.summaryAbsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+}
+
+.absCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs1);
+}
+
+.absCellLabel {
+  flex: 1;
+  color: var(--text2);
+}
+
+.absCellValue {
+  font-family: var(--fontUI);
+  font-weight: 600;
+  font-size: var(--fs1);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.absCell--muted {
+  opacity: 0.4;
+}
+
+/* Box 3: workplace bar */
+.summaryBarWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.summaryBarLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+}
+
+.summaryBar {
+  height: 36px;
+  border-radius: var(--radiusSm);
+  overflow: hidden;
+  display: flex;
+  background: var(--borderStrong);
+}
+
+.summaryBarOffice {
+  background: var(--wpOffice);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.summaryBarRemote {
+  background: var(--stVabStrong);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.barLabel {
+  font-family: var(--fontUI);
+  font-size: var(--fs2);
+  font-weight: 600;
+  color: var(--onAccent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryBarNote {
+  font-size: var(--fs0);
+  color: var(--text3);
+  margin-top: 6px;
+}
+
+.summaryNoData {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ===== Calendar grid ===================================================== */
+.calendar {
+  display: grid;
+  grid-template-columns: 42px repeat(7, minmax(120px, 1fr)) var(--calWeeklyW);
+  grid-template-rows: min-content; /* header row, never stretches */
+  /* Rows share the available height but never shrink below a readable floor;
+     when the window is too short the card scrolls instead of clipping rows. */
+  grid-auto-rows: minmax(66px, 1fr);
+  min-height: 0;
+  min-width: 987px; /* 42 + 7*120 + 105 */
+  gap: 0;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* Card wrapping the calendar grid; its head separates it from the bg */
+.calCard {
+  /* Stretch so the grid can share the full height across its rows; zoom
+     out for smaller cells. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glassBorder);
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowSm);
+  overflow: auto;
+}
+
+.calCardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+  padding: var(--sp3) var(--sp4);
+  flex-shrink: 0;
+}
+
+.countBadge {
+  font-family: var(--fontMono);
+  font-size: var(--fs0);
+  font-weight: 600;
+  background: var(--surface2);
+  color: var(--text2);
+  height: 20px;
+  padding: 0 var(--sp2);
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+}
+
+/* Weekday header row: no vertical borders, just the bottom hairline */
+.weekHeaderCell {
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  padding: var(--sp2);
+  font-size: var(--fs0);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Week number column (body rows) */
+.weekCell {
+  background: transparent;
+  border-right: 1px solid var(--gridLine);
+  border-bottom: 1px solid var(--gridLine);
+  border-top: none;
+  padding: 0;
+  font-family: var(--fontMono);
+  font-size: var(--fs0);
+  font-variant-numeric: tabular-nums;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Empty padding cells for leading/trailing days outside the current month */
+.emptyCell {
+  background: transparent;
+  border-bottom: 1px solid var(--gridLine);
+  border-right: 1px solid var(--gridLine);
+  min-height: 92px;
+}
+
+/* Day cells are transparent so the card surface reads through as one pane.
+   overflow:hidden keeps content (and the today chip) inside the cell when the
+   window is short and rows compress. */
+.dayCell {
+  background: transparent;
+  border-bottom: 1px solid var(--gridLine);
+  border-right: 1px solid var(--gridLine);
+  min-height: 0;
+  padding: var(--sp2) var(--sp2) var(--sp2) var(--sp3);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp1);
+  overflow: hidden;
+  container: dayCell / inline-size;
+}
+
+.dayCell:hover {
+  background: var(--accentSoft);
+}
+
+.dayTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp2);
+}
+
+/* Status chip sits on the date row, right of the day number */
+/* Part-day absence chips, right of the day number */
+.dayTop .dayStatusChips {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.dayTop .dayStatusChip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--chipBg);
+  color: var(--chipText);
+  /* Faint ring in the chip's own color, so it stands out on every theme */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chipText) 25%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Full-day absence: one larger chip centred over the whole cell, like the
+   flex view's number. The equal top and bottom padding reserves the date
+   row; "safe center" keeps true centre while the chip fits between them and
+   drops it to just below the date row when the cell is too short. */
+.dayCell.dayFullAbsence {
+  position: relative;
+}
+
+.dayAbsenceCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: 32px var(--sp2);
+  pointer-events: none;
+}
+
+.dayStatusChip .chipShort,
+.dayAbsenceChip .chipShort {
+  display: none;
+}
+
+/* Narrow cells: part-day chips switch to short labels and full-day chips
+   shrink a step, instead of being cut to "V…" */
+@container dayCell (max-width: 170px) {
+  .dayTop .dayStatusChip {
+    padding: 1px 6px;
+    font-size: var(--fs0);
+  }
+  .dayStatusChip .chipFull {
+    display: none;
+  }
+  .dayStatusChip .chipShort {
+    display: inline;
+  }
+  .dayAbsenceChip {
+    padding: 3px 10px;
+    font-size: var(--fs1);
+  }
+}
+
+@container dayCell (max-width: 145px) {
+  .dayAbsenceChip .chipFull {
+    display: none;
+  }
+  .dayAbsenceChip .chipShort {
+    display: inline;
+  }
+}
+
+.dayAbsenceChip {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: var(--fs2);
+  font-weight: 600;
+  background: var(--chipBg);
+  color: var(--chipText);
+  /* Faint ring in the chip's own color, so it stands out on every theme */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chipText) 25%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.dayNumber {
+  font-family: var(--fontMono);
+  font-size: var(--fs1);
+  font-variant-numeric: tabular-nums;
+  color: var(--text2);
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radiusSm);
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.dayBadge {
+  font-family: var(--fontMono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text2);
+  line-height: 1.5;
+  white-space: pre-line;
+  font-weight: 500;
+}
+
+/* Small icons inside dayBadge */
+.dayBadge .badgeIcon {
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px; /* finjustera */
+  margin-right: 2px;
+  opacity: 0.9;
+}
+
+.flexPlus {
+  color: var(--pos);
+}
+.flexMinus {
+  color: var(--neg);
+}
+
+.dayFlexOnly {
+  font-family: var(--fontMono);
+  font-size: var(--fs2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flex view: the flex figure is the point of the view. The badge is laid over
+   the whole cell (inset: 0), so it is centred in both directions regardless of
+   the date row and the cell's uneven padding (sp3 left, sp2 right). */
+.flexViewMode .dayCell {
+  position: relative;
+}
+
+.flexViewMode .dayBadge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.flexViewMode .dayFlexOnly {
+  font-size: var(--fs4);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.flexViewMode .dayFlexOnly.flexPlus {
+  color: var(--posStrong);
+}
+
+.flexViewMode .dayFlexOnly.flexMinus {
+  color: var(--negStrong);
+}
+
+.dayHasData {
+  background: transparent;
+}
+
+.dayWeekend {
+  background: var(--stHolidayBg);
+}
+
+.dayWeekend:hover {
+  background: var(--accentSoft);
+}
+
+.dayWeekend .dayNumber {
+  color: var(--text3);
+}
+
+/* Today is marked by the filled number chip alone */
+
+.dayToday .dayNumber {
+  background: var(--accentFill);
+  color: var(--onAccent);
+  border-radius: 7px;
+  line-height: 1;
+}
+
+/* Overflow days (from prev/next month): visible but clearly muted */
+/* Spill days from the neighbouring month are dimmed, but not with opacity on
+   the cell. Every cell draws its own bottom and right border, so a faded cell
+   hands a faded line to the real day below and to the right of it. Dim the
+   contents and the tint separately and the grid lines stay one colour. */
+.dayOverflow {
+  cursor: default;
+}
+
+/* 0.35 on the children looks like a cell-wide opacity, minus the borders */
+.dayOverflow > * {
+  opacity: 0.35;
+}
+
+.dayOverflow.dayWeekend,
+.dayOverflow.dayHoliday {
+  background: color-mix(in srgb, var(--stHolidayBg) 35%, transparent) !important;
+}
+
+.dayOverflow:hover {
+  background: inherit; /* no hover effect */
+}
+
+/* ===== Weekly statistics column ========================================== */
+.calendarLayout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 14px;
+}
+
+.calendarLayout.tableMode .calendarMain {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Table container: natural width, scrolls vertically within calendarMain height */
+.calendarLayout.tableMode .tableView {
+  flex: 0 0 auto;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.calendarMain {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Weekly stat cells (8th column): a quiet integrated rail on --surface2 */
+.weeklyHeaderCell {
+  border-left: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text3);
+  font-size: var(--fs0);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.weeklyStatCell {
+  background: transparent;
+  border-bottom: 1px solid var(--gridLine);
+  border-right: 1px solid var(--gridLine);
+  border-left: 1px solid var(--borderStrong);
+  padding: 6px var(--sp2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.weeklyStatWorked {
+  font-family: var(--fontMono);
+  font-weight: 600;
+  font-size: var(--fs1);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.weeklyStatFlex {
+  font-family: var(--fontMono);
+  font-size: var(--fs0);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.weeklyStatOvertime {
+  font-family: var(--fontMono);
+  font-size: var(--fs0);
+  font-variant-numeric: tabular-nums;
+  color: var(--text3);
+}
+
+/* Legend styles live in the calendar toolbar section below */
+
+/* Legend swatches carry the Strong colour of each status */
+.swVacation {
+  background: var(--stVacationStrong);
+}
+.swSick {
+  background: var(--stSickStrong);
+}
+.swVab {
+  background: var(--stVabStrong);
+}
+
+.swParental {
+  background: var(--stParentalStrong);
+}
+.swFlexLeave {
+  background: var(--stFlexLeaveStrong);
+}
+/* ===== Modal ============================================================= */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 500;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal {
+  width: min(460px, 100%);
+  max-height: 90vh;
+  background: var(--surfaceSolid);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowMd);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader,
+.modalFooter {
+  background: var(--surfaceSolid);
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+
+.modalHeader h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+.modalHeaderActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.headerIconImg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Header icon buttons are neutral; the icon colour comes from currentColor */
+.modalHeaderActions .iconBtn {
+  color: var(--text3);
+  background: transparent;
+  border: none;
+}
+.modalHeaderActions .iconBtn:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+.modalHeaderActions #btnResetDay:hover {
+  background: var(--dangerBg);
+  color: var(--neg);
+}
+
+.modalFooter {
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modalTitle {
+  font-weight: 700;
+}
+.modalBody {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+  color: var(--text);
+}
+
+.modalBody input,
+.modalBody .timeInput,
+.modalBody textarea,
+.modalBody select {
+  background: var(--surfaceSolid2);
+}
+
+.modalBody select {
+  padding: 10px;
+}
+
+.modalError {
+  background: var(--dangerBg);
+  border: 1px solid var(--dangerBorder);
+  color: var(--dangerText);
+  padding: 10px 12px;
+  border-radius: var(--radiusMd);
+  margin-bottom: 12px;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.firstRunError {
+  margin: 0 20px 12px;
+}
+
+.row {
+  margin: 10px 0;
+}
+
+textarea,
+input[type="time"],
+select {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: var(--radiusMd);
+  font-family: var(--fontUI);
+}
+
+/* ===== Dropdowns ==========================================================
+   Customizable select: the open list is styled like the app's own popovers
+   (rounded, frosted, theme-tinted) instead of the plain OS list. */
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp2);
+  font-size: var(--fs1);
+  cursor: pointer;
+}
+
+select::picker-icon {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--text3);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: rotate 0.15s;
+}
+
+select:open::picker-icon {
+  rotate: 180deg;
+}
+
+::picker(select) {
+  margin-block: 4px;
+  padding: 4px;
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--borderStrong);
+  border-radius: var(--radiusMd);
+  background: color-mix(in srgb, var(--surfaceSolid) 86%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadowMd);
+  color: var(--text);
+}
+
+select option {
+  padding: 6px 10px;
+  border-radius: calc(var(--radiusMd) - 3px);
+  font-family: var(--fontUI);
+  font-size: var(--fs1);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+}
+
+select option:hover,
+select option:focus-visible {
+  background: var(--accentSoft);
+  color: var(--accent);
+  outline: none;
+}
+
+select option:checked {
+  font-weight: 600;
+}
+
+select option::checkmark {
+  color: var(--accent);
+}
+
+select optgroup {
+  padding-top: 6px;
+  font-size: var(--fs0);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+select optgroup + optgroup {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.control.full {
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.control.full textarea {
+  width: 100%;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* Pass list */
+.passesHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 44px;
+  gap: 8px;
+  color: var(--text3);
+  font-size: 12px;
+  margin-top: 10px;
+  padding-left: 10px;
+}
+
+.passes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.passRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 44px;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Prevent time inputs from overflowing their grid cells and covering the delete button */
+.passRow .timeInput {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.iconBtn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--neg);
+  border-radius: var(--radiusMd);
+  padding: 8px;
+  cursor: pointer;
+}
+
+.iconBtn:hover {
+  background: var(--dangerBg);
+}
+
+.deleteBtn {
+  background: transparent;
+  border: none;
+  padding: 8px 0px;
+  cursor: pointer;
+}
+
+.deleteBtn:hover {
+  background-color: var(--dangerBg);
+  border-radius: var(--radiusMd);
+}
+
+.deleteBtn:active .passIconImg {
+  transform: scale(0.92);
+}
+
+.passIconImg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
+}
+
+/* --- Day icons --- */
+.dayIcons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 20px;
+  color: var(--text3);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.dayIcon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.dayIcon.ongoing {
+  color: var(--ongoingIcon);
+}
+
+.dayIcon.note {
+  background: transparent;
+  color: var(--text3);
+}
+
+.dayIcon.remote {
+  background: transparent;
+  color: var(--text3);
+}
+
+.dayIcon.bothPlaces {
+  background: transparent;
+  color: var(--text3);
+}
+
+.dayIcon.partialDay {
+  background: transparent;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+/* --- Buttons --- */
+.btn {
+  border: 1px solid var(--border);
+  background: var(--controlBg);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: var(--radiusMd);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--accentSoft);
+}
+
+.btn.save:hover {
+  background: var(--accentFill);
+  color: var(--onAccent);
+  border-color: var(--accentFill);
+}
+
+.btnPrimary {
+  background: var(--accentFill);
+  color: var(--onAccent);
+  border-color: var(--accentFill);
+}
+
+.btnPrimary:hover {
+  background: var(--accentStrong);
+  border-color: var(--accentStrong);
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btnGhost {
+  background: var(--controlBg);
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 12px;
+  }
+  .calendar {
+    grid-template-columns: 36px repeat(7, 1fr);
+  }
+  .dayCell,
+  .emptyCell {
+    min-height: 78px;
+    padding: 8px;
+  }
+}
+
+/* ── Tight-height adjustments (1440×900 laptops) ── */
+@media (max-height: 920px) {
+  .content {
+    padding: 6px;
+  }
+  .monthNavBar {
+    padding-bottom: 10px;
+  }
+  .summaryBox {
+    min-height: 90px;
+  }
+}
+
+/* --- Day status: chip only ----------------------------------------------
+   The tinted chip next to the date carries the status on its own; there is no
+   coloured rail, so the grid stays quiet. Each class just sets its chip pair. */
+
+/* Public holidays: quiet full-cell tint (same family as weekends) */
+.dayHoliday {
+  background: var(--stHolidayBg) !important;
+}
+
+.dayVacation {
+  --chipBg: var(--stVacationBg);
+  --chipText: var(--stVacationText);
+}
+.dayParental {
+  --chipBg: var(--stParentalBg);
+  --chipText: var(--stParentalText);
+}
+.daySick {
+  --chipBg: var(--stSickBg);
+  --chipText: var(--stSickText);
+}
+.dayVab {
+  --chipBg: var(--stVabBg);
+  --chipText: var(--stVabText);
+}
+.dayFlexLeave {
+  --chipBg: var(--stFlexLeaveBg);
+  --chipText: var(--stFlexLeaveText);
+}
+
+/* Trim the grid's outer edges, the card's rounded corners already close it */
+.calendar > *:nth-child(9n) {
+  border-right: none;
+}
+.calendar > *:nth-last-child(-n + 9) {
+  border-bottom: none;
+}
+.calendar.noWeeklyCol > *:nth-child(8n) {
+  border-right: none;
+}
+.calendar.noWeeklyCol > *:nth-last-child(-n + 8) {
+  border-bottom: none;
+}
+
+/* --- Exception & holiday styling --- */
+
+/* Day number styling for named holiday exceptions */
+.dayNumberHoliday {
+  color: var(--stRedDayText);
+  font-weight: 700;
+  cursor: default;
+  background: var(--stRedDayBg);
+  border: 1px solid var(--stRedDayStrong);
+  border-radius: var(--radiusSm);
+}
+
+/* ===== Report / overview page ============================================ */
+
+.reportPage {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.reportPage.hidden {
+  display: none;
+}
+
+/* The overview never scrolls: the sections share the window height, the
+   charts take what is left and the workplace bars shrink on short windows.
+   In table view the monthly section keeps its content height instead.
+   The minimum height is the page at the smallest window at 100 % (1514x921).
+   The window only gets shorter when the registration page is zoomed out, and
+   then the overview scrolls instead of squeezing its sections. */
+.reportInner {
+  flex: 1;
+  min-height: 850px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reportInner > .reportSection {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reportInner > .reportSection:has(#monthlyTableWrap:not(.hidden)) {
+  flex: none;
+}
+
+.reportHeader {
+  display: flex;
+  align-items: center;
+}
+
+.reportTitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+  color: var(--text);
+}
+
+.reportYearNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reportHeaderSpacer {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Year stepping on Översikt and Aktiviteter: the same round floating
+   buttons as the calendar's month stepping */
+.reportNavBtn {
+  border: none;
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--shadowXs);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text2);
+  font-weight: 600;
+  font-size: var(--fs4);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+
+.reportNavBtn:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.reportYearLabel {
+  font-family: var(--fontUI);
+  font-size: var(--fs3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 48px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* Summary cards */
+.reportSummaryRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+/* Same surface as .reportSection so the page reads as one set of cards. No
+   shadow: five cards in a 12px grid would pool their shadows in the gaps. */
+.statCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusMd);
+  padding: var(--sp4);
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.statCardLabel {
+  font-size: var(--fs0);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+.statCardValue {
+  font-family: var(--fontUI);
+  font-size: var(--fs5);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.statCardSub {
+  font-size: var(--fs1);
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+/* Sections */
+.reportSection {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusLg);
+  padding: var(--sp4) var(--sp5);
+  box-shadow: var(--shadowSm);
+}
+
+.reportSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.reportSectionTitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+}
+
+/* Bottom row */
+.reportBottomRow {
+  flex: 1.4 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* Chart wrappers */
+.chartWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* The flex section fills the available height; min-width: 0 keeps the 50/50 split even */
+.reportHalf {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Toggle buttons */
+.reportToggleGroup {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.reportToggleBtn {
+  background: none;
+  border: none;
+  padding: 4px 10px;
+  font-size: var(--fs1);
+  cursor: pointer;
+  color: var(--text3);
+}
+
+.reportToggleBtn.active {
+  background: var(--accentSoft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Chart checkboxes */
+.chartToggleRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.chartToggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs1);
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* --- Workplace --- */
+.workplaceMonthBars {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.wpMonthRow {
+  flex: 1 1 0;
+  min-height: 14px;
+  max-height: 24px;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.wpMonthLabel {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 500;
+}
+
+.wpBar {
+  height: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  background: var(--border);
+}
+
+.wpBar.wpBarEmpty {
+  opacity: 0.3;
+}
+
+.wpBarSeg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wpBarLabel {
+  font-family: var(--fontUI);
+  font-size: var(--fs1);
+  font-weight: 600;
+  color: var(--onAccent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.workplaceStats {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs1);
+}
+
+.wpStatsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.wpStatItem {
+  color: var(--text3);
+}
+
+.wpThreshold {
+  color: var(--text3);
+  font-size: var(--fs1);
+}
+
+.wpThresholdWarn {
+  color: var(--neg);
+  font-weight: 600;
+}
+
+/* Workplace legend */
+.wpLegend {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+.wpLegendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs1);
+  color: var(--text3);
+}
+.wpLegendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.wpLegendOffice {
+  background: var(--wpOffice);
+}
+.wpLegendRemote {
+  background: var(--stVabStrong);
+}
+
+/* Monthly data table */
+.monthlyTableWrap {
+  flex: none;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.monthlyDataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+/* All numeric columns shrink to content; label column absorbs remaining space */
+.monthlyDataTable th.mdtNum,
+.monthlyDataTable td.mdtNum {
+  width: 1px;
+}
+
+.monthlyDataTable th,
+.monthlyDataTable td {
+  padding: 6px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  font-size: var(--fs1);
+  color: var(--text);
+}
+
+.monthlyDataTable thead th {
+  font-size: var(--fs0);
+  font-weight: 600;
+  color: var(--text3);
+  background: var(--surface2);
+}
+
+/* Row label column (type names) */
+.monthlyDataTable th.mdtTypeCol {
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--fs1);
+  color: var(--text);
+  background: var(--surface2);
+  border-right: 1px solid var(--border);
+  padding-right: 14px;
+  width: 1px;
+  white-space: nowrap;
+}
+
+.monthlyDataTable td.mdtNum {
+  font-family: var(--fontMono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text2);
+}
+
+/* Zebra striping for row readability */
+.monthlyDataTable tbody tr:nth-child(odd) td {
+  background: var(--surface2);
+}
+
+/* Highlight current month column: border ring + accent color */
+.monthlyDataTable thead th.mdtCurrentCol,
+.monthlyDataTable tbody td.mdtCurrentCol {
+  background: var(--accentSoft) !important;
+  color: var(--accent) !important;
+  opacity: 1;
+  border-left: 2px solid var(--accent) !important;
+  border-right: 2px solid var(--accent) !important;
+}
+
+.monthlyDataTable thead th.mdtCurrentCol {
+  border-top: 2px solid var(--accent) !important;
+}
+
+.monthlyDataTable tr:last-child td.mdtCurrentCol {
+  border-bottom: 2px solid var(--accent) !important;
+}
+
+.monthlyDataTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* Totalt column (rightmost) */
+.monthlyDataTable .mdtTotalCol {
+  border-left: 2px solid var(--borderStrong);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface2) !important;
+  opacity: 1;
+}
+
+.monthlyDataTable thead th.mdtTotalCol {
+  color: var(--text);
+}
+
+/* Totalt row (bottom) */
+.monthlyDataTable tr.mdtTotalRow th,
+.monthlyDataTable tr.mdtTotalRow td {
+  border-top: 2px solid var(--borderStrong);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface2) !important;
+  opacity: 1;
+}
+
+/* Row-type spine, same Strong tokens as the table view and charts */
+.monthlyDataTable th.mdtTypeCol[data-row-type="work"] {
+  border-left: 3px solid var(--stWorkStrong);
+}
+.monthlyDataTable th.mdtTypeCol[data-row-type="overtime"] {
+  border-left: 3px solid var(--stOvertimeStrong);
+}
+.monthlyDataTable th.mdtTypeCol[data-row-type="vacation"] {
+  border-left: 3px solid var(--stVacationStrong);
+}
+.monthlyDataTable th.mdtTypeCol[data-row-type="sick"] {
+  border-left: 3px solid var(--stSickStrong);
+}
+.monthlyDataTable th.mdtTypeCol[data-row-type="vab"] {
+  border-left: 3px solid var(--stVabStrong);
+}
+.monthlyDataTable th.mdtTypeCol[data-row-type="parental"] {
+  border-left: 3px solid var(--stParentalStrong);
+}
+
+/* ===== Settings ========================================================== */
+
+.settingsPage {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: transparent;
+  gap: var(--sp4);
+  padding: var(--sp1);
+}
+
+.settingsPage.hidden {
+  display: none;
+}
+
+.settingsSidebar {
+  width: 210px;
+  min-width: 210px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadowSm);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-radius: var(--radiusLg);
+  flex-shrink: 0;
+}
+
+.settingsSidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.settingsSidebarTitle {
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.settingsCloseBtn {
+  flex-shrink: 0;
+  margin-right: 10px;
+  padding: 4px 7px;
+  border: none;
+  background: none;
+  color: var(--text3);
+  font-size: 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.settingsCloseBtn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.settingsSidebarNav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp3) var(--sp2);
+  gap: 4px;
+}
+
+.settingsNavItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--sp2) var(--sp4);
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: var(--fs2);
+  font-weight: 600;
+  color: var(--text2);
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.settingsNavItem:hover {
+  background: var(--surface2);
+  color: var(--accent);
+}
+
+.settingsNavItem.active {
+  background: var(--accentSoft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.settingsContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 28px;
+}
+
+.settingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  padding-top: 4px;
+  min-height: 100%;
+}
+
+.settingsSection.hidden {
+  display: none;
+}
+
+.settingsGroup {
+  padding: var(--sp4) var(--sp5);
+  border-radius: var(--radiusLg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadowSm);
+}
+
+.settingsGroupTitle {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Save/Cancel float above the settings content so they're always reachable:
+   a compact pill hugging the buttons, not a full-width bar. */
+.settingsActions {
+  position: sticky;
+  bottom: var(--sp3);
+  z-index: 5;
+  align-self: flex-end;
+  display: flex;
+  gap: 10px;
+  margin: var(--sp4) 0 var(--sp2);
+  padding: var(--sp2) var(--sp3);
+  border-radius: 999px;
+  background: transparent;
+}
+
+/* The blur lives on its own layer, masked so it fades out toward the edges
+   instead of cutting a hard line across the content underneath. */
+.settingsActions::before {
+  content: "";
+  position: absolute;
+  inset: -16px -20px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+
+.settingsActions .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.settingsActions .btn {
+  box-shadow: var(--shadowSm);
+}
+
+/* Settings form rows */
+.settingsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  gap: 12px;
+}
+
+.settingsLabel {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.settingsTimeRange {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settingsTimeSep {
+  color: var(--text3);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.settingsTimeInput {
+  width: 80px;
+  text-align: center;
+}
+
+.settingsSelect {
+  min-width: 220px;
+  padding: var(--sp2) var(--sp3);
+  border-radius: var(--radiusMd);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--fontUI);
+  font-size: var(--fs1);
+  cursor: pointer;
+}
+
+.settingsReadOnly {
+  background: var(--surface2) !important;
+  cursor: default !important;
+  color: var(--text3) !important;
+  border-color: var(--border) !important;
+}
+
+.settingsTotal {
+  font-family: var(--fontMono);
+  font-weight: 600;
+  font-size: var(--fs3);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  min-width: 80px;
+  text-align: center;
+}
+
+.settingsTotalRow {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+/* Workplace toggle in day modal */
+.workplaceToggle {
+  display: flex;
+  background: var(--controlBg);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusMd);
+  overflow: hidden;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.workplaceBtn {
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  padding: 8px var(--sp4);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.workplaceBtn:last-child {
+  border-right: none;
+}
+
+.workplaceBtn:hover:not(.active) {
+  background: var(--accentSoft);
+}
+
+.workplaceBtn.active {
+  background: var(--accentFill);
+  color: var(--onAccent);
+}
+
+/* ===== Help icon ========================================================= */
+/* Small info mark after a label; the text shows in the note tooltip */
+.helpIcon {
+  display: inline-flex;
+  vertical-align: -2px;
+  margin-left: 4px;
+  color: var(--text3);
+  cursor: help;
+  border-radius: 50%;
+}
+.helpIcon svg {
+  width: 15px;
+  height: 15px;
+}
+.helpIcon:hover,
+.helpIcon:focus-visible {
+  color: var(--accent);
+}
+
+/* ===== Note tooltip ====================================================== */
+.noteTooltip {
+  position: fixed;
+  z-index: 9999;
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 14px;
+  border-radius: var(--radiusMd);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 280px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: var(--shadowMd);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.noteTooltip.visible {
+  opacity: 1;
+}
+
+/* ===== Calendar toolbar ================================================== */
+
+/* Quiet strip between the floating cards, no box of its own */
+.calendarToolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp4);
+  padding: 0 var(--sp1);
+  background: transparent;
+  border: none;
+  flex-shrink: 0;
+}
+
+.toolbarLeft {
+  flex-shrink: 0;
+}
+
+.toolbarCenter {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  padding: 0 4px;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  flex-shrink: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.timeFormatBtns {
+  display: flex;
+  gap: 3px;
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: var(--shadowXs);
+}
+
+.timeFormatBtn {
+  font-size: var(--fs1);
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.4;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.timeFormatBtn.active {
+  background: var(--accentFill);
+  color: var(--onAccent);
+}
+
+/* Filter icon+label buttons */
+.legendFilterBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: var(--fs1);
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  white-space: nowrap;
+}
+
+.legendFilterBtn:hover {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+/* On: tinted fill and an accent ring. Off: plain text. The ring is what
+   makes the two states readable at a glance, not the tint alone. Weight
+   stays the same so toggling never shifts the toolbar. */
+.legendFilterBtn.active {
+  color: var(--accent);
+  background: var(--accentSoft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.legendFilterBtn svg {
+  flex-shrink: 0;
+}
+
+.legendFilterLabel {
+  font-size: var(--fs1);
+  white-space: nowrap;
+}
+
+/* Color legend chips (right side of toolbar) */
+.legendItems {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs1);
+  color: var(--text3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Swatch = a small vertical spine bar, echoing the day-cell rail */
+.legendItem .swatch {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ===== Table-view summary panel ========================================== */
+
+.tableSummaryPanel {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  align-self: flex-start;
+  max-height: 100%;
+  flex-shrink: 0;
+  padding: 12px 0 24px 2px; /* top matches .tableView top padding */
+  gap: 4px;
+}
+
+/* Slide wrapper, this is what actually collapses */
+.tableSummarySlide {
+  width: 190px;
+  overflow: hidden;
+  transition: width 0.2s ease;
+  flex-shrink: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card area with fixed width, so cards never reflow when the slide collapses */
+.tableSummaryContent {
+  width: 190px;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Collapse button: narrow vertical strip to the right */
+.tableSummaryCollapseBtn {
+  flex-shrink: 0;
+  width: 20px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radiusMd);
+  background: var(--surface2);
+  color: var(--text3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  overflow: visible;
+}
+
+.tableSummaryCollapseBtn:hover {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+/* Collapsed: slide width → 0, cards are clipped by overflow:hidden */
+.tableSummaryPanel.tblSummaryCollapsed .tableSummarySlide {
+  width: 0;
+}
+
+/* Arrow: ← when expanded (click to collapse), → when collapsed (click to expand) */
+.tableSummaryPanel.tblSummaryCollapsed .tableSummaryCollapseBtn svg {
+  transform: rotate(180deg);
+}
+
+.tblSummaryCard {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusMd);
+  padding: var(--sp2) var(--sp3);
+}
+
+.tblSummaryCardTitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.tblSummaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  padding: 2px 0;
+}
+
+.tblSumLabel {
+  color: var(--text3);
+}
+
+.tblSumVal {
+  font-family: var(--fontMono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.tblSumPos {
+  color: var(--pos);
+}
+
+.tblSumNeg {
+  color: var(--neg);
+}
+
+/* Absence grid: single column (label + value) inside the panel */
+.tblSummaryCard .summaryAbsGrid {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.swatch {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ===== View modes ======================================================== */
+/* --- workplaceMode --- */
+.calendar.workplaceMode [data-workplace="office"] {
+  background: var(--stWorkBg) !important;
+}
+.calendar.workplaceMode [data-workplace="remote"] {
+  background: var(--stVabBg) !important;
+}
+.calendar.workplaceMode [data-workplace="both"] {
+  background: var(--stParentalBg) !important;
+}
+.calendar.workplaceMode .dayIconChip {
+  display: none;
+}
+.calendar.workplaceMode .weeklyStatFlex,
+.calendar.workplaceMode .weeklyStatOvertime {
+  display: none;
+}
+
+/* Workplace badge, hidden normally and shown in workplaceMode */
+.calWpBadge {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 2px 7px;
+  letter-spacing: 0.02em;
+}
+.calendar.workplaceMode .calWpBadge {
+  display: inline-block;
+}
+.calWpOffice {
+  background: var(--stWorkBg);
+  color: var(--stWorkText);
+}
+.calWpRemote {
+  background: var(--stVabBg);
+  color: var(--stVabText);
+}
+.calWpBoth {
+  background: var(--stParentalBg);
+  color: var(--stParentalText);
+}
+
+/* --- noWeeklyCol --- */
+.calendar.noWeeklyCol {
+  grid-template-columns: 42px repeat(7, minmax(120px, 1fr));
+}
+
+/* Empty placeholder cells (when overflow days hidden) */
+.dayEmpty {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  border-right: 1px solid transparent;
+  min-height: 92px;
+}
+
+/* ===== Holiday management ================================================ */
+.appToast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 6000;
+  max-width: 380px;
+  padding: 12px 16px;
+  font-size: var(--fs1);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--surfaceSolid);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radiusSm);
+  box-shadow: var(--shadowMd);
+  cursor: pointer;
+}
+
+.holidayRuleIntro {
+  font-size: var(--fs1);
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.holidayRuleList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 6px 24px;
+  margin-bottom: 12px;
+}
+
+.holidayRuleItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs1);
+  color: var(--text);
+}
+
+.holidayRuleItem select {
+  width: 120px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.frHolidayRules summary {
+  font-size: var(--fs1);
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.frHolidayRules[open] summary {
+  margin-bottom: 10px;
+}
+
+.holidayGenForm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.holidayGenSummary {
+  font-size: var(--fs1);
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.holidayGenList {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 0;
+  margin-bottom: 10px;
+  background: var(--bg);
+}
+
+.holidayGenRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.holidayGenDate {
+  color: var(--text3);
+  font-family: var(--fontMono);
+  font-variant-numeric: tabular-nums;
+  min-width: 86px;
+}
+
+.holidayGenName {
+  color: var(--text);
+}
+
+.holidayGenBadgeFull,
+.holidayGenBadgeHalf {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  min-width: 54px;
+  text-align: center;
+}
+
+.holidayGenBadgeFull {
+  background: var(--stHolidayBg);
+  color: var(--stHolidayText);
+}
+
+.holidayGenBadgeHalf {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+.holidayGenActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.holidayAddForm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.holidayNameInput {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Search + year filter bar above the list */
+.holidayListHeader {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.holidaySearchInput {
+  flex: 1;
+}
+
+.holidayEmpty {
+  color: var(--text3);
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.holidayList table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.holidayList th,
+.holidayList td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.holidayList th {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-weight: 600;
+}
+/* Fixed columns; name (col 2) gets all remaining width automatically */
+.holidayList th:nth-child(1),
+.holidayList td:nth-child(1) {
+  width: 160px;
+}
+.holidayList th:nth-child(3),
+.holidayList td:nth-child(3) {
+  width: 130px;
+}
+.holidayList th:nth-child(4),
+.holidayList td:nth-child(4) {
+  width: 80px;
+}
+
+/* Inputs/selects inside cells fill their cell width instead of using the global 150px */
+.holidayList td .timeInput {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.holidayList .holidayDateCell {
+  white-space: nowrap;
+}
+.holidayList .holidayActions {
+  gap: 2px;
+  justify-content: flex-end;
+}
+
+.holidayPager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0 2px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+}
+.holidayPagerBtn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radiusSm);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition:
+    background 0.1s,
+    border-color 0.1s;
+}
+.holidayPagerBtn:hover:not(:disabled) {
+  background: var(--accentSoft);
+  border-color: var(--accent);
+}
+.holidayPagerBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.holidayPagerInfo {
+  font-size: 13px;
+  color: var(--text3);
+  min-width: 40px;
+  text-align: center;
+}
+
+.holidayTypeTag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tagHoliday {
+  background: var(--stHolidayBg);
+  color: var(--stHolidayText);
+}
+.tagHalfday {
+  background: var(--stVabBg);
+  color: var(--stVabText);
+}
+
+/* Icon buttons inside the holiday table */
+.holidayIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+.holidayIconBtn:hover {
+  background: var(--accentSoft);
+  color: var(--text);
+  border-color: var(--accent);
+}
+.btnDeleteHoliday:hover {
+  color: var(--neg);
+  border-color: var(--dangerBorder);
+  background: var(--dangerBg);
+}
+.holidayIconBtnSave {
+  color: var(--pos);
+  border-color: var(--pos);
+}
+.holidayIconBtnSave:hover {
+  background: var(--stParentalBg);
+  color: var(--pos);
+  border-color: var(--pos);
+}
+
+/* ===== Import/Export ===================================================== */
+.settingsBtn {
+  border: 1px solid var(--border);
+  background: var(--controlBg);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: var(--radiusMd);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.settingsBtn:hover {
+  background: var(--accentSoft);
+}
+
+.settingsGroupDesc {
+  font-size: 13px;
+  color: var(--text3);
+  margin: 4px 0 10px;
+}
+
+.ieRadioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.ieRadioLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.ieRadioHint {
+  font-size: var(--fs1);
+  color: var(--text3);
+}
+
+.ieFileRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 10px;
+}
+
+.ieFileName {
+  font-size: 13px;
+  color: var(--text3);
+  font-style: italic;
+}
+
+.ieActionRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ieResultMsg {
+  font-size: 13px;
+}
+
+.ieResultOk {
+  color: var(--pos);
+}
+.ieResultErr {
+  color: var(--neg);
+}
+
+.errorDialogContent {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.errorDialogContent .errorDialogIntro {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.errorDialogContent ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--neg);
+}
+
+.errorDialogContent ul li {
+  margin-bottom: 3px;
+}
+
+.errorDialogContent .errorDialogSingle {
+  color: var(--neg);
+}
+
+#btnCopyErrorDialog {
+  min-width: 90px;
+}
+
+.btnDanger {
+  background: var(--neg);
+  color: var(--onAccent);
+  border-color: var(--neg);
+}
+
+.btnDanger:hover {
+  background: var(--dangerText);
+  border-color: var(--dangerText);
+}
+
+.confirmModal {
+  max-width: 380px;
+}
+
+/* News dialog */
+.newsModal {
+  width: min(520px, calc(100vw - 32px));
+}
+.newsIntro {
+  margin: 0 0 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.newsList {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+.newsFooter {
+  justify-content: space-between;
+}
+.newsHideLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text2);
+  cursor: pointer;
+}
+
+.confirmDialogMessage {
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin: 0;
+  color: var(--text);
+}
+
+.ieCopyErrBtn {
+  margin-left: 8px;
+  padding: 1px 7px;
+  font-size: var(--fs1);
+  background: transparent;
+  border: 1px solid var(--dangerBorder);
+  border-radius: var(--radiusSm);
+  color: var(--neg);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.ieCopyErrBtn:hover {
+  background: var(--dangerBg);
+}
+
+.settingsBtnDanger {
+  background: var(--neg);
+  border-color: var(--neg);
+  color: var(--onAccent);
+}
+
+.settingsBtnDanger:hover {
+  background: var(--dangerText);
+  border-color: var(--dangerText);
+}
+.settingsBtnDanger:disabled {
+  background: var(--dangerBorder);
+  border-color: var(--dangerBorder);
+  cursor: not-allowed;
+}
+
+.wipeFactoryGroup {
+  border-top: 2px solid var(--neg);
+  padding-top: 16px;
+  margin-top: 4px;
+}
+
+.wipeMonthSelect {
+  margin-left: 8px;
+  font-size: 13px;
+  padding: 2px 6px;
+}
+
+/* ===== First Run Wizard ================================================== */
+.firstRunBackdrop {
+  z-index: 200;
+  /* Anchored to the top so switching tabs only moves the bottom edge */
+  align-items: flex-start;
+  padding-top: max(20px, 5vh);
+}
+
+.firstRunModal {
+  max-width: 500px;
+}
+
+.firstRunTabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  gap: 4px;
+  background: var(--surface);
+}
+
+.firstRunTab {
+  padding: 8px 16px;
+  font-size: 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  color: var(--text3);
+}
+
+.firstRunTab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.firstRunBody {
+  padding-top: 16px;
+  height: 460px;
+  overflow-y: auto;
+}
+
+.frTabPanel .settingsGroup {
+  margin-bottom: 16px;
+}
+
+.firstRunIntro {
+  font-size: 14px;
+  color: var(--text3);
+  margin: 0 0 16px;
+}
+
+.frFlexRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.frFlexSign {
+  width: 52px;
+}
+.frFlexNum {
+  width: 64px;
+}
+
+.frViewChoice {
+  display: flex;
+  gap: 8px;
+}
+.frViewOption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+.frViewOption input[type="radio"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ===== About ============================================================= */
+.settingsNavItemAbout {
+  margin-top: auto;
+  padding-top: 12px !important;
+}
+
+.aboutHero {
+  padding: 0 0 20px;
+  margin-bottom: 0;
+}
+
+.aboutSectionDivider {
+  margin: 16px 0;
+  border-top: 1px solid var(--border);
+}
+
+.aboutAppName {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.aboutVersion {
+  font-size: 13px;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+
+.aboutDesc {
+  font-size: 14px;
+  color: var(--text3);
+  margin: 0 0 8px;
+  max-width: 520px;
+  line-height: 1.5;
+}
+
+.aboutAuthor {
+  font-size: 13px;
+  color: var(--text3);
+  margin: 0;
+}
+
+.aboutDbRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.aboutDbPath {
+  font-family: var(--fontMono);
+  font-size: var(--fs1);
+  color: var(--text3);
+  word-break: break-all;
+}
+
+/* A lone checkbox in a block of text sits next to its label, not at the far right */
+.aboutLogToggle {
+  justify-content: flex-start;
+  gap: 8px;
+  padding-left: 0;
+}
+.aboutLogToggle input {
+  margin-left: 0;
+}
+.aboutLogToggle .settingsLabel {
+  flex: 0 1 auto;
+}
+
+.aboutLogRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.aboutLogResult {
+  font-size: var(--fs1);
+  color: var(--text3);
+}
+
+/* Changelog */
+.aboutChangelog {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.changelogReleaseHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.changelogVersion {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.changelogDate {
+  font-size: 13px;
+  color: var(--text3);
+}
+
+.changelogList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.changelogEntry {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* Badge-less entries still need a marker, or the list reads as a paragraph */
+.changelogEntry--plain::before {
+  content: "";
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 4px;
+  height: 4px;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--text3);
+}
+
+.changelogBadge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.changelogBadge--new {
+  background: var(--stParentalBg);
+  color: var(--stParentalText);
+}
+.changelogBadge--change {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+.changelogBadge--fix {
+  background: var(--stVabBg);
+  color: var(--stVabText);
+}
+
+/* ===== Activity distribution ============================================== */
+
+/* One report period at a time: month stepping, the month's periods as tabs,
+   then the week sheet with the month summary beside it */
+.activityPage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp4);
+  padding: 28px 32px;
+  overflow-y: auto;
+  flex: 1;
+  background: transparent;
+}
+
+.activityPage.hidden {
+  display: none;
+}
+
+.activityTopBar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.activityTopBarNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.activityMonthLabel {
+  min-width: 150px;
+}
+
+.activityTopBarRight {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.activityTodayBtn,
+.actSideBtn,
+.actAddBtn {
+  font-family: inherit;
+  font-size: var(--fs1);
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radiusSm);
+  cursor: pointer;
+  color: var(--text2);
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.activityTodayBtn:hover,
+.actSideBtn:hover,
+.actAddBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Period tabs: the week number with its date range */
+.activityPeriodTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.actTab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radiusSm);
+  background: var(--surface);
+  color: var(--text2);
+  font-family: inherit;
+  font-size: var(--fs1);
+  cursor: pointer;
+}
+
+.actTab b {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.actTab span {
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+.actTab.isToday {
+  border-color: var(--accent);
+}
+
+.actTab:hover {
+  border-color: var(--accent);
+}
+
+.actTab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.actTab.active b,
+.actTab.active span {
+  color: var(--onAccent);
+}
+
+.activityLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--sp4);
+  align-items: start;
+}
+
+.activitySheetCard,
+.actSideCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowSm);
+}
+
+.activitySheetCard {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.actSheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--sp4) var(--sp5);
+  border-bottom: 1px solid var(--border);
+}
+
+.actSheetHead.isOnCall {
+  background: var(--stRedDayBg);
+}
+
+.actSheetTitleWrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.actSheetTitle {
+  margin: 0;
+  font-size: var(--fs4);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.actSheetRange {
+  font-size: var(--fs2);
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+}
+
+.actSheetNote {
+  font-size: var(--fs1);
+  font-weight: 600;
+  color: var(--stVabText);
+  background: var(--stVabBg);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.actOnCall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs1);
+  color: var(--text2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.activityTableWrap {
+  overflow-x: auto;
+}
+
+/* The sheet: activity name, one wide column per day, the week total */
+.activityTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs2);
+}
+
+.activityTable th,
+.activityTable td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  color: var(--text);
+}
+
+.activityTable .colName {
+  text-align: left;
+  width: 240px;
+  min-width: 200px;
+  padding-left: var(--sp5);
+}
+
+.activityTable thead th {
+  font-size: var(--fs1);
+  font-weight: 600;
+  color: var(--text3);
+  background: var(--surface2);
+  vertical-align: bottom;
+}
+
+.activityTable .colTotal {
+  width: 76px;
+  text-align: right;
+  padding-right: var(--sp5);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.actDayHead {
+  min-width: 84px;
+}
+
+.actDayName,
+.actDaySub {
+  display: block;
+}
+
+.actDayName {
+  font-size: var(--fs2);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.actDaySub {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.actDayHead.isToday .actDayName {
+  color: var(--accent);
+}
+
+/* Days without worked time are muted; full-day absence takes its type's tint */
+.activityTable th.activityHolidayCol,
+.activityTable td.activityHolidayCol {
+  background-color: var(--stHolidayBg);
+}
+
+.activityTable .actAbs-vacation {
+  --absBg: var(--stVacationBg);
+  --absText: var(--stVacationText);
+}
+.activityTable .actAbs-parental {
+  --absBg: var(--stParentalBg);
+  --absText: var(--stParentalText);
+}
+.activityTable .actAbs-flexleave {
+  --absBg: var(--stFlexLeaveBg);
+  --absText: var(--stFlexLeaveText);
+}
+.activityTable .actAbs-sick {
+  --absBg: var(--stSickBg);
+  --absText: var(--stSickText);
+}
+.activityTable .actAbs-vab {
+  --absBg: var(--stVabBg);
+  --absText: var(--stVabText);
+}
+.activityTable th.actAbs,
+.activityTable td.actAbs {
+  background-color: var(--absBg);
+}
+.activityTable th.actAbs .actDaySub {
+  color: var(--absText);
+  font-weight: 700;
+}
+
+.activityTable tbody .colName {
+  font-weight: 500;
+}
+
+.actNameCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+}
+
+.projName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Rename and remove sit at the end of the name, shown on row hover */
+.actRowBtns {
+  display: inline-flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.projectRow:hover .actRowBtns,
+.actRowBtns:focus-within {
+  opacity: 1;
+}
+
+.actRowBtn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--radiusSm);
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+}
+
+.actRowBtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.actRowBtn:hover {
+  background: var(--surface2);
+  color: var(--accent);
+}
+
+.actRowBtnDanger:hover {
+  color: var(--neg);
+}
+
+.activityInlineEdit {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 6px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radiusSm);
+  font: inherit;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.activityTable input.activityInput {
+  width: 100%;
+  max-width: 88px;
+  height: 34px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radiusSm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--fontMono);
+  font-size: var(--fs2);
+  font-variant-numeric: tabular-nums;
+}
+
+.activityTable input.activityInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--accentSoft);
+}
+
+.activityTable input.activityInput:disabled {
+  background: transparent;
+  border-style: dashed;
+  cursor: default;
+}
+
+.activityTable input.activityInput.overAllocated {
+  border-color: var(--neg);
+  background: var(--dangerBg);
+}
+
+/* Footer: per day how much of the worked time is distributed */
+.activityTable tfoot td {
+  border-bottom: none;
+}
+
+.activityTable .sumRow td {
+  padding-top: 10px;
+  padding-bottom: 12px;
+  background: var(--surface2);
+  font-weight: 700;
+}
+
+.actMeter {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.actMeter i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.sumRow .actMeter {
+  max-width: 88px;
+  margin: 0 auto 6px;
+}
+
+.actFootTxt {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: var(--fs1);
+  font-variant-numeric: tabular-nums;
+}
+
+.actLeft {
+  font-weight: 500;
+  color: var(--text3);
+}
+
+.sumRow td.actPartial .actLeft {
+  color: var(--stVabText);
+}
+
+.sumRow td.actDone .actMeter i {
+  background: var(--pos);
+}
+
+.sumRow td.actDone .actLeft {
+  color: var(--pos);
+}
+
+.sumRow td.actNoTime .actMeter {
+  visibility: hidden;
+}
+
+.actAddRow td {
+  text-align: left;
+  padding: 10px var(--sp5);
+}
+
+.actAddRow .actAddBtn {
+  border-style: dashed;
+}
+
+.actEmptyHint {
+  margin-left: 12px;
+  font-size: var(--fs1);
+  color: var(--text3);
+}
+
+.actNewForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actNewInput {
+  width: 280px;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radiusSm);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.actAddBtnGhost {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Month summary: read-only, one column per week */
+.activityLayout.monthMode {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.activityMonthTable .actWeekHead {
+  padding: 4px;
+}
+
+.actWeekBtn {
+  width: 100%;
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radiusSm);
+  background: transparent;
+  font: inherit;
+  color: var(--text3);
+  cursor: pointer;
+}
+
+.actWeekBtn:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.actWeekHead.isToday .actDayName {
+  color: var(--accent);
+}
+
+.actWeekHead.isOnCall .actWeekBtn {
+  background: var(--stRedDayBg);
+}
+
+.actOnCallBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--stRedDayText);
+}
+
+.actOnCallBadge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.activityMonthTable td {
+  font-variant-numeric: tabular-nums;
+}
+
+.activityMonthTable .actMonthCell {
+  color: var(--text);
+}
+
+.actMonthFoot td {
+  background: var(--surface2);
+  color: var(--text2);
+  font-weight: 600;
+}
+
+.actMonthFoot:first-child td {
+  border-top: 2px solid var(--borderStrong);
+}
+
+.actMonthLeft td.actPartial {
+  color: var(--stVabText);
+  font-weight: 700;
+}
+
+.actMonthLeft td.actDone {
+  color: var(--pos);
+  font-weight: 700;
+}
+
+.actMonthEmpty {
+  margin: 0;
+  padding: var(--sp4) var(--sp5);
+  font-size: var(--fs1);
+  color: var(--text3);
+}
+
+/* Side panel: the month the period belongs to */
+.activitySide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp4);
+}
+
+.actSideCard {
+  padding: var(--sp4);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actSideTitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+}
+
+.actSideMuted {
+  margin: 0;
+  font-size: var(--fs1);
+  color: var(--text3);
+}
+
+.actSideLine {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs1);
+}
+
+.actSideLineTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.actSideLineTop span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actSideLineTop b {
+  font-variant-numeric: tabular-nums;
+}
+
+.actSideSum {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs1);
+  color: var(--text2);
+}
+
+.actSideLeft {
+  font-weight: 700;
+  color: var(--stVabText);
+}
+
+.actSideDone {
+  font-weight: 700;
+  color: var(--pos);
+}
+
+/* ===== Activity confirm dialog ============================================ */
+
+.activityConfirmDialog {
+  padding: 0;
+  border: none;
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowMd);
+  max-width: 420px;
+  width: 100%;
+  font-family: inherit;
+  background: var(--surfaceSolid);
+}
+
+.activityConfirmDialog::backdrop {
+  background: var(--scrim);
+}
+
+.activityConfirmBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.activityConfirmTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.activityConfirmMsg {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text3);
+  line-height: 1.5;
+}
+
+.activityConfirmList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.activityConfirmList li {
+  background: var(--accentSoft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.activityConfirmBtns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.activityConfirmCancel {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radiusMd);
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.activityConfirmCancel:hover {
+  background: var(--accentSoft);
+  border-color: var(--accent);
+}
+
+.activityConfirmOk {
+  padding: 7px 16px;
+  border: none;
+  background: var(--neg);
+  color: var(--onAccent);
+  border-radius: var(--radiusMd);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.activityConfirmOk:hover {
+  background: var(--dangerText);
+}
+
+/* ===== Table view (the month as a table) ================================== */
+
+.tableView {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 2px 24px;
+}
+
+/* ── Card that wraps the whole table ──
+   .tableView does the scrolling, which puts the scrollbar outside this card
+   with air between the two. The cost is that a sticky header cannot work here:
+   the card scrolls up and takes its rounded top with it, so a header pinned to
+   the viewport loses its corners and the rows behind it fill them. Keeping the
+   scrollbar outside is a deliberate trade. A frozen header would need the card
+   to hold still instead. */
+.tblCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowSm);
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.monthTable {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs2);
+  table-layout: auto;
+}
+
+/* ── Header row ──
+   Scrolls with the table. Darker ink and a firmer rule than the body so it
+   still reads as the header. */
+.tblHeaderRow th {
+  background: var(--surface2);
+  color: var(--tblHeadText);
+  font-weight: 600;
+  font-size: var(--fs0);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--sp3) var(--sp4);
+  border: none;
+  border-bottom: 1px solid var(--tblHeadBorder);
+  text-align: left;
+  white-space: nowrap;
+}
+.tblHeaderRow th.tblNum {
+  text-align: center;
+}
+.tblHeaderRow th.tblTime {
+  text-align: left;
+}
+.tblHeaderRow th.tblNote {
+  text-align: center;
+}
+.tblHeaderRow th.tblWorkplace {
+  text-align: center;
+}
+
+/* ── Body rows: one flat surface, hairline separators ── */
+.tblRow td {
+  padding: 6px var(--sp4);
+  color: var(--text);
+  vertical-align: middle;
+  white-space: nowrap;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.08s;
+}
+.tblRow {
+  cursor: pointer;
+}
+.tblRow:hover td {
+  background: var(--accentSoft);
+}
+
+/* Column styling */
+.monthTable tbody .tblDay {
+  color: var(--text2);
+}
+.monthTable .tblWorkplace {
+  text-align: center;
+}
+.monthTable .tblNote {
+  text-align: center;
+}
+
+/* Numeric amount columns: centered */
+.tblNum {
+  text-align: center;
+  font-family: var(--fontMono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Time-of-day columns (Tid in/ut): left-aligned */
+.tblTime {
+  text-align: left;
+  font-family: var(--fontMono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Date number pill ── */
+.tblDateNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radiusSm);
+  font-family: var(--fontMono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs1);
+}
+
+/* ── Today row: accent spine + filled number chip ── */
+.tblToday td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.tblToday .tblDateNum {
+  background: var(--accentFill);
+  color: var(--onAccent);
+}
+
+/* ── Weekend rows ── */
+.tblWeekend td {
+  background: var(--stHolidayBg);
+  color: var(--text3);
+}
+
+/* ── Holiday rows (weekday public holidays), same background as weekends ── */
+.tblHoliday td {
+  background: var(--stHolidayBg);
+  color: var(--text3);
+}
+
+/* ── Holiday/halfday date number, same warm badge as the calendar view ── */
+.tblDateHoliday {
+  cursor: default;
+}
+.tblDateNumHoliday {
+  color: var(--stRedDayText);
+  font-weight: 700;
+  background: var(--stRedDayBg);
+  border: 1px solid var(--stRedDayStrong);
+  border-radius: var(--radiusSm);
+  margin: 2px 0;
+}
+
+/* ── Absence rows: spine on the first cell + one faint wash ── */
+.tblVacation td {
+  background: var(--stVacationBg);
+}
+.tblSick td {
+  background: var(--stSickBg);
+}
+.tblVab td {
+  background: var(--stVabBg);
+}
+.tblParental td {
+  background: var(--stParentalBg);
+}
+.tblFlexLeave td {
+  background: var(--stFlexLeaveBg);
+}
+
+.tblVacation td:first-child {
+  box-shadow: inset 3px 0 0 var(--stVacationStrong);
+}
+.tblSick td:first-child {
+  box-shadow: inset 3px 0 0 var(--stSickStrong);
+}
+.tblVab td:first-child {
+  box-shadow: inset 3px 0 0 var(--stVabStrong);
+}
+.tblParental td:first-child {
+  box-shadow: inset 3px 0 0 var(--stParentalStrong);
+}
+.tblFlexLeave td:first-child {
+  box-shadow: inset 3px 0 0 var(--stFlexLeaveStrong);
+}
+
+.tblVacation .tblTypeAbsence {
+  color: var(--stVacationText);
+}
+.tblSick .tblTypeAbsence {
+  color: var(--stSickText);
+}
+.tblVab .tblTypeAbsence {
+  color: var(--stVabText);
+}
+.tblParental .tblTypeAbsence {
+  color: var(--stParentalText);
+}
+.tblFlexLeave .tblTypeAbsence {
+  color: var(--stFlexLeaveText);
+}
+
+/* ── Type labels ── */
+/* Absence: coloured text only, the spine + wash already carry the type */
+.tblTypeAbsence {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+/* Workday: muted label, no background */
+.tblTypeBadge.tblTypeWorkday {
+  color: var(--text2);
+  font-size: 0.82rem;
+}
+
+/* Part-day absence chips after the type label, styled like the calendar's */
+.tblAbsChips {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.tblAbsChips:first-child {
+  margin-left: 0;
+}
+.tblAbsChip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--chipBg);
+  color: var(--chipText);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chipText) 25%, transparent);
+  white-space: nowrap;
+}
+
+/* ── Workplace badges, matching the summary bar colors ── */
+.tblWpBadge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 2px 0;
+  min-width: 54px;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.tblWpOffice {
+  background: var(--stWorkBg);
+  color: var(--stWorkText);
+}
+
+.tblWpRemote {
+  background: var(--stVabBg);
+  color: var(--stVabText);
+}
+
+.tblWpBoth {
+  background: var(--stParentalBg);
+  color: var(--stParentalText);
+}
+
+/* ── Note badge ── */
+.tblNoteHas {
+  cursor: default;
+}
+.tblNoteHas:hover .tblNoteBadge {
+  opacity: 1;
+}
+.tblNoteBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  color: var(--accent);
+  border-radius: var(--radiusSm);
+  padding: 2px 4px;
+  opacity: 0.8;
+  transition: opacity 0.1s;
+}
+
+/* ── Compact table (setting): less air so a whole month fits on a 1080p
+   screen without scrolling. Text keeps its size, only padding and badges
+   shrink. ── */
+.compactTable .tblHeaderRow th {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.compactTable .tblRow td {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.compactTable .tblDateNum {
+  height: 18px;
+}
+.compactTable .tblDateNumHoliday {
+  margin: 0;
+}
+.compactTable .tblWpBadge {
+  padding: 0;
+}
+.compactTable .tblNoteBadge {
+  padding: 0 4px;
+  vertical-align: middle;
+}
+.compactTable .tblNoteBadge svg {
+  width: 16px;
+  height: 16px;
+}
+.compactTable .tblAbsChip {
+  padding: 0 8px;
+}
+
+/* ── Flex value colors, must beat .tblRow td { color } ── */
+.tblRow td.tblFlexPos {
+  color: var(--pos);
+  font-weight: 600;
+}
+.tblRow td.tblFlexNeg {
+  color: var(--neg);
+  font-weight: 600;
+}
+
+/* ── Arbetstid header with inline Dec toggle ── */
+.tblWorkHeader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.tblDecBtn {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 5px;
+  border-radius: var(--radiusSm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+.tblDecBtn.active {
+  background: var(--accentFill);
+  color: var(--onAccent);
+  border-color: var(--accentFill);
+}
+.tblDecBtn:not(.active):hover {
+  background: var(--accentSoft);
+  color: var(--accent);
+}
+
+/* ── Open pass indicator ── */
+.tblOpenPass {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accentSoft);
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+/* ===== Primitives & system overrides =====================================
+   Placed last so equal-specificity rules here win over per-component
+   declarations above.
+   ========================================================================= */
+
+/* ── Eyebrow labels, one standard ──
+   The table view's header row is deliberately NOT in this list. It shares the
+   typography, which it declares itself, but needs a darker ink than an eyebrow
+   label so it reads as a header above the scrolling rows. Adding
+   `.monthTable thead th` here would out-specify `.tblHeaderRow th` and
+   silently undo that. */
+.summaryBoxTitle,
+.summaryBoxColHeaders,
+.statCardLabel,
+.reportSectionTitle,
+.settingsSidebarTitle,
+.settingsGroupTitle,
+.tblSummaryCardTitle {
+  font-size: var(--fs0);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+}
+
+/* Calendar headers share the eyebrow voice but keep their own surfaces */
+.weekHeaderCell,
+.weeklyHeaderCell {
+  font-size: var(--fs0);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* ── Scrollbars: thin, rounded, no track, out of the way ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollThumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollThumb);
+  border-radius: 999px;
+  /* Transparent border + background-clip leaves breathing room around the bar */
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollThumbHover);
+  background-clip: content-box;
+}
+
+/* ── Global focus ring, one standard for every interactive element ── */
+:is(button, input, select, textarea, a, [tabindex], [role="button"]):focus-visible {
+  outline: 2px solid var(--focusRing);
+  outline-offset: 2px;
+}
+
+/* ── Buttons, one family ── */
+button {
+  font-family: inherit;
+}
+
+/* Native checkboxes, radios and sliders in the theme's accent instead of
+   Windows blue */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--accentFill);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.btn,
+.pickerMonthBtn,
+.iconBtn {
+  border-radius: var(--radiusMd);
+}
+.tblDecBtn,
+.settingsCloseBtn {
+  border-radius: var(--radiusSm);
+}
+.btn,
+.btnPrimary,
+.btnGhost,
+.navBtnSmall,
+.settingsBtn,
+.pickerMonthBtn,
+.topbarIconBtn,
+.timeFormatBtn,
+.legendFilterBtn,
+.reportNavBtn,
+.sidebarNavItem,
+.settingsNavItem,
+.tblDecBtn,
+.iconBtn {
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+.btnPrimary {
+  background: var(--accentFill);
+  color: var(--onAccent);
+  border-color: var(--accentFill);
+}
+.btnPrimary:hover {
+  background: var(--accentStrong);
+  border-color: var(--accentStrong);
+  opacity: 1;
+}
+
+/* ── Cards: one radius, quiet resting elevation.
+   NOTE: .sidebar (capsule) styles itself; .summaryBox/.statCard are quiet
+   surface2 blocks inside cards; .calendarToolbar is a bare strip. ── */
+.settingsSidebar,
+.settingsGroup,
+.reportSection,
+.monthlyTableWrap,
+.tblCard {
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowSm);
+}
+.modal,
+.pickerPanel {
+  border-radius: var(--radiusLg);
+  box-shadow: var(--shadowMd);
+}
+
+/* JetBrains Mono where time values stand in columns or grids. Standalone
+   figures (Översikt cards, bar labels) use the UI font with tabular-nums. */
+.summaryBoxHero,
+.summaryColMonth,
+.summaryColTotal,
+.dayBadge,
+.dayFlexOnly,
+.weeklyStatCell,
+.tblTime,
+.tblNum,
+.monthlyDataTable td,
+.timeInput,
+.flexPlus,
+.flexMinus {
+  font-family: var(--fontMono);
+}
+
+/* Fields that borrow .timeInput's look but hold words and dates, not times */
+.holidayAddForm .timeInput,
+.holidayList .timeInput,
+#holidayGenYear,
+.holidaySearchInput,
+#holidayYearFilter,
+.wipeMonthSelect {
+  font-family: var(--fontUI);
+}
+.holidayNameInput,
+.holidaySearchInput,
+.editHolidayName {
+  text-align: left;
+}

@@ -1,0 +1,1749 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <!-- Only the app's own files may load. connect-src 'none' keeps the page off the network. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>FLEXA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../node_modules/timepicker-ui/dist/css/main.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+  </head>
+  <body class="theme-light">
+    <!-- ===== App body (sidebar + content) ===== -->
+    <div class="appBody">
+      <!-- Left floating capsule sidebar (logo on top, settings at the bottom) -->
+      <aside class="sidebar">
+        <div class="sidebarTop">
+          <span class="sidebarBrand">
+            <span class="brandName"
+              ><span class="brandSide">FLE</span
+              ><svg class="brandMark" viewBox="0 0 450 595" role="img" aria-label="X">
+                <ellipse cx="57.5" cy="50.5" rx="56" ry="51" fill="#ed1e28" />
+                <ellipse cx="225.5" cy="55.5" rx="56" ry="51" fill="#f94a22" />
+                <ellipse cx="390.5" cy="50.5" rx="56" ry="51" fill="#f94e21" />
+                <ellipse cx="141.5" cy="178" rx="52" ry="48.5" fill="#fa741b" />
+                <ellipse cx="312" cy="178" rx="52.5" ry="48.5" fill="#fc7b1b" />
+                <ellipse cx="225.5" cy="305" rx="56" ry="48.5" fill="#feac0d" />
+                <ellipse cx="137" cy="424.5" rx="54.5" ry="47" fill="#feab1c" />
+                <ellipse cx="313" cy="424.5" rx="54.5" ry="47" fill="#fec221" />
+                <ellipse cx="59.5" cy="544" rx="60" ry="50.5" fill="#fd8811" />
+                <ellipse cx="226.5" cy="540" rx="60" ry="50.5" fill="#fea00e" />
+                <ellipse cx="389.5" cy="544" rx="60" ry="50.5" fill="#fdcd05" /></svg
+              ><span class="brandSide">A</span></span
+            >
+            <span class="brandSub">TIDSREGISTRERING</span>
+          </span>
+        </div>
+        <nav class="sidebarNav">
+          <button
+            id="btnViewCalendar"
+            class="sidebarNavItem active"
+            type="button"
+            title="Registrering"
+            aria-label="Registrering"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span class="sidebarLabel">Registrering</span>
+          </button>
+
+          <button
+            id="btnViewReport"
+            class="sidebarNavItem"
+            type="button"
+            title="Översikt"
+            aria-label="Översikt"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+              <line x1="2" y1="20" x2="22" y2="20" />
+            </svg>
+            <span class="sidebarLabel">Översikt</span>
+          </button>
+
+          <button
+            id="btnViewActivity"
+            class="sidebarNavItem"
+            type="button"
+            title="Aktiviteter"
+            aria-label="Aktiviteter"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <line x1="3" y1="9" x2="21" y2="9" />
+              <line x1="3" y1="15" x2="21" y2="15" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+            </svg>
+            <span class="sidebarLabel">Aktiviteter</span>
+          </button>
+        </nav>
+
+        <div class="sidebarBottom">
+          <button
+            id="btnSettings"
+            class="topbarIconBtn"
+            title="Inställningar"
+            aria-label="Inställningar"
+            type="button"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+              />
+            </svg>
+            <span class="sidebarLabel">Inställningar</span>
+          </button>
+        </div>
+
+        <button id="btnToggleSidebar" class="sidebarToggleBtn" title="Minimera meny" type="button">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+      </aside>
+
+      <!-- Content area -->
+      <div class="contentArea">
+        <!-- Month/year picker popover -->
+        <div id="monthPickerBackdrop" class="pickerBackdrop hidden">
+          <div class="pickerPanel" role="dialog" aria-label="Välj månad och år">
+            <div class="pickerHeader">
+              <div class="pickerTitle">Välj månad</div>
+              <button id="btnCloseMonthPicker" class="btn btnGhost" type="button">X</button>
+            </div>
+
+            <div class="pickerBody">
+              <div class="pickerRow">
+                <button
+                  id="btnYearPrev"
+                  class="navBtnSmall"
+                  type="button"
+                  aria-label="Föregående år"
+                >
+                  ‹
+                </button>
+                <div id="pickerYearLabel" class="pickerYearLabel">-</div>
+                <button id="btnYearNext" class="navBtnSmall" type="button" aria-label="Nästa år">
+                  ›
+                </button>
+              </div>
+              <div id="pickerMonths" class="pickerMonths"></div>
+            </div>
+          </div>
+        </div>
+
+        <main id="mainContent" class="content">
+          <section class="card">
+            <div class="hiddenControls">
+              <select id="yearSelect"></select>
+              <select id="monthSelect"></select>
+            </div>
+
+            <div class="monthNavBar">
+              <div class="monthNav" aria-label="Månadsväljare">
+                <button
+                  id="btnPrevMonth"
+                  class="navBtnSmall"
+                  type="button"
+                  title="Föregående månad"
+                  aria-label="Föregående månad"
+                >
+                  ‹
+                </button>
+                <button id="btnToday" class="btnTodayPill" type="button" title="Gå till idag">
+                  Idag
+                </button>
+                <button
+                  id="btnNextMonth"
+                  class="navBtnSmall"
+                  type="button"
+                  title="Nästa månad"
+                  aria-label="Nästa månad"
+                >
+                  ›
+                </button>
+                <button
+                  id="btnMonthLabel"
+                  class="pageTitleBtn"
+                  type="button"
+                  title="Välj månad och år"
+                >
+                  <span id="monthLabel">-</span>
+                </button>
+              </div>
+
+              <div class="navRight">
+                <div class="zoomControl" title="Zooma ut för att få plats med mer">
+                  <button
+                    id="btnZoomOut"
+                    class="zoomBtn"
+                    type="button"
+                    aria-label="Zooma ut"
+                    title="Zooma ut"
+                  >
+                    −
+                  </button>
+                  <input
+                    id="zoomSlider"
+                    class="zoomSlider"
+                    type="range"
+                    min="80"
+                    max="100"
+                    step="5"
+                    value="100"
+                    aria-label="Zoomnivå"
+                  />
+                  <button
+                    id="btnZoomIn"
+                    class="zoomBtn"
+                    type="button"
+                    aria-label="Zooma in"
+                    title="Zooma in"
+                  >
+                    +
+                  </button>
+                  <span id="zoomValue" class="zoomValue">100 %</span>
+                </div>
+                <button
+                  id="btnFitToScreen"
+                  class="topbarIconBtn"
+                  title="Anpassa till skärm"
+                  aria-label="Anpassa till skärm"
+                  type="button"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                    <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                    <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                    <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                  </svg>
+                </button>
+
+                <div class="viewChips" aria-label="Växla vy">
+                  <button
+                    id="btnQuickCalendar"
+                    class="chipBtn active"
+                    type="button"
+                    title="Kalendervy"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="4" width="18" height="17" rx="2" />
+                      <path d="M3 9h18" />
+                    </svg>
+                    Kalender
+                  </button>
+                  <button id="btnQuickTable" class="chipBtn" type="button" title="Tabellvy">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                    Tabell
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Everything below the nav bar scales with the zoom control -->
+            <div class="zoomArea">
+              <!-- Three standalone cards; the toolbar's Översikt button shows
+                   and hides them via the animating wrapper -->
+              <div class="monthSummaryWrap" id="secOverview">
+                <div class="monthSummaryInner">
+                  <div class="monthSummary">
+                    <div id="summaryBox1" class="summaryBox"></div>
+                    <div id="summaryBox2" class="summaryBox"></div>
+                    <div id="summaryBox3" class="summaryBox"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Horizontal filter toolbar -->
+              <div class="calendarToolbar calendarLegend" id="calendarLegend">
+                <div class="toolbarLeft">
+                  <div class="timeFormatBtns">
+                    <button
+                      class="timeFormatBtn active"
+                      data-fmt="hhmm"
+                      type="button"
+                      title="HH:MM"
+                    >
+                      HH:MM
+                    </button>
+                    <button class="timeFormatBtn" data-fmt="decimal" type="button" title="Decimal">
+                      Decimal
+                    </button>
+                  </div>
+                </div>
+                <div class="toolbarCenter">
+                  <button
+                    class="legendFilterBtn"
+                    id="filterWorkplaceMode"
+                    type="button"
+                    title="Kontor / Distans"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="2" y="7" width="20" height="14" rx="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    <span class="legendFilterLabel">Kontor/Distans</span>
+                  </button>
+                  <button class="legendFilterBtn" id="filterFlexView" type="button" title="Flexvy">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                      <polyline points="17 6 23 6 23 12" />
+                    </svg>
+                    <span class="legendFilterLabel">Flexvy</span>
+                  </button>
+                  <button
+                    class="legendFilterBtn"
+                    id="filterOverview"
+                    type="button"
+                    title="Dölj översikt"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="2" y="5" width="5.5" height="14" rx="1.2" />
+                      <rect x="9.25" y="5" width="5.5" height="14" rx="1.2" />
+                      <rect x="16.5" y="5" width="5.5" height="14" rx="1.2" />
+                    </svg>
+                    <span class="legendFilterLabel">Översikt</span>
+                  </button>
+                </div>
+                <div class="toolbarRight">
+                  <div class="legendItems">
+                    <div class="legendItem" title="Semester">
+                      <span class="swatch swVacation"></span><span>Semester</span>
+                    </div>
+                    <div class="legendItem" title="Flexledig">
+                      <span class="swatch swFlexLeave"></span><span>Flexledig</span>
+                    </div>
+                    <div class="legendItem" title="Sjukdom">
+                      <span class="swatch swSick"></span><span>Sjukdom</span>
+                    </div>
+                    <div class="legendItem" title="VAB">
+                      <span class="swatch swVab"></span><span>VAB</span>
+                    </div>
+                    <div class="legendItem" title="Föräldraledig">
+                      <span class="swatch swParental"></span><span>Föräldraledig</span>
+                    </div>
+                    <div class="legendItem" title="Helgdag">
+                      <span class="swatch swHoliday"></span><span>Helgdag</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calendarLayout">
+                <div class="calendarMain">
+                  <div class="calCard" id="calCard">
+                    <div class="calCardHead">
+                      <span class="sectionTitle">Kalender</span>
+                      <span class="countBadge" id="calWeekRange"></span>
+                    </div>
+                    <div id="calendar" class="calendar"></div>
+                  </div>
+                  <div id="tableViewContainer" class="tableView hidden"></div>
+                  <div id="tableSummaryPanel" class="tableSummaryPanel hidden">
+                    <div class="tableSummarySlide">
+                      <div id="tableSummaryContent" class="tableSummaryContent"></div>
+                    </div>
+                    <button
+                      class="tableSummaryCollapseBtn"
+                      id="btnToggleTableSummary"
+                      type="button"
+                      title="Minimera"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Report / overview page (full-page) -->
+        <div id="reportPage" class="reportPage hidden">
+          <div class="reportInner">
+            <!-- Heading + year picker -->
+            <div class="reportHeader">
+              <h2 class="reportTitle">Översikt</h2>
+              <div class="reportYearNav">
+                <button id="reportYearPrev" class="reportNavBtn" type="button">&#8249;</button>
+                <span id="reportYearLabel" class="reportYearLabel">2026</span>
+                <button id="reportYearNext" class="reportNavBtn" type="button">&#8250;</button>
+              </div>
+              <div class="reportHeaderSpacer">
+                <div class="timeFormatBtns reportTimeFormatBtns">
+                  <button class="timeFormatBtn active" data-reportfmt="hhmm" type="button">
+                    HH:MM
+                  </button>
+                  <button class="timeFormatBtn" data-reportfmt="decimal" type="button">
+                    Decimal
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary cards (5) -->
+            <div class="reportSummaryRow">
+              <div class="statCard" id="statVacation">
+                <div class="statCardLabel">Semester kvar</div>
+                <div class="statCardValue">–</div>
+                <div class="statCardSub">– av – dagar använda</div>
+              </div>
+              <div class="statCard" id="statWorkdays">
+                <div class="statCardLabel">Arbetade dagar</div>
+                <div class="statCardValue">–</div>
+                <div class="statCardSub">av – planerade</div>
+              </div>
+              <div class="statCard" id="statFlex">
+                <div class="statCardLabel">Flex-saldo (totalt)</div>
+                <div class="statCardValue">–</div>
+                <div class="statCardSub">årets flex: –</div>
+              </div>
+              <div class="statCard" id="statOvertime">
+                <div class="statCardLabel">Övertid (år)</div>
+                <div class="statCardValue">–</div>
+                <div class="statCardSub">&nbsp;</div>
+              </div>
+              <div class="statCard" id="statWorkplace">
+                <div class="statCardLabel">Kontor</div>
+                <div class="statCardValue">–</div>
+                <div class="statCardSub">– av – dagar</div>
+              </div>
+            </div>
+
+            <!-- Monthly breakdown (stacked bar) -->
+            <div class="reportSection">
+              <div class="reportSectionHeader">
+                <span class="reportSectionTitle">Månadsfördelning</span>
+                <div class="reportToggleGroup">
+                  <button class="reportToggleBtn active" id="monthlyViewChart" type="button">
+                    Diagram
+                  </button>
+                  <button class="reportToggleBtn" id="monthlyViewTable" type="button">
+                    Tabell
+                  </button>
+                </div>
+                <div class="chartToggleRow" id="monthlyChartToggles">
+                  <label class="chartToggle" data-dataset="0"
+                    ><input type="checkbox" checked /> Ordinarie</label
+                  >
+                  <label class="chartToggle" data-dataset="1"
+                    ><input type="checkbox" checked /> Övertid</label
+                  >
+                  <label class="chartToggle" data-dataset="2"
+                    ><input type="checkbox" checked /> Semester</label
+                  >
+                  <label class="chartToggle" data-dataset="3"
+                    ><input type="checkbox" checked /> Sjukdom</label
+                  >
+                  <label class="chartToggle" data-dataset="4"
+                    ><input type="checkbox" checked /> VAB</label
+                  >
+                  <label class="chartToggle" data-dataset="5"
+                    ><input type="checkbox" checked /> Föräldraledig</label
+                  >
+                </div>
+              </div>
+              <div class="chartWrap" id="monthlyChartWrap">
+                <canvas id="monthlyChart"></canvas>
+              </div>
+              <div id="monthlyTableWrap" class="monthlyTableWrap hidden">
+                <table class="monthlyDataTable" id="monthlyDataTable"></table>
+              </div>
+            </div>
+
+            <!-- Bottom row: flex chart + workplace -->
+            <div class="reportBottomRow">
+              <!-- Flex & working time -->
+              <div class="reportSection reportHalf">
+                <div class="reportSectionHeader">
+                  <span class="reportSectionTitle">Flex</span>
+                  <div class="reportToggleGroup">
+                    <button class="reportToggleBtn active" id="flexViewMonthly" type="button">
+                      Månadsvis
+                    </button>
+                    <button class="reportToggleBtn" id="flexViewWeekly" type="button">
+                      Veckovis
+                    </button>
+                  </div>
+                  <div class="reportToggleGroup">
+                    <button class="reportToggleBtn active" id="flexModeAccum" type="button">
+                      Ackumulerat
+                    </button>
+                    <button class="reportToggleBtn" id="flexModePeriod" type="button">
+                      Period-netto
+                    </button>
+                  </div>
+                </div>
+                <div class="chartWrap">
+                  <canvas id="flexChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Workplace -->
+              <div class="reportSection reportHalf">
+                <div class="reportSectionHeader">
+                  <span class="reportSectionTitle">Arbetsplats</span>
+                  <div class="wpLegend">
+                    <span class="wpLegendItem"
+                      ><span class="wpLegendDot wpLegendOffice"></span>Kontor</span
+                    >
+                    <span class="wpLegendItem"
+                      ><span class="wpLegendDot wpLegendRemote"></span>Distans</span
+                    >
+                  </div>
+                </div>
+                <div id="workplaceMonthBars" class="workplaceMonthBars"></div>
+                <div id="workplaceStats" class="workplaceStats"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity distribution page (full-page): one report period at a time -->
+        <div id="activityPage" class="activityPage hidden">
+          <div class="activityTopBar">
+            <h2 class="reportTitle">Aktiviteter</h2>
+            <div class="activityTopBarNav">
+              <button
+                id="activityPrevMonth"
+                class="reportNavBtn"
+                type="button"
+                title="Föregående månad"
+              >
+                &#8249;
+              </button>
+              <span id="activityMonthLabel" class="reportYearLabel activityMonthLabel"></span>
+              <button id="activityNextMonth" class="reportNavBtn" type="button" title="Nästa månad">
+                &#8250;
+              </button>
+            </div>
+            <div class="activityTopBarRight">
+              <button id="activityToday" class="activityTodayBtn" type="button">Denna vecka</button>
+              <div class="viewChips" aria-label="Växla vy">
+                <button id="activityViewWeek" class="chipBtn active" type="button">Vecka</button>
+                <button id="activityViewMonth" class="chipBtn" type="button">Månad</button>
+              </div>
+            </div>
+          </div>
+          <div id="activityPeriodTabs" class="activityPeriodTabs" role="tablist"></div>
+          <div class="activityLayout">
+            <div id="activitySheet" class="activitySheetCard"></div>
+            <aside id="activitySide" class="activitySide"></aside>
+          </div>
+        </div>
+
+        <!-- Shared datalist for activity project autocomplete -->
+        <datalist id="activityProjectSuggestions"></datalist>
+
+        <!-- Modal -->
+        <div id="modalBackdrop" class="backdrop hidden">
+          <div class="modal">
+            <div class="modalHeader">
+              <h2 id="modalTitle"></h2>
+
+              <div class="modalHeaderActions">
+                <button id="btnResetDay" type="button" class="iconBtn" title="Nollställ">
+                  <svg
+                    class="headerIconImg"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-label="Nollställ"
+                  >
+                    <path
+                      d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"
+                    />
+                    <path d="M22 21H7" />
+                    <path d="m5 11 9 9" />
+                  </svg>
+                </button>
+
+                <button id="btnCloseModal" class="iconBtn" type="button">
+                  <svg
+                    class="headerIconImg"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-label="Stäng"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="modalBody">
+              <div id="modalError" class="modalError hidden"></div>
+
+              <div class="row">
+                <div id="workplace" class="workplaceToggle">
+                  <button type="button" class="workplaceBtn active" data-value="office">
+                    Kontoret
+                  </button>
+                  <button
+                    type="button"
+                    class="workplaceBtn"
+                    data-value="both"
+                    title="Halva dagen på kontoret, halva på distans"
+                  >
+                    Delad
+                  </button>
+                  <button type="button" class="workplaceBtn" data-value="remote">Distans</button>
+                </div>
+              </div>
+
+              <div class="passesHeader">
+                <div>Tid in</div>
+                <div>Tid ut</div>
+                <div>Typ</div>
+                <div></div>
+              </div>
+
+              <div id="passes" class="passes"></div>
+
+              <button id="btnAddPass" class="btn" type="button">+ Lägg till pass</button>
+
+              <div class="row">
+                <label class="control full">
+                  <textarea
+                    id="note"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Skriv en anteckning..."
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="modalFooter">
+              <button id="btnCancel" class="btn btnGhost" type="button">Avbryt</button>
+              <button id="btnSave" class="btn btnPrimary save" type="button">Spara</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error dialog -->
+        <div id="errorDialog" class="backdrop hidden">
+          <div class="modal">
+            <div class="modalHeader">
+              <h2>Fel</h2>
+              <div class="modalHeaderActions">
+                <button id="btnCloseErrorDialog" class="iconBtn" type="button">
+                  <svg
+                    class="headerIconImg"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-label="Stäng"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="modalBody">
+              <div id="errorDialogContent" class="errorDialogContent"></div>
+            </div>
+            <div class="modalFooter">
+              <button id="btnCopyErrorDialog" class="btn" type="button">Kopiera</button>
+              <button id="btnCloseErrorDialog2" class="btn btnPrimary" type="button">Stäng</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- News dialog -->
+        <div id="newsDialog" class="backdrop hidden">
+          <div class="modal newsModal">
+            <div class="modalHeader">
+              <h2 id="newsDialogTitle"></h2>
+            </div>
+            <div class="modalBody">
+              <p id="newsDialogIntro" class="newsIntro hidden"></p>
+              <ul id="newsDialogList" class="newsList"></ul>
+            </div>
+            <div class="modalFooter newsFooter">
+              <label class="newsHideLabel">
+                <input type="checkbox" id="newsDialogHide" />
+                <span>Visa inte igen</span>
+              </label>
+              <button id="btnCloseNewsDialog" class="btn btnPrimary" type="button">Stäng</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirm dialog -->
+        <div id="confirmDialog" class="backdrop hidden">
+          <div class="modal confirmModal">
+            <div class="modalHeader">
+              <h2 id="confirmDialogTitle"></h2>
+            </div>
+            <div class="modalBody">
+              <p id="confirmDialogMessage" class="confirmDialogMessage"></p>
+            </div>
+            <div class="modalFooter">
+              <button id="btnConfirmDialogCancel" class="btn btnGhost" type="button">Avbryt</button>
+              <button id="btnConfirmDialogOk" class="btn btnPrimary" type="button">OK</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings page (full-page, replaces main content when open) -->
+        <div id="settingsPage" class="settingsPage hidden">
+          <nav class="settingsSidebar">
+            <div class="settingsSidebarHeader">
+              <div class="settingsSidebarTitle">Inställningar</div>
+              <button
+                class="settingsCloseBtn"
+                id="btnCloseSettings"
+                type="button"
+                title="Stäng inställningar"
+              >
+                ✕
+              </button>
+            </div>
+            <div class="settingsSidebarNav">
+              <button class="settingsNavItem active" type="button" data-section="allmant">
+                Allmänt
+              </button>
+              <button class="settingsNavItem" type="button" data-section="holidays">
+                Helgdagar
+              </button>
+              <button class="settingsNavItem" type="button" data-section="importexport">
+                Import/Export
+              </button>
+              <button class="settingsNavItem" type="button" data-section="reset">
+                Återställning
+              </button>
+              <button
+                class="settingsNavItem settingsNavItemAbout"
+                type="button"
+                data-section="about"
+              >
+                Om appen
+              </button>
+            </div>
+          </nav>
+
+          <div class="settingsContent">
+            <!-- General -->
+            <div id="settingsSection_allmant" class="settingsSection">
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Månadsvy</div>
+                <div class="settingsRow">
+                  <label class="settingsLabel"
+                    >Visa per vecka-kolumn
+                    <span
+                      class="helpIcon"
+                      tabindex="0"
+                      role="img"
+                      aria-label="Visar en kolumn längst till höger i kalendern med arbetad tid, flex och övertid per vecka. Gäller bara kalendervyn, inte tabellvyn."
+                      data-help="Visar en kolumn längst till höger i kalendern med arbetad tid, flex och övertid per vecka. Gäller bara kalendervyn, inte tabellvyn."
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 8h.01" /></svg></span
+                  ></label>
+                  <input type="checkbox" id="settingShowWeekly" />
+                </div>
+                <div class="settingsRow">
+                  <label class="settingsLabel"
+                    >Visa spilldagar
+                    <span
+                      class="helpIcon"
+                      tabindex="0"
+                      role="img"
+                      aria-label="Fyller kalenderns tomma rutor i början och slutet av månaden med dagar från föregående och nästa månad. De visas nedtonade och går inte att klicka på."
+                      data-help="Fyller kalenderns tomma rutor i början och slutet av månaden med dagar från föregående och nästa månad. De visas nedtonade och går inte att klicka på."
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 8h.01" /></svg></span
+                  ></label>
+                  <input type="checkbox" id="settingShowOverflow" />
+                </div>
+                <div class="settingsRow">
+                  <label class="settingsLabel" for="settingCompactTable"
+                    >Kompakt tabell
+                    <span
+                      class="helpIcon"
+                      tabindex="0"
+                      role="img"
+                      aria-label="Tätare rader i tabellvyn, så att hela månaden får plats på skärmen utan att skrolla. Texten behåller sin storlek."
+                      data-help="Tätare rader i tabellvyn, så att hela månaden får plats på skärmen utan att skrolla. Texten behåller sin storlek."
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 8h.01" /></svg></span
+                  ></label>
+                  <input type="checkbox" id="settingCompactTable" />
+                </div>
+              </div>
+
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Arbetsplats</div>
+                <div class="settingsRow">
+                  <label class="settingsLabel" for="settingOfficeTarget"
+                    >Mål för kontorsnärvaro
+                    <span
+                      class="helpIcon"
+                      tabindex="0"
+                      role="img"
+                      aria-label="Hur stor andel av arbetsdagarna som ska vara på kontoret. Översikt varnar när årets kontorsandel ligger under målet. 0 stänger av varningen."
+                      data-help="Hur stor andel av arbetsdagarna som ska vara på kontoret. Översikt varnar när årets kontorsandel ligger under målet. 0 stänger av varningen."
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 8h.01" /></svg></span
+                  ></label>
+                  <div class="settingsTimeRange">
+                    <input
+                      type="number"
+                      id="settingOfficeTarget"
+                      class="timeInput settingsTimeInput"
+                      min="0"
+                      max="100"
+                      step="1"
+                    />
+                    <span class="settingsTimeSep">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Aktiviteter</div>
+                <div class="settingsRow">
+                  <label class="settingsLabel" for="settingActivityWeekMode"
+                    >Veckoindelning
+                    <span
+                      class="helpIcon"
+                      tabindex="0"
+                      role="img"
+                      aria-label="Hur en vecka som går över ett månadsskifte delas upp. Slå ihop korta delar: blir bara en eller två vardagar över i början eller slutet av en månad följer de med närmaste hela vecka. Dela alltid vid månadsskifte: veckan blir två perioder, en i varje månad. Hela veckor: alltid måndag–söndag."
+                      data-help="Hur en vecka som går över ett månadsskifte delas upp.&#10;&#10;Slå ihop korta delar: blir bara en eller två vardagar över i början eller slutet av en månad följer de med närmaste hela vecka.&#10;&#10;Dela alltid vid månadsskifte: veckan blir två perioder, en i varje månad.&#10;&#10;Hela veckor: alltid måndag–söndag."
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 8h.01" /></svg></span
+                  ></label>
+                  <select id="settingActivityWeekMode" class="settingsSelect">
+                    <option value="report">Slå ihop korta delar</option>
+                    <option value="month">Dela alltid vid månadsskifte</option>
+                    <option value="week">Hela veckor</option>
+                  </select>
+                </div>
+                <div class="settingsRow">
+                  <label class="settingsLabel" for="settingActivityYearEnd"
+                    >31 december som egen period
+                    <span
+                      class="helpIcon"
+                      tabindex="0"
+                      role="img"
+                      aria-label="Vissa tidrapporter har 31 december som en egen sista vecka, till exempel för korrigeringar inför årsskiftet. Gäller bara när korta delar slås ihop."
+                      data-help="Vissa tidrapporter har 31 december som en egen sista vecka, till exempel för korrigeringar inför årsskiftet. Gäller bara när korta delar slås ihop."
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 8h.01" /></svg></span
+                  ></label>
+                  <input type="checkbox" id="settingActivityYearEnd" />
+                </div>
+              </div>
+
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Utseende</div>
+                <div class="settingsRow">
+                  <label class="settingsLabel" for="settingTheme">Tema</label>
+                  <select id="settingTheme" class="settingsSelect"></select>
+                </div>
+                <div class="settingsRow">
+                  <label class="settingsLabel" for="settingGlass">Genomskinlighet</label>
+                  <select id="settingGlass" class="settingsSelect">
+                    <option value="1">Av</option>
+                    <option value="0.7">Låg</option>
+                    <option value="0.5">Medel</option>
+                    <option value="0.3">Hög</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Arbetstid</div>
+                <div class="settingsRow">
+                  <label class="settingsLabel">Fulldag</label>
+                  <div class="settingsTimeRange">
+                    <input
+                      type="text"
+                      id="settingFulldayStart"
+                      class="timeInput settingsTimeInput"
+                      placeholder="08:00"
+                    />
+                    <span class="settingsTimeSep">–</span>
+                    <input
+                      type="text"
+                      id="settingFulldayEnd"
+                      class="timeInput settingsTimeInput"
+                      placeholder="16:27"
+                    />
+                  </div>
+                </div>
+                <div class="settingsRow">
+                  <label class="settingsLabel">Halvdag</label>
+                  <div class="settingsTimeRange">
+                    <input
+                      type="text"
+                      id="settingHalfdayStart"
+                      class="timeInput settingsTimeInput"
+                      placeholder="08:00"
+                    />
+                    <span class="settingsTimeSep">–</span>
+                    <input
+                      type="text"
+                      id="settingHalfdayEnd"
+                      class="timeInput settingsTimeInput"
+                      placeholder="11:57"
+                    />
+                  </div>
+                </div>
+                <div class="settingsRow">
+                  <label class="settingsLabel">Lunch</label>
+                  <div class="settingsTimeRange">
+                    <input
+                      type="number"
+                      id="settingLunchMinutes"
+                      class="timeInput settingsTimeInput"
+                      min="0"
+                      max="120"
+                      step="5"
+                    />
+                    <span class="settingsTimeSep">minuter</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Semester</div>
+                <div class="settingsRow">
+                  <label class="settingsLabel">Dagar du får per år</label>
+                  <input
+                    type="number"
+                    id="settingVacationDaysPerYear"
+                    class="timeInput settingsTimeInput"
+                    min="0"
+                    max="365"
+                    step="1"
+                  />
+                </div>
+                <div class="settingsRow">
+                  <label class="settingsLabel">Inrullade dagar från föregående år</label>
+                  <input
+                    type="number"
+                    id="settingVacationCarryover"
+                    class="timeInput settingsTimeInput settingsReadOnly"
+                    readonly
+                  />
+                </div>
+                <div class="settingsRow settingsTotalRow">
+                  <label class="settingsLabel"><strong>Totalt tillgängliga i år</strong></label>
+                  <span id="settingVacationTotal" class="settingsTotal">25</span>
+                </div>
+              </div>
+
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Tidväljare</div>
+                <div class="settingsRow">
+                  <label class="settingsLabel" for="timePickerModeSelect">Läge</label>
+                  <select id="timePickerModeSelect" class="settingsSelect">
+                    <option value="analog">Analog klocka</option>
+                    <option value="dropdown">Scroller (timmar och minuter)</option>
+                  </select>
+                </div>
+              </div>
+
+              <p id="settingsValidationError" class="modalError hidden"></p>
+
+              <div class="settingsActions">
+                <button id="btnCancelSettings" class="btn btnGhost" type="button">Avbryt</button>
+                <button id="btnSaveSettings" class="btn btnPrimary save" type="button">
+                  Spara
+                </button>
+              </div>
+            </div>
+
+            <!-- Holidays -->
+            <div id="settingsSection_holidays" class="settingsSection hidden">
+              <!-- Add holiday -->
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Lägg till helgdag</div>
+                <div class="holidayAddForm">
+                  <input type="date" id="holidayDate" class="timeInput" />
+                  <input
+                    type="text"
+                    id="holidayName"
+                    maxlength="100"
+                    class="timeInput holidayNameInput"
+                    placeholder="Namn"
+                  />
+                  <select id="holidayType" class="timeInput">
+                    <option value="holiday">Helgdag</option>
+                    <option value="halfday">Halvdag</option>
+                  </select>
+                  <button id="btnAddHoliday" class="btn btnPrimary save" type="button">
+                    Lägg till
+                  </button>
+                </div>
+                <div id="holidayAddError" class="modalError hidden"></div>
+              </div>
+
+              <!-- Generate holidays -->
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Generera helgdagar</div>
+                <div class="holidayRuleIntro">
+                  Lagstadgade helgdagar tas alltid med. Välj om dagarna nedan ska vara lediga,
+                  halvdagar eller vanliga arbetsdagar. Appen lägger själv in helgdagar för nästa år
+                  från 1 december. Ändrar du reglerna för ett år som redan finns, generera om det
+                  med "Skriv över befintliga".
+                </div>
+                <div id="holidayRuleList" class="holidayRuleList"></div>
+                <div class="holidayGenForm">
+                  <select id="holidayGenYear" class="timeInput"></select>
+                  <button id="btnGenerateHolidays" class="btn" type="button">Generera</button>
+                </div>
+                <div id="holidayGenPreview" class="hidden">
+                  <div id="holidayGenSummary" class="holidayGenSummary"></div>
+                  <div id="holidayGenList" class="holidayGenList"></div>
+                  <div class="holidayGenActions">
+                    <div class="ieRadioGroup">
+                      <label class="ieRadioLabel">
+                        <input type="radio" name="holidayGenMode" value="ignore" checked />
+                        Hoppa över befintliga
+                      </label>
+                      <label class="ieRadioLabel">
+                        <input type="radio" name="holidayGenMode" value="overwrite" />
+                        Skriv över befintliga
+                      </label>
+                    </div>
+                    <button id="btnConfirmGenHolidays" class="btn btnPrimary" type="button">
+                      Lägg till i appen
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- List with search on top -->
+              <div class="settingsGroup">
+                <div class="holidayListHeader">
+                  <input
+                    type="text"
+                    id="holidaySearch"
+                    class="timeInput holidaySearchInput"
+                    placeholder="Sök..."
+                  />
+                  <select id="holidayYearFilter" class="timeInput"></select>
+                </div>
+                <div id="holidayList" class="holidayList"></div>
+              </div>
+            </div>
+
+            <!-- Import/Export -->
+            <div id="settingsSection_importexport" class="settingsSection hidden">
+              <!-- Export -->
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Exportera data</div>
+                <p class="settingsGroupDesc">
+                  Välj vilken data som ska exporteras till en JSON-fil.
+                </p>
+                <div class="ieRadioGroup">
+                  <label class="ieRadioLabel">
+                    <input type="radio" name="exportType" value="settings" checked />
+                    Inställningar
+                    <span class="ieRadioHint">(arbetstider, semester, helgdagar)</span>
+                  </label>
+                  <label class="ieRadioLabel">
+                    <input type="radio" name="exportType" value="holidays" />
+                    Helgdagar <span class="ieRadioHint">(helgdagar och halvdagar)</span>
+                  </label>
+                  <label class="ieRadioLabel">
+                    <input type="radio" name="exportType" value="tidsdata" />
+                    Tidsdata <span class="ieRadioHint">(alla registrerade dagar och pass)</span>
+                  </label>
+                  <label class="ieRadioLabel">
+                    <input type="radio" name="exportType" value="full" />
+                    Full export <span class="ieRadioHint">(allt ovanstående)</span>
+                  </label>
+                </div>
+                <div class="ieActionRow">
+                  <button id="btnExportData" class="settingsBtn" type="button">Exportera…</button>
+                  <span id="exportDataResult" class="ieResultMsg"></span>
+                </div>
+              </div>
+
+              <!-- Import -->
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Importera data</div>
+                <p class="settingsGroupDesc">
+                  Välj en tidigare exporterad fil. Importen
+                  <strong>ersätter all befintlig data</strong>
+                  av samma typ. Detta går inte att ångra.
+                </p>
+                <div class="ieFileRow">
+                  <button id="btnChooseDataImportFile" class="settingsBtn" type="button">
+                    Välj fil…
+                  </button>
+                  <span id="dataImportFileName" class="ieFileName">Ingen fil vald</span>
+                </div>
+                <div class="ieActionRow">
+                  <button
+                    id="btnImportData"
+                    class="settingsBtn settingsBtnDanger"
+                    type="button"
+                    disabled
+                  >
+                    Importera och ersätt data
+                  </button>
+                  <span id="importDataResult" class="ieResultMsg"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reset -->
+            <div id="settingsSection_reset" class="settingsSection hidden">
+              <!-- Time data -->
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Tidsdata</div>
+                <p class="settingsGroupDesc">Radera registrerade dagar och pass.</p>
+                <div class="ieRadioGroup">
+                  <label class="ieRadioLabel">
+                    <input type="radio" name="wipeTimedataScope" value="all" checked /> All tidsdata
+                  </label>
+                  <label class="ieRadioLabel">
+                    <input type="radio" name="wipeTimedataScope" value="month" /> Välj månad
+                    <select
+                      id="wipeTimedataMonthSelect"
+                      class="timeInput wipeMonthSelect"
+                      disabled
+                    ></select>
+                  </label>
+                </div>
+                <div class="ieActionRow">
+                  <button id="btnWipeTimedata" class="settingsBtn settingsBtnDanger" type="button">
+                    Radera tidsdata
+                  </button>
+                  <span id="wipeTimedataResult" class="ieResultMsg"></span>
+                </div>
+              </div>
+
+              <!-- Holidays -->
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Helgdagar</div>
+                <p class="settingsGroupDesc">Radera alla sparade helgdagar och halvdagar.</p>
+                <div class="ieActionRow">
+                  <button id="btnWipeHolidays" class="settingsBtn settingsBtnDanger" type="button">
+                    Radera alla helgdagar
+                  </button>
+                  <span id="wipeHolidaysResult" class="ieResultMsg"></span>
+                </div>
+              </div>
+
+              <!-- Settings -->
+              <div class="settingsGroup">
+                <div class="settingsGroupTitle">Inställningar</div>
+                <p class="settingsGroupDesc">
+                  Återställer arbetstider, semester och övriga inställningar till fabriksvärden.
+                  Tidsdata och helgdagar påverkas inte.
+                </p>
+                <div class="ieActionRow">
+                  <button id="btnWipeSettings" class="settingsBtn settingsBtnDanger" type="button">
+                    Återställ inställningar
+                  </button>
+                  <span id="wipeSettingsResult" class="ieResultMsg"></span>
+                </div>
+              </div>
+
+              <!-- Factory reset -->
+              <div class="settingsGroup wipeFactoryGroup">
+                <div class="settingsGroupTitle">Fabriksåterställning</div>
+                <p class="settingsGroupDesc">
+                  Raderar <strong>all data</strong> (tidsdata, helgdagar och inställningar) och
+                  återställer appen till ursprungligt skick.
+                </p>
+                <div class="ieActionRow">
+                  <button id="btnFactoryReset" class="settingsBtn settingsBtnDanger" type="button">
+                    Fabriksåterställning
+                  </button>
+                  <span id="factoryResetResult" class="ieResultMsg"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- About -->
+            <div id="settingsSection_about" class="settingsSection hidden">
+              <div class="settingsGroup">
+                <div class="aboutHero">
+                  <div class="aboutAppName">FLEXA</div>
+                  <div class="aboutVersion">Version <span id="aboutVersion">–</span></div>
+                  <p class="aboutDesc">
+                    Ett enkelt verktyg för att registrera arbetstid, hålla koll på flex-saldo, få en
+                    översikt över semester och närvaro och fördela tiden på projekt.
+                  </p>
+                  <p class="aboutAuthor">Utvecklad av Peter Hedman</p>
+                </div>
+
+                <div class="aboutSectionDivider"></div>
+                <div class="settingsGroupTitle">Databasplats</div>
+                <p class="settingsGroupDesc">Datan lagras lokalt på din dator.</p>
+                <div class="aboutDbRow">
+                  <span id="aboutDbPath" class="aboutDbPath">–</span>
+                  <button id="btnCopyDbPath" class="settingsBtn" type="button">Kopiera</button>
+                </div>
+
+                <div class="aboutSectionDivider"></div>
+                <div class="settingsGroupTitle">Felsökning</div>
+                <p class="settingsGroupDesc">
+                  Fel sparas i en loggfil på din dator. Om något inte fungerar kan du skicka loggen
+                  till utvecklaren.
+                </p>
+                <div class="settingsRow aboutLogToggle">
+                  <input type="checkbox" id="settingVerboseLog" />
+                  <label class="settingsLabel" for="settingVerboseLog"
+                    >Detaljerad loggning
+                    <span
+                      class="helpIcon"
+                      tabindex="0"
+                      role="img"
+                      aria-label="Loggar vad appen gör och hur lång tid det tar, som stöd vid felsökning. Fel och varningar loggas alltid. Loggen innehåller inga registrerade tider, anteckningar eller namn och skickas aldrig någonstans."
+                      data-help="Loggar vad appen gör och hur lång tid det tar, som stöd vid felsökning. Fel och varningar loggas alltid. Loggen innehåller inga registrerade tider, anteckningar eller namn och skickas aldrig någonstans."
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 8h.01" /></svg></span
+                  ></label>
+                </div>
+                <div class="aboutLogRow">
+                  <button id="btnOpenLogFolder" class="settingsBtn" type="button">
+                    Öppna loggmappen
+                  </button>
+                  <button
+                    id="btnCopyLog"
+                    class="settingsBtn"
+                    type="button"
+                    title="Kopierar loggfilens innehåll som text till urklipp, så att du kan klistra in den i ett mejl eller meddelande"
+                  >
+                    Kopiera logg
+                  </button>
+                  <span id="logActionResult" class="aboutLogResult" aria-live="polite"></span>
+                </div>
+
+                <div class="aboutSectionDivider"></div>
+                <div class="settingsGroupTitle">Versionshistorik</div>
+                <div id="aboutChangelog" class="aboutChangelog"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Short notice in the corner -->
+        <div id="appToast" class="appToast hidden" role="status"></div>
+
+        <!-- First Run Wizard -->
+        <div id="firstRunBackdrop" class="backdrop firstRunBackdrop hidden">
+          <div class="modal firstRunModal">
+            <div class="modalHeader">Välkommen till FLEXA</div>
+
+            <!-- Tabs -->
+            <div class="firstRunTabs">
+              <button class="firstRunTab active" data-tab="setup" type="button">
+                Inställningar
+              </button>
+              <button class="firstRunTab" data-tab="import" type="button">Importera backup</button>
+            </div>
+
+            <div class="modalBody firstRunBody">
+              <!-- ── Tab: Settings ── -->
+              <div id="frTabSetup" class="frTabPanel">
+                <p class="firstRunIntro">
+                  Ange dina uppgifter nedan för att komma igång eller välj att importera från en
+                  backup.
+                </p>
+
+                <div class="settingsGroup">
+                  <div class="settingsGroupTitle">Ingående flex-saldo</div>
+                  <p class="settingsGroupDesc">
+                    Om det är första gången du använder appen kan du här ange ditt sparade
+                    flex-saldo (detta går inte att ändra senare).
+                  </p>
+                  <div class="settingsRow">
+                    <label class="settingsLabel">Saldo</label>
+                    <div class="frFlexRow">
+                      <select id="frFlexSign" class="timeInput frFlexSign">
+                        <option value="1">+</option>
+                        <option value="-1">−</option>
+                      </select>
+                      <input
+                        type="number"
+                        id="frFlexHours"
+                        class="timeInput frFlexNum"
+                        min="0"
+                        value="0"
+                      />
+                      tim
+                      <input
+                        type="number"
+                        id="frFlexMinutes"
+                        class="timeInput frFlexNum"
+                        min="0"
+                        max="59"
+                        value="0"
+                      />
+                      min
+                    </div>
+                  </div>
+                </div>
+
+                <p class="firstRunIntro">
+                  Arbetstider och semester kan justeras senare under Inställningar.
+                </p>
+
+                <div class="settingsGroup">
+                  <div class="settingsGroupTitle">Arbetstider</div>
+                  <div class="settingsRow">
+                    <label class="settingsLabel"
+                      >Fulldag
+                      <span
+                        class="helpIcon"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Ordinarie arbetstid en vanlig arbetsdag, inklusive lunch. Den styr hur mycket du ska arbeta per dag och föreslås när du lägger in tid."
+                        data-help="Ordinarie arbetstid en vanlig arbetsdag, inklusive lunch. Den styr hur mycket du ska arbeta per dag och föreslås när du lägger in tid."
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="M12 11v5" />
+                          <path d="M12 8h.01" /></svg></span
+                    ></label>
+                    <div class="settingsTimeRange">
+                      <input
+                        type="text"
+                        id="frFulldayStart"
+                        class="timeInput settingsTimeInput"
+                        placeholder="08:00"
+                      />
+                      <span class="settingsTimeSep">–</span>
+                      <input
+                        type="text"
+                        id="frFulldayEnd"
+                        class="timeInput settingsTimeInput"
+                        placeholder="16:27"
+                      />
+                    </div>
+                  </div>
+                  <div class="settingsRow">
+                    <label class="settingsLabel"
+                      >Halvdag
+                      <span
+                        class="helpIcon"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Arbetstid på halvdagar, till exempel trettondagsafton och skärtorsdag. Ingen lunch dras av på halvdagar."
+                        data-help="Arbetstid på halvdagar, till exempel trettondagsafton och skärtorsdag. Ingen lunch dras av på halvdagar."
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="M12 11v5" />
+                          <path d="M12 8h.01" /></svg></span
+                    ></label>
+                    <div class="settingsTimeRange">
+                      <input
+                        type="text"
+                        id="frHalfdayStart"
+                        class="timeInput settingsTimeInput"
+                        placeholder="08:00"
+                      />
+                      <span class="settingsTimeSep">–</span>
+                      <input
+                        type="text"
+                        id="frHalfdayEnd"
+                        class="timeInput settingsTimeInput"
+                        placeholder="11:57"
+                      />
+                    </div>
+                  </div>
+                  <div class="settingsRow">
+                    <label class="settingsLabel"
+                      >Lunch
+                      <span
+                        class="helpIcon"
+                        tabindex="0"
+                        role="img"
+                        aria-label="Dras av automatiskt från arbetad tid på vanliga arbetsdagar, om du inte har lagt in ett eget lunchpass."
+                        data-help="Dras av automatiskt från arbetad tid på vanliga arbetsdagar, om du inte har lagt in ett eget lunchpass."
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="M12 11v5" />
+                          <path d="M12 8h.01" /></svg></span
+                    ></label>
+                    <div class="settingsTimeRange">
+                      <input
+                        type="number"
+                        id="frLunchMinutes"
+                        class="timeInput settingsTimeInput"
+                        min="0"
+                        max="120"
+                        step="5"
+                      />
+                      <span class="settingsTimeSep">minuter</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settingsGroup">
+                  <div class="settingsGroupTitle">Semester</div>
+                  <div class="settingsRow">
+                    <label class="settingsLabel">Dagar per år</label>
+                    <input
+                      type="number"
+                      id="frVacationDays"
+                      class="timeInput settingsTimeInput"
+                      min="0"
+                      max="365"
+                      step="1"
+                    />
+                  </div>
+                  <div class="settingsRow">
+                    <label class="settingsLabel">Sparade dagar</label>
+                    <input
+                      type="number"
+                      id="frVacationCarryover"
+                      class="timeInput settingsTimeInput"
+                      min="0"
+                      max="365"
+                      step="1"
+                      value="0"
+                    />
+                  </div>
+                  <p class="settingsGroupDesc">
+                    Sparade dagar är dagar du samlat på dig utöver årets kvot, dvs outnyttjade dagar
+                    från förra året.
+                  </p>
+                </div>
+
+                <div class="settingsGroup">
+                  <div class="settingsGroupTitle">Månadsvy</div>
+                  <div class="settingsRow">
+                    <label class="settingsLabel">Standardvy</label>
+                    <div class="frViewChoice">
+                      <label class="frViewOption">
+                        <input
+                          type="radio"
+                          name="frViewMode"
+                          id="frViewCalendar"
+                          value="calendar"
+                          checked
+                        />
+                        <span>Kalender</span>
+                      </label>
+                      <label class="frViewOption">
+                        <input type="radio" name="frViewMode" id="frViewTable" value="table" />
+                        <span>Tabell</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settingsGroup">
+                  <div class="settingsGroupTitle">Helgdagar</div>
+                  <p class="settingsGroupDesc">
+                    Helgdagar läggs in automatiskt. Lagstadgade helgdagar tas alltid med, och
+                    reglerna nedan är förvalda.
+                  </p>
+                  <details class="frHolidayRules">
+                    <summary>Anpassa helgdagsregler</summary>
+                    <div id="frHolidayRuleList" class="holidayRuleList"></div>
+                  </details>
+                </div>
+              </div>
+
+              <!-- ── Tab: Import ── -->
+              <div id="frTabImport" class="frTabPanel hidden">
+                <p class="firstRunIntro">
+                  Importera en tidigare exporterad backup för att återställa all data och alla
+                  inställningar. Appen stänger guiden automatiskt när importen är klar.
+                </p>
+                <div class="settingsGroup">
+                  <div class="settingsGroupTitle">Välj fil</div>
+                  <p class="settingsGroupDesc">
+                    Filen ska vara en JSON-fil exporterad via Inställningar → Import/Export.
+                  </p>
+                  <div class="ieFileRow">
+                    <button id="btnFirstRunChooseFile" class="settingsBtn" type="button">
+                      Välj fil…
+                    </button>
+                    <span id="firstRunImportFileName" class="ieFileName">Ingen fil vald</span>
+                  </div>
+                  <div class="ieActionRow">
+                    <button
+                      id="btnFirstRunImport"
+                      class="settingsBtn settingsBtnDanger"
+                      type="button"
+                      disabled
+                    >
+                      Importera och återställ data
+                    </button>
+                    <span id="firstRunImportResult" class="ieResultMsg"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- /modalBody -->
+
+            <div id="firstRunError" class="modalError firstRunError hidden" role="alert"></div>
+            <div class="modalFooter">
+              <button id="btnFirstRunSkip" class="btn btnGhost" type="button">Hoppa över</button>
+              <button id="btnFirstRunSave" class="btn btnPrimary save" type="button">
+                Kom igång!
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note tooltip (shared, repositioned on demand) -->
+        <div id="noteTooltip" class="noteTooltip" aria-hidden="true"></div>
+      </div>
+      <!-- /contentArea -->
+    </div>
+    <!-- /appBody -->
+
+    <script src="../node_modules/timepicker-ui/dist/index.umd.js"></script>
+    <script src="../node_modules/chart.js/dist/chart.umd.js"></script>
+    <script src="news.js"></script>
+    <script src="periods.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>
