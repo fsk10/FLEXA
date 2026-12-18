@@ -1,9 +1,11 @@
 // main.js
+const fs = require("fs");
 const path = require("path");
-const { app, BrowserWindow, Menu, screen, session } = require("electron");
+const { app, BrowserWindow, Menu, dialog, screen, session } = require("electron");
 const { registerIpc } = require("./main/ipc");
 const log = require("./main/log");
-const { getSetting, setSetting } = require("./main/db");
+const location = require("./main/location");
+const { openDb, closeDb, copyDatabaseFile, getSetting, setSetting } = require("./main/db");
 const { zoomedMinSize } = require("./main/appConfig");
 
 const DEFAULT_BOUNDS = { width: 1850, height: 1100 };
@@ -20,7 +22,7 @@ let saveBoundsTimer = null;
 function removeUpdaterCopy() {
   const local = process.env.LOCALAPPDATA;
   if (!local || !path.isAbsolute(local)) return;
-  require("fs").rm(path.join(local, "flexa-updater"), { recursive: true, force: true }, (err) => {
+  fs.rm(path.join(local, "flexa-updater"), { recursive: true, force: true }, (err) => {
     if (err) log.error("main", "flexa-updater kunde inte tas bort", err);
   });
 }
@@ -160,6 +162,197 @@ function createWindow() {
   }
 }
 
+// ── Database at start-up ──────────────────────────────────────────────────────
+
+// Portable mode keeps everything next to the program. It is decided before
+// the single-instance lock is requested, since that lock lives in the data
+// folder. Returns false when the folder next to the program cannot be written.
+function initLocation() {
+  try {
+    location.init();
+    return true;
+  } catch {
+    dialog.showErrorBox(
+      "FLEXA",
+      "Den portabla versionen sparar sin data i mappen data bredvid programmet, men den " +
+        "mappen går inte att skriva i.\n\nFlytta FLEXA-mappen till en plats där du får spara " +
+        "filer, till exempel Dokument eller ett USB-minne."
+    );
+    return false;
+  }
+}
+
+// First start of the portable version on a computer where an installed FLEXA
+// has data: offer to bring it along. Asked once, since an empty database is
+// created right after a no.
+function offerExistingData() {
+  if (!location.isPortable()) return;
+  const target = location.getDbPath();
+  const existing = path.join(location.getDefaultUserData(), location.DB_FILE);
+  if (fs.existsSync(target) || !fs.existsSync(existing)) return;
+
+  const choice = dialog.showMessageBoxSync({
+    type: "question",
+    title: "FLEXA",
+    message: "Vill du ta med dina registreringar?",
+    detail:
+      "Den här versionen av FLEXA är portabel och sparar allt i mappen data bredvid " +
+      "programmet. På den här datorn finns redan registreringar från en tidigare FLEXA.\n\n" +
+      "Kopiera dem om du vill fortsätta där du var. Originalet ligger kvar orört.",
+    buttons: ["Kopiera hit", "Börja tomt"],
+    defaultId: 0,
+    cancelId: 1,
+    noLink: true,
+  });
+  if (choice !== 0) return;
+  try {
+    copyDatabaseFile(existing, target);
+  } catch {
+    log.error("db", "befintlig data kunde inte kopieras till den portabla mappen");
+    dialog.showMessageBoxSync({
+      type: "warning",
+      title: "FLEXA",
+      message: "Registreringarna kunde inte kopieras",
+      detail:
+        "FLEXA startar med en tom databas. Du kan flytta över dina registreringar med Exportera " +
+        "och Importera under Inställningar.",
+      buttons: ["OK"],
+    });
+  }
+}
+
+// A database the user has moved may be out of reach (network share, synced
+// folder, removable disk). FLEXA then never starts on an empty or a local
+// database by itself: the user decides.
+function askAboutMissingDatabase() {
+  const choice = dialog.showMessageBoxSync({
+    type: "warning",
+    title: "FLEXA",
+    message: "Databasen kunde inte nås",
+    detail:
+      `Databasen ska ligga här:\n${location.getDbPath()}\n\n` +
+      "Kontrollera att mappen går att nå, till exempel att nätverket eller synkningen är " +
+      "igång, och försök igen.\n\n" +
+      "Den lokala databasen på den här datorn innehåller inte det du registrerat efter att " +
+      "databasen flyttades.",
+    buttons: ["Försök igen", "Välj mapp…", "Använd lokal databas", "Avsluta"],
+    defaultId: 0,
+    cancelId: 3,
+    noLink: true,
+  });
+  if (choice === 0) return true;
+  if (choice === 1) {
+    const picked = dialog.showOpenDialogSync({
+      title: "Välj mappen där databasen ligger",
+      buttonLabel: "Välj mapp",
+      properties: ["openDirectory"],
+    });
+    if (!picked?.length) return true;
+    if (fs.existsSync(path.join(picked[0], location.DB_FILE))) {
+      location.setDataDir(picked[0]);
+    } else {
+      dialog.showMessageBoxSync({
+        type: "info",
+        title: "FLEXA",
+        message: "Ingen FLEXA-databas i mappen",
+        detail: "Mappen innehåller ingen fil med namnet flexa.sqlite.",
+        buttons: ["OK"],
+      });
+    }
+    return true;
+  }
+  if (choice === 2) {
+    location.setDataDir(null);
+    return true;
+  }
+  return false;
+}
+
+// Opens the database before any window exists. Returns false when the app
+// should quit instead of starting.
+function openDatabaseOrAsk() {
+  for (;;) {
+    try {
+      openDb();
+    } catch (err) {
+      if (err.code === "DB_LOCATION_MISSING") {
+        if (askAboutMissingDatabase()) continue;
+        return false;
+      }
+      if (err.code === "DB_NEWER_SCHEMA") {
+        dialog.showMessageBoxSync({
+          type: "warning",
+          title: "FLEXA",
+          message: "Databasen kommer från en nyare version av FLEXA",
+          detail:
+            "Databasen har använts med en nyare version, till exempel på en annan dator. " +
+            `Uppdatera FLEXA på den här datorn (nu ${app.getVersion()}) och starta igen.`,
+          buttons: ["Avsluta"],
+        });
+        return false;
+      }
+      // Any other failure is in the log; the window opens and reports it
+      return true;
+    }
+
+    const other = location.lockedByOther();
+    if (other) {
+      const choice = dialog.showMessageBoxSync({
+        type: "warning",
+        title: "FLEXA",
+        message: `Databasen är öppen på datorn ${other}`,
+        detail:
+          "Två datorer som skriver i samma databas samtidigt kan skada den. Stäng FLEXA på den " +
+          "andra datorn först.\n\n" +
+          "Öppna ändå om du vet att FLEXA inte längre är igång där, till exempel om datorn " +
+          "stängdes av utan att FLEXA avslutades.",
+        buttons: ["Avsluta", "Öppna ändå"],
+        defaultId: 0,
+        cancelId: 0,
+        noLink: true,
+      });
+      if (choice !== 1) {
+        closeDb();
+        return false;
+      }
+    }
+    try {
+      location.takeLock();
+    } catch {
+      log.warn("db", "låsfilen bredvid databasen kunde inte skrivas");
+    }
+    return true;
+  }
+}
+
+// When another computer has opened the shared database, this one must not
+// keep writing to it. Checked each time the window gets focus.
+let takeoverHandled = false;
+async function checkTakeover() {
+  if (takeoverHandled) return;
+  const other = await location.takenOverBy();
+  if (!other || takeoverHandled) return;
+  takeoverHandled = true;
+  closeDb();
+  log.warn("db", "databasen har öppnats på en annan dator");
+  const options = {
+    type: "warning",
+    title: "FLEXA",
+    message: `Databasen har öppnats på datorn ${other}`,
+    detail:
+      "FLEXA på den här datorn har därför slutat använda den. Starta om för att läsa in det " +
+      "som gäller nu. Stäng helst FLEXA på den andra datorn först.",
+    buttons: ["Starta om", "Avsluta"],
+    defaultId: 0,
+    cancelId: 1,
+    noLink: true,
+  };
+  const win = mainWindow && !mainWindow.isDestroyed() ? mainWindow : null;
+  const choice = win ? dialog.showMessageBoxSync(win, options) : dialog.showMessageBoxSync(options);
+  if (choice === 0) app.relaunch();
+  app.exit(0);
+}
+
 // The window only ever shows the bundled page. Links, redirects and
 // window.open are refused, so no web content can load inside the app.
 app.on("web-contents-created", (_evt, contents) => {
@@ -182,7 +375,9 @@ app.on("web-contents-created", (_evt, contents) => {
 
 // Only one instance may run, since two would write to the same database. A
 // second launch exits at once and brings the running window to the front.
-if (!app.requestSingleInstanceLock()) {
+if (!initLocation()) {
+  app.exit(1);
+} else if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on("second-instance", () => {
@@ -204,6 +399,11 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     log.start({ userDataPath: app.getPath("userData"), appVersion: app.getVersion() });
+    offerExistingData();
+    if (!openDatabaseOrAsk()) {
+      app.exit(0);
+      return;
+    }
     try {
       log.setVerbose(getSetting("app.verboseLog") === true);
     } catch (err) {
@@ -222,8 +422,10 @@ if (!app.requestSingleInstanceLock()) {
 
     registerIpc(() => mainWindow, screen);
     createWindow();
-    if (app.isPackaged) removeUpdaterCopy();
+    if (app.isPackaged && !location.isPortable()) removeUpdaterCopy();
   });
 
+  app.on("browser-window-focus", checkTakeover);
+  app.on("will-quit", () => location.releaseLock());
   app.on("window-all-closed", () => app.quit());
 }

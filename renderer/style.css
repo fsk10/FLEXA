@@ -4111,6 +4111,10 @@ select optgroup + optgroup {
   word-break: break-all;
 }
 
+.aboutDbMove {
+  margin-top: 14px;
+}
+
 /* A lone checkbox in a block of text sits next to its label, not at the far right */
 .aboutLogToggle {
   justify-content: flex-start;

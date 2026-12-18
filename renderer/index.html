@@ -1388,10 +1388,25 @@
 
                 <div class="aboutSectionDivider"></div>
                 <div class="settingsGroupTitle">Databasplats</div>
-                <p class="settingsGroupDesc">Datan lagras lokalt på din dator.</p>
+                <p id="aboutDbDesc" class="settingsGroupDesc">Datan lagras lokalt på din dator.</p>
                 <div class="aboutDbRow">
                   <span id="aboutDbPath" class="aboutDbPath">–</span>
                   <button id="btnCopyDbPath" class="settingsBtn" type="button">Kopiera</button>
+                </div>
+                <div id="aboutDbMove" class="aboutDbMove">
+                  <p class="settingsGroupDesc">
+                    Du kan lägga databasen i en egen mapp, till exempel i din hemkatalog eller i en
+                    synkad mapp som OneDrive, och använda samma registreringar från flera datorer.
+                    Ha bara FLEXA igång på en dator i taget. I en synkad mapp: vänta tills
+                    synkningen är klar innan du startar FLEXA på nästa dator.
+                  </p>
+                  <div class="aboutDbRow">
+                    <button id="btnMoveDb" class="settingsBtn" type="button">Byt plats…</button>
+                    <button id="btnResetDbLocation" class="settingsBtn hidden" type="button">
+                      Flytta tillbaka till standardplatsen
+                    </button>
+                    <span id="dbMoveResult" class="ieResultMsg"></span>
+                  </div>
                 </div>
 
                 <div class="aboutSectionDivider"></div>

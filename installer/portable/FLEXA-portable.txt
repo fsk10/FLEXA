@@ -1,0 +1,9 @@
+FLEXA, portabel version
+
+Den här filen gör att FLEXA sparar allt i mappen data bredvid programmet:
+databasen, säkerhetskopior, loggen och inställningar. Ingenting sparas på
+datorn i övrigt, så hela mappen kan flyttas till en annan dator eller ligga
+på ett USB-minne.
+
+Ta inte bort filen. Utan den sparar FLEXA i stället i %APPDATA%\FLEXA på
+den dator där programmet körs.

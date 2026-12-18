@@ -2,42 +2,56 @@
 const fs = require("fs");
 const path = require("path");
 const Database = require("better-sqlite3");
-const { app } = require("electron");
 const { migrate, SCHEMA_VERSION } = require("./migrations");
 const log = require("./log");
 const appConfig = require("./appConfig");
+const location = require("./location");
 
 const DEFAULTS = appConfig.defaults;
 
-const DB_FILE = "flexa.sqlite";
 const BACKUP_DIR = "backups";
 const BACKUPS_KEPT = 5;
 
+// Settings that belong to this computer and not to the database, which may be
+// shared by several computers with different screens. They are kept in
+// local.json; a value saved in the database by an earlier version is used
+// until the first local one is written.
+const LOCAL_KEYS = ["ui.windowBounds", "ui.windowMaximized", "ui.zoomLevel"];
+
 let db;
 
-/**
- * Returns the absolute path to the SQLite DB in the per-user Electron data folder.
- */
-function getDbPath() {
-  const userDataDir = app.getPath("userData");
-  return path.join(userDataDir, DB_FILE);
+// An error the start-up code and the move function recognise by its code
+function dbError(code, message, cause) {
+  return Object.assign(new Error(message, { cause }), { code });
 }
 
 /**
- * Copies the database into userData/backups before a schema upgrade and keeps
- * only the newest BACKUPS_KEPT copies. VACUUM INTO gives a consistent snapshot
- * of an open connection.
+ * Returns the absolute path to the SQLite DB: in the per-user data folder, in
+ * a folder the user has chosen, or next to the program in portable mode.
  */
-function backupBeforeUpgrade(conn, fromVersion) {
-  const dir = path.join(app.getPath("userData"), BACKUP_DIR);
-  fs.mkdirSync(dir, { recursive: true });
+function getDbPath() {
+  return location.getDbPath();
+}
 
+function timestamp() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");
-  const stamp =
+  return (
     `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_` +
-    `${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
-  const file = path.join(dir, `flexa-schema${fromVersion}-${stamp}.sqlite`);
+    `${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`
+  );
+}
+
+/**
+ * Copies the database into backups\ next to it before a schema upgrade and
+ * keeps only the newest BACKUPS_KEPT copies. VACUUM INTO gives a consistent
+ * snapshot of an open connection.
+ */
+function backupBeforeUpgrade(conn, fromVersion) {
+  const dir = path.join(location.getDataDir(), BACKUP_DIR);
+  fs.mkdirSync(dir, { recursive: true });
+
+  const file = path.join(dir, `flexa-schema${fromVersion}-${timestamp()}.sqlite`);
   conn.prepare("VACUUM INTO ?").run(file);
   log.info("db", `säkerhetskopia före uppgradering från schema ${fromVersion}`);
 
@@ -53,15 +67,31 @@ function backupBeforeUpgrade(conn, fromVersion) {
 function openDb() {
   if (db) return db;
 
-  const conn = new Database(getDbPath());
+  // A database the user has moved is never created here: if the folder cannot
+  // be reached, starting with an empty file would split the data in two.
+  const moved = location.isCustom();
+  let conn;
+  try {
+    conn = new Database(getDbPath(), { fileMustExist: moved });
+  } catch (err) {
+    if (!moved) throw err;
+    log.error("db", "den flyttade databasen kunde inte nås");
+    throw dbError("DB_LOCATION_MISSING", "Databasen kunde inte nås.", err);
+  }
 
   try {
     // Make foreign keys work in SQLite
     conn.pragma("foreign_keys = ON");
 
+    // A database written by a newer FLEXA, for example on another computer
+    // sharing the file, may hold things this version does not know about.
+    const current = conn.pragma("user_version", { simple: true });
+    if (current > SCHEMA_VERSION) {
+      throw dbError("DB_NEWER_SCHEMA", "Databasen kommer från en nyare version av FLEXA.");
+    }
+
     // An existing database on an older schema is backed up before it is changed.
     // If the backup fails the upgrade does not run.
-    const current = conn.pragma("user_version", { simple: true });
     if (current > 0 && current < SCHEMA_VERSION) backupBeforeUpgrade(conn, current);
 
     migrate(conn);
@@ -71,13 +101,139 @@ function openDb() {
       current === 0 ? `ny databas skapad (schema ${SCHEMA_VERSION})` : `öppnad (schema ${current})`
     );
   } catch (err) {
-    log.error("db", "databasen kunde inte öppnas eller uppgraderas", err);
     conn.close();
+    if (err.code === "DB_NEWER_SCHEMA") {
+      log.error("db", "databasen har ett nyare schema än den här versionen");
+      throw err;
+    }
+    log.error("db", "databasen kunde inte öppnas eller uppgraderas", err);
     throw new Error("Databasen kunde inte öppnas eller uppgraderas.", { cause: err });
   }
 
   db = conn;
   return db;
+}
+
+function closeDb() {
+  if (!db) return;
+  db.close();
+  db = null;
+}
+
+// ── Moving the database ───────────────────────────────────────────────────────
+
+/**
+ * Looks at the folder a move is aimed at.
+ * @returns {{ exists: boolean, valid?: boolean, newer?: boolean }}
+ */
+function inspectTarget(dir) {
+  const file = path.join(dir, location.DB_FILE);
+  if (!fs.existsSync(file)) return { exists: false };
+  let conn;
+  try {
+    conn = new Database(file, { readonly: true, fileMustExist: true });
+    const version = conn.pragma("user_version", { simple: true });
+    const tables = conn
+      .prepare(
+        "SELECT COUNT(*) AS c FROM sqlite_master WHERE type='table' AND name IN ('settings','day','pass')"
+      )
+      .get().c;
+    return { exists: true, valid: version > 0 && tables === 3, newer: version > SCHEMA_VERSION };
+  } catch {
+    return { exists: true, valid: false };
+  } finally {
+    conn?.close();
+  }
+}
+
+const ROW_COUNT_TABLES = ["day", "pass", "settings", "day_exception", "activity_entry"];
+
+function rowCounts(conn) {
+  return ROW_COUNT_TABLES.map((t) => conn.prepare(`SELECT COUNT(*) AS c FROM ${t}`).get().c).join();
+}
+
+/**
+ * Writes a consistent copy of the database conn to destFile and checks it:
+ * the copy must pass SQLite's integrity check and hold as many rows.
+ */
+function copyDatabase(conn, destFile) {
+  conn.prepare("VACUUM INTO ?").run(destFile);
+  const copy = new Database(destFile, { readonly: true, fileMustExist: true });
+  try {
+    const intact = copy.pragma("integrity_check", { simple: true }) === "ok";
+    if (!intact || rowCounts(copy) !== rowCounts(conn)) {
+      throw new Error("copy does not match the source");
+    }
+  } catch (err) {
+    copy.close();
+    fs.rmSync(destFile, { force: true });
+    throw err;
+  }
+  copy.close();
+}
+
+/** Copies a database file that is not open in this app, for the portable first start. */
+function copyDatabaseFile(srcFile, destFile) {
+  const src = new Database(srcFile, { readonly: true, fileMustExist: true });
+  try {
+    copyDatabase(src, destFile);
+  } finally {
+    src.close();
+  }
+}
+
+// Moves a file into backups\ in the same folder under a dated name
+function archive(file, label) {
+  const dir = path.join(path.dirname(file), BACKUP_DIR);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.renameSync(file, path.join(dir, `flexa-${label}-${timestamp()}.sqlite`));
+}
+
+/**
+ * Switches the app to the database in targetDir.
+ *   "copy":    the folder has no database, the current one is copied there
+ *   "replace": the database there is put aside in backups\ and overwritten
+ *   "adopt":   the database there is used as it is
+ * The current database is left untouched if anything fails. When the standard
+ * place is left, the file there is put aside in backups\ so that no outdated
+ * copy is opened by mistake later. A shared folder that is left keeps its
+ * file, since other computers may still use it.
+ */
+function moveDatabase(targetDir, mode) {
+  const conn = openDb();
+  const fromDir = location.getDataDir();
+  const fromCustom = location.isCustom();
+  const fromFile = getDbPath();
+  const targetFile = path.join(targetDir, location.DB_FILE);
+
+  if (mode !== "adopt") {
+    fs.mkdirSync(targetDir, { recursive: true });
+    if (mode === "replace" && fs.existsSync(targetFile)) archive(targetFile, "replaced");
+    copyDatabase(conn, targetFile);
+  }
+
+  location.releaseLock();
+  closeDb();
+  location.setDataDir(targetDir);
+  try {
+    openDb();
+    location.takeLock();
+  } catch (err) {
+    closeDb();
+    location.setDataDir(fromCustom ? fromDir : null);
+    openDb();
+    location.takeLock();
+    throw err;
+  }
+
+  if (!fromCustom) {
+    try {
+      archive(fromFile, "moved");
+    } catch {
+      log.warn("db", "den gamla databasfilen kunde inte läggas undan");
+    }
+  }
+  log.info("db", "databasen har bytt plats");
 }
 
 function seedDefaults(dbConn) {
@@ -112,6 +268,7 @@ function seedDefaults(dbConn) {
 }
 
 function getSetting(key) {
+  if (LOCAL_KEYS.includes(key) && location.hasLocal(key)) return location.getLocal(key);
   const dbConn = openDb();
   const row = dbConn.prepare("SELECT value FROM settings WHERE key = ?").get(key);
   if (!row) return null;
@@ -119,6 +276,10 @@ function getSetting(key) {
 }
 
 function setSetting(key, value) {
+  if (LOCAL_KEYS.includes(key)) {
+    location.setLocal(key, value);
+    return;
+  }
   const dbConn = openDb();
   dbConn
     .prepare(
@@ -129,6 +290,11 @@ function setSetting(key, value) {
     `
     )
     .run(key, JSON.stringify(value));
+}
+
+// Forgets this computer's window size, position and zoom, as a settings reset does
+function clearLocalSettings() {
+  location.clearLocal(LOCAL_KEYS);
 }
 
 function getDefaultYearConfig() {
@@ -391,9 +557,14 @@ function renameProject(dbConn, projectId, newName) {
 
 module.exports = {
   openDb,
+  closeDb,
   getDbPath,
+  inspectTarget,
+  moveDatabase,
+  copyDatabaseFile,
   getSetting,
   setSetting,
+  clearLocalSettings,
   getYearConfig,
   setYearConfig,
   getOrCreateYearConfig,

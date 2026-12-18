@@ -1,11 +1,15 @@
 // main/ipc.js
 const { ipcMain, app, dialog, clipboard, shell } = require("electron");
 const fs = require("fs");
+const path = require("path");
 const {
   openDb,
   getDbPath,
+  inspectTarget,
+  moveDatabase,
   getSetting,
   setSetting,
+  clearLocalSettings,
   getYearConfig,
   setYearConfig,
   getOrCreateYearConfig,
@@ -26,6 +30,7 @@ const {
 const { computeDaySummary, timeToMinutes, endTimeToMinutes } = require("./calc");
 const appConfig = require("./appConfig");
 const log = require("./log");
+const location = require("./location");
 const v = require("./validate");
 const { DATE_RE, TIME_RE, VALID_WORKPLACES, VALID_PASS_TYPES, check } = v;
 const FULL_DAY_TYPES = new Set(["vacation", "flexleave"]);
@@ -222,6 +227,7 @@ function friendlyDbError(err) {
 // Shared by "reset settings" and the factory reset; call inside a transaction.
 function resetSettingsToDefaults(db) {
   const d = appConfig.defaults;
+  clearLocalSettings();
   db.prepare("DELETE FROM settings").run();
   const ins = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)");
   ins.run("defaults.fulldayStart", JSON.stringify(d.fulldayStart));
@@ -290,7 +296,101 @@ function registerIpc(getWin, screen) {
     return {
       version: app.getVersion(),
       dbPath: getDbPath(),
+      dbMoved: location.isCustom(),
+      portable: location.isPortable(),
     };
+  });
+
+  // ── Database location ─────────────────────────────────────────────────────
+  // The folder is picked in a dialog owned by the main process and never
+  // passes through the window.
+
+  async function switchDatabase(targetDir) {
+    const target = path.resolve(targetDir);
+    if (location.samePath(target, location.getDataDir())) {
+      return { ok: false, error: "Databasen ligger redan i den mappen." };
+    }
+
+    let mode = "copy";
+    const found = inspectTarget(target);
+    if (found.exists) {
+      if (!found.valid) {
+        return {
+          ok: false,
+          error: "Filen flexa.sqlite i mappen är inte en FLEXA-databas. Välj en annan mapp.",
+        };
+      }
+      if (found.newer) {
+        return {
+          ok: false,
+          error:
+            "Databasen i mappen kommer från en nyare version av FLEXA. Uppdatera FLEXA på den här datorn först.",
+        };
+      }
+      const other = location.lockedByOther(target);
+      const options = {
+        type: "question",
+        title: "FLEXA",
+        message: "Det finns redan en FLEXA-databas i mappen",
+        detail:
+          "Använd den om du vill ha samma registreringar som på en annan dator. Det som finns " +
+          "på den här datorn sparas då undan bland säkerhetskopiorna.\n\n" +
+          "Ersätt skriver över databasen i mappen med den här datorns registreringar. Den " +
+          "gamla sparas i mappen backups." +
+          (other ? `\n\nDatabasen i mappen är just nu öppen på datorn ${other}.` : ""),
+        buttons: ["Använd den befintliga", "Ersätt med den här datorns", "Avbryt"],
+        defaultId: 0,
+        cancelId: 2,
+        noLink: true,
+      };
+      const win = getWin();
+      const { response } = await (win
+        ? dialog.showMessageBox(win, options)
+        : dialog.showMessageBox(options));
+      if (response === 2) return { ok: false, canceled: true };
+      mode = response === 0 ? "adopt" : "replace";
+    }
+
+    try {
+      moveDatabase(target, mode);
+    } catch (err) {
+      log.error("db", `databasen kunde inte byta plats (${err?.code ?? "okänt fel"})`);
+      return {
+        ok: false,
+        error:
+          "Databasen kunde inte läggas i mappen. Kontrollera att mappen går att nå och att du får skriva i den.",
+      };
+    }
+    return { ok: true, mode };
+  }
+
+  handle("db:move", async () => {
+    if (location.isPortable())
+      return { ok: false, error: "Den portabla versionen har sin data bredvid programmet." };
+    const options = {
+      title: "Välj mapp för databasen",
+      buttonLabel: "Välj mapp",
+      properties: ["openDirectory", "createDirectory"],
+    };
+    const win = getWin();
+    const { canceled, filePaths } = await (win
+      ? dialog.showOpenDialog(win, options)
+      : dialog.showOpenDialog(options));
+    if (canceled || !filePaths.length) return { ok: false, canceled: true };
+    return switchDatabase(filePaths[0]);
+  });
+
+  handle("db:resetLocation", async () => {
+    if (!location.isCustom())
+      return { ok: false, error: "Databasen ligger redan på standardplatsen." };
+    return switchDatabase(app.getPath("userData"));
+  });
+
+  // After the database has changed place the whole window is loaded again, so
+  // theme, zoom and every view come from the new database.
+  handle("window:reload", () => {
+    getWin()?.webContents.reload();
+    return { ok: true };
   });
 
   // Used by the error dialog's copy button. The preload runs sandboxed and

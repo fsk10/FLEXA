@@ -11,7 +11,7 @@
     "lint:fix": "eslint --fix main.js main/ preload/ scripts/ test/ renderer/renderer.js renderer/periods.js renderer/news.js",
     "format": "prettier --write main.js main/ preload/ scripts/ test/ renderer/renderer.js renderer/periods.js renderer/news.js",
     "format:check": "prettier --check main.js main/ preload/ scripts/ test/ renderer/renderer.js renderer/periods.js renderer/news.js",
-    "dist": "electron-builder --win && node scripts/checksums.js",
+    "dist": "electron-builder --win zip -c.extraFiles.from=installer/portable -c.extraFiles.to=. && electron-builder --win nsis && node scripts/checksums.js",
     "postinstall": "electron-builder install-app-deps",
     "installer-images": "electron scripts/installer-images.js"
   },

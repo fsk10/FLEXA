@@ -33,6 +33,11 @@ contextBridge.exposeInMainWorld("tids", {
   setActivity: (date, projId, mins) => ipcRenderer.invoke("activity:set", date, projId, mins),
   renameProject: (projectId, newName) => ipcRenderer.invoke("project:rename", projectId, newName),
   writeClipboard: (text) => ipcRenderer.invoke("clipboard:writeText", text),
+  database: {
+    move: () => ipcRenderer.invoke("db:move"),
+    resetLocation: () => ipcRenderer.invoke("db:resetLocation"),
+    reloadWindow: () => ipcRenderer.invoke("window:reload"),
+  },
   dataTransfer: {
     openSaveDialog: (name) => ipcRenderer.invoke("data:openSaveDialog", name),
     openOpenDialog: () => ipcRenderer.invoke("data:openOpenDialog"),

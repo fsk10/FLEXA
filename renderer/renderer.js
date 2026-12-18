@@ -4838,6 +4838,19 @@ async function init() {
         if (verEl) verEl.textContent = info.version;
         if (pathEl) pathEl.textContent = info.dbPath;
 
+        // Where the database is: standard place, a folder of the user's own,
+        // or next to the program in the portable version
+        const descEl = document.getElementById("aboutDbDesc");
+        if (descEl) {
+          descEl.textContent = info.portable
+            ? "Portabel version: all data ligger i mappen data bredvid programmet och följer med när du flyttar mappen."
+            : info.dbMoved
+              ? "Databasen ligger i en mapp du själv har valt."
+              : "Datan lagras lokalt på din dator.";
+        }
+        document.getElementById("aboutDbMove")?.classList.toggle("hidden", !!info.portable);
+        document.getElementById("btnResetDbLocation")?.classList.toggle("hidden", !info.dbMoved);
+
         const clEl = document.getElementById("aboutChangelog");
         if (clEl) {
           clEl.innerHTML = CHANGELOG.map(
@@ -4896,6 +4909,38 @@ async function init() {
     const r = await window.tids.log.copy();
     showLogResult(r.ok ? `Loggen är kopierad (${r.lines} rader).` : "Det finns ingen logg ännu.");
   });
+
+  // Change where the database is. The folder is picked in a dialog owned by
+  // the main process; afterwards the whole window is loaded again so that
+  // everything comes from the database now in use.
+  const changeDbLocation = async (action, doneText) => {
+    const el = document.getElementById("dbMoveResult");
+    el.textContent = "";
+    el.className = "ieResultMsg";
+    const result = await action();
+    if (result.ok) {
+      sessionStorage.setItem(
+        "flexa.notice",
+        result.mode === "adopt" ? "FLEXA använder nu databasen i den valda mappen." : doneText
+      );
+      await window.tids.database.reloadWindow();
+    } else if (!result.canceled) {
+      showCopyableError(el, result.error);
+    }
+  };
+  document
+    .getElementById("btnMoveDb")
+    ?.addEventListener("click", () =>
+      changeDbLocation(window.tids.database.move, "Databasen är flyttad till den valda mappen.")
+    );
+  document
+    .getElementById("btnResetDbLocation")
+    ?.addEventListener("click", () =>
+      changeDbLocation(
+        window.tids.database.resetLocation,
+        "Databasen är flyttad tillbaka till standardplatsen."
+      )
+    );
 
   document.getElementById("btnCopyDbPath")?.addEventListener("click", () => {
     const path = document.getElementById("aboutDbPath")?.textContent ?? "";
@@ -5139,6 +5184,14 @@ async function init() {
 
   syncTopLabel();
   await renderMonth();
+
+  // A notice left for after the window was loaded again, see changeDbLocation
+  const notice = sessionStorage.getItem("flexa.notice");
+  if (notice) {
+    sessionStorage.removeItem("flexa.notice");
+    showToast(notice);
+  }
+
   await showNewsIfAny(!setupDone);
 }
 

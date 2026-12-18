@@ -137,9 +137,9 @@ Var flexaDeleteBox
     ${if} $0 == error
       Abort
     ${endIf}
-    ${NSD_CreateLabel} 0 0 100% 40u "Dina registreringar, inställningar, säkerhetskopior och loggar ligger i $APPDATA\FLEXA.$\r$\n$\r$\nSom standard ligger de kvar efter avinstallationen, så att allt finns kvar om du installerar ${PRODUCT_NAME} igen."
+    ${NSD_CreateLabel} 0 0 100% 62u "Dina registreringar, inställningar, säkerhetskopior och loggar ligger i $APPDATA\FLEXA.$\r$\n$\r$\nSom standard ligger de kvar efter avinstallationen, så att allt finns kvar om du installerar ${PRODUCT_NAME} igen.$\r$\n$\r$\nEn databas som du har flyttat till en annan mapp berörs aldrig av avinstallationen."
     Pop $0
-    ${NSD_CreateCheckbox} 0 52u 100% 12u "Ta även bort mina registreringar, inställningar, säkerhetskopior och loggar"
+    ${NSD_CreateCheckbox} 0 70u 100% 12u "Ta även bort mina registreringar, inställningar, säkerhetskopior och loggar"
     Pop $flexaDeleteBox
     ${if} $flexaDeleteData == "1"
       ${NSD_Check} $flexaDeleteBox
@@ -161,8 +161,9 @@ Var flexaDeleteBox
 !macroend
 
 ; On uninstall, remove what Electron and Chromium recreate by themselves and keep
-; the user's own data: flexa.sqlite and the backups next to it, backups\, logs\
-; and Local Storage (theme and view options). If the user chose so on the data
+; the user's own data: flexa.sqlite and the backups next to it, backups\, logs\,
+; local.json (database location, window size and zoom) and Local Storage (theme
+; and view options). A database the user has moved elsewhere is never touched. If the user chose so on the data
 ; page, the whole data folder goes. When the uninstaller runs as part of an
 ; upgrade, only the updater copy is removed.
 !macro customUnInstall

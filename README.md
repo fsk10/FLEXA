@@ -57,7 +57,8 @@ Skärmbilderna visar påhittad demodata från `testdata/demo-2026.json`.
    administratörsrättigheter.
 3. Starta FLEXA från Start-menyn eller skrivbordet.
 
-Det finns också en zip-version som körs utan installation.
+Det finns också en portabel zip-version som körs utan installation, se
+[Portabel version](#portabel-version).
 
 En ny version installeras på samma sätt, ovanpå den gamla. Installationsprogrammet
 visar om det är en ny installation, en uppdatering eller en nedgradering. Dina
@@ -141,6 +142,55 @@ Import/Export_ då och då.
 
 Avinstalleras FLEXA ligger datan kvar, så att allt finns kvar om du
 installerar igen. Vill du ta bort allt kryssar du i det under avinstallationen.
+
+### Flytta databasen och använda flera datorer
+
+Under _Inställningar, Om appen_ kan du med **Byt plats** lägga databasen i en
+egen mapp, till exempel i din hemkatalog, i en synkad mapp som OneDrive eller på
+en annan disk. Säkerhetskopiorna följer med till samma mapp. Fönstrets storlek,
+plats och zoom sparas alltid per dator, liksom loggen.
+
+Så delar du registreringarna mellan två datorer:
+
+1. På den första datorn: välj **Byt plats** och peka ut en mapp som båda
+   datorerna når.
+2. På den andra datorn: välj **Byt plats**, peka ut samma mapp och svara
+   **Använd den befintliga**. Det som fanns på den datorn sparas undan i
+   `%APPDATA%\FLEXA\backups`.
+
+Att tänka på:
+
+- Ha bara FLEXA igång på en dator i taget. FLEXA lägger filen `flexa.lock`
+  bredvid databasen och varnar om den redan är öppen på en annan dator.
+- I en synkad mapp: vänta tills synkningen är klar innan du startar FLEXA på
+  nästa dator, annars kan synktjänsten skapa en konfliktkopia.
+- Kan mappen inte nås när FLEXA startar (nätverket nere, synkningen inte igång)
+  får du välja att försöka igen, peka ut mappen på nytt eller använda en lokal
+  databas. FLEXA skapar aldrig en ny tom databas av sig själv.
+- Ha samma version av FLEXA på datorerna. En databas som använts med en nyare
+  version öppnas inte av en äldre.
+- **Flytta tillbaka till standardplatsen** lägger databasen i `%APPDATA%\FLEXA`
+  igen. Filen i den delade mappen ligger kvar, eftersom andra datorer kan
+  använda den.
+
+FLEXA gör fortfarande inga egna nätverksanslutningar. Ligger databasen på en
+nätverksenhet eller i en synkad mapp är det Windows respektive synktjänsten som
+sköter överföringen.
+
+### Portabel version
+
+Zip-filen `FLEXA-<version>-portable.zip` är portabel. Packa upp den där du får
+spara filer, till exempel i Dokument eller på ett USB-minne, och starta
+`FLEXA.exe`. Allt sparas i mappen `data` bredvid programmet: databasen,
+säkerhetskopior, loggen och inställningar. Ingenting sparas på datorn i övrigt,
+så hela mappen kan flyttas till en annan dator.
+
+Det är filen `FLEXA-portable.txt` bredvid programmet som slår på det portabla
+läget. Vid en ny version: packa upp den nya zip-filen och kopiera över mappen
+`data` från den gamla.
+
+Finns det redan registreringar från en installerad FLEXA på datorn frågar den
+portabla versionen vid första start om de ska kopieras in.
 
 ### Felsökningslogg
 
