@@ -5,6 +5,7 @@ const path = require("path");
 const {
   openDb,
   getDbPath,
+  getNewerAppVersion,
   inspectTarget,
   moveDatabase,
   getSetting,
@@ -228,8 +229,11 @@ function friendlyDbError(err) {
 function resetSettingsToDefaults(db) {
   const d = appConfig.defaults;
   clearLocalSettings();
+  // Which FLEXA version has used the database is not a setting of the user's
+  const newest = db.prepare("SELECT value FROM settings WHERE key = 'app.newestVersion'").get();
   db.prepare("DELETE FROM settings").run();
   const ins = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)");
+  if (newest) ins.run("app.newestVersion", newest.value);
   ins.run("defaults.fulldayStart", JSON.stringify(d.fulldayStart));
   ins.run("defaults.fulldayEnd", JSON.stringify(d.fulldayEnd));
   ins.run("defaults.halfdayStart", JSON.stringify(d.halfdayStart));
@@ -298,6 +302,8 @@ function registerIpc(getWin, screen) {
       dbPath: getDbPath(),
       dbMoved: location.isCustom(),
       portable: location.isPortable(),
+      // Set when a newer FLEXA has used this database, see noteAppVersion
+      dbNewerVersion: getNewerAppVersion(),
     };
   });
 

@@ -75,3 +75,20 @@ test("check throws a general error for invalid input", () => {
   assert.doesNotThrow(() => v.check(true));
   assert.throws(() => v.check(false), /Ogiltiga uppgifter/);
 });
+
+test("app versions have three numeric parts and compare part by part", () => {
+  assert.ok(v.isVersion("1.2.0"));
+  assert.ok(v.isVersion("10.0.12"));
+  assert.ok(!v.isVersion("1.2"));
+  assert.ok(!v.isVersion("1.2.0-beta"));
+  assert.ok(!v.isVersion("v1.2.0"));
+  assert.ok(!v.isVersion(120));
+  assert.ok(!v.isVersion(null));
+
+  assert.equal(v.compareVersions("1.1.0", "1.1.0"), 0);
+  assert.ok(v.compareVersions("1.2.0", "1.1.9") > 0);
+  assert.ok(v.compareVersions("1.1.0", "1.2.0") < 0);
+  assert.ok(v.compareVersions("1.10.0", "1.9.0") > 0);
+  assert.ok(v.compareVersions("2.0.0", "1.99.99") > 0);
+  assert.ok(v.compareVersions("1.0.1", "1.0.10") < 0);
+});

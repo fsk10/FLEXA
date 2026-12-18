@@ -4083,6 +4083,15 @@ select optgroup + optgroup {
   margin-bottom: 12px;
 }
 
+/* Shown when the database has been used by a newer version of the app */
+.aboutVersionNote {
+  font-size: 13px;
+  color: var(--text2);
+  margin: 0 0 10px;
+  max-width: 520px;
+  line-height: 1.5;
+}
+
 .aboutDesc {
   font-size: 14px;
   color: var(--text3);

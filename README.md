@@ -167,8 +167,10 @@ Att tänka på:
 - Kan mappen inte nås när FLEXA startar (nätverket nere, synkningen inte igång)
   får du välja att försöka igen, peka ut mappen på nytt eller använda en lokal
   databas. FLEXA skapar aldrig en ny tom databas av sig själv.
-- Ha samma version av FLEXA på datorerna. En databas som använts med en nyare
-  version öppnas inte av en äldre.
+- Ha samma version av FLEXA på datorerna. Har databasen använts med en nyare
+  version på en annan dator visar den äldre en notis vid start, och uppgiften
+  står under _Inställningar, Om appen_. Har den nyare versionen byggt om
+  databasen öppnas den inte av den äldre förrän FLEXA är uppdaterat där.
 - **Flytta tillbaka till standardplatsen** lägger databasen i `%APPDATA%\FLEXA`
   igen. Filen i den delade mappen ligger kvar, eftersom andra datorer kan
   använda den.

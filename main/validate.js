@@ -8,6 +8,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^\d{2}:\d{2}$/;
 const WEEK_RE = /^\d{4}-W\d{2}$/;
 const SETTING_KEY_RE = /^(app|ui|defaults|balance|activity)\.[A-Za-z]+$/;
+const VERSION_RE = /^\d{1,5}\.\d{1,5}\.\d{1,5}$/;
 
 const NAME_MAX = 100;
 const NOTE_MAX = 2000;
@@ -54,6 +55,19 @@ const isName = (v) => typeof v === "string" && v.trim().length > 0 && v.length <
 const isNote = (v) => v == null || (typeof v === "string" && v.length <= NOTE_MAX);
 const isSettingKey = (v) => typeof v === "string" && SETTING_KEY_RE.test(v);
 
+// An app version such as 1.2.0
+const isVersion = (v) => typeof v === "string" && VERSION_RE.test(v);
+
+// Negative when version a is older than b, positive when newer, 0 when equal
+function compareVersions(a, b) {
+  const pa = a.split(".").map(Number);
+  const pb = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    if (pa[i] !== pb[i]) return pa[i] - pb[i];
+  }
+  return 0;
+}
+
 // Activity time is stored in minutes, at most a whole day per activity
 const isActivityMinutes = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1440;
 
@@ -89,6 +103,8 @@ module.exports = {
   isName,
   isNote,
   isSettingKey,
+  isVersion,
+  compareVersions,
   isActivityMinutes,
   userError,
   check,

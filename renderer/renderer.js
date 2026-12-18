@@ -4837,6 +4837,11 @@ async function init() {
         const pathEl = document.getElementById("aboutDbPath");
         if (verEl) verEl.textContent = info.version;
         if (pathEl) pathEl.textContent = info.dbPath;
+        const noteEl = document.getElementById("aboutVersionNote");
+        if (noteEl) {
+          noteEl.textContent = info.dbNewerVersion ? newerVersionText(info) : "";
+          noteEl.classList.toggle("hidden", !info.dbNewerVersion);
+        }
 
         // Where the database is: standard place, a folder of the user's own,
         // or next to the program in the portable version
@@ -5192,6 +5197,17 @@ async function init() {
     showToast(notice);
   }
 
+  // A database shared with another computer may have been used by a newer
+  // FLEXA there. The app still works; the user is told to update this one.
+  try {
+    const info = await window.tids.getAppInfo();
+    if (info.dbNewerVersion) {
+      showToast([notice, newerVersionText(info)].filter(Boolean).join(" "), 20000);
+    }
+  } catch (err) {
+    console.warn("Could not read app info:", err);
+  }
+
   await showNewsIfAny(!setupDone);
 }
 
@@ -5233,6 +5249,13 @@ async function autoGenerateHolidays() {
   } catch (err) {
     console.warn("Could not generate holidays automatically:", err);
   }
+}
+
+function newerVersionText(info) {
+  return (
+    `Databasen har använts med FLEXA ${info.dbNewerVersion}, och den här datorn har ` +
+    `${info.version}. Uppdatera FLEXA här när du kan, så att datorerna har samma version.`
+  );
 }
 
 // Short notice in the corner that goes away by itself or on click

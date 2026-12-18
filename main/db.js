@@ -2,10 +2,12 @@
 const fs = require("fs");
 const path = require("path");
 const Database = require("better-sqlite3");
+const { app } = require("electron");
 const { migrate, SCHEMA_VERSION } = require("./migrations");
 const log = require("./log");
 const appConfig = require("./appConfig");
 const location = require("./location");
+const { isVersion, compareVersions } = require("./validate");
 
 const DEFAULTS = appConfig.defaults;
 
@@ -18,7 +20,12 @@ const BACKUPS_KEPT = 5;
 // until the first local one is written.
 const LOCAL_KEYS = ["ui.windowBounds", "ui.windowMaximized", "ui.zoomLevel"];
 
+// The newest FLEXA that has used the database is remembered in it under this key
+const NEWEST_VERSION_KEY = "app.newestVersion";
+
 let db;
+// Set when the open database has been used by a newer FLEXA than this one
+let newerAppVersion = null;
 
 // An error the start-up code and the move function recognise by its code
 function dbError(code, message, cause) {
@@ -96,6 +103,7 @@ function openDb() {
 
     migrate(conn);
     seedDefaults(conn);
+    noteAppVersion(conn);
     log.info(
       "db",
       current === 0 ? `ny databas skapad (schema ${SCHEMA_VERSION})` : `öppnad (schema ${current})`
@@ -112,6 +120,40 @@ function openDb() {
 
   db = conn;
   return db;
+}
+
+// A database shared by several computers can be used by different versions of
+// FLEXA. A newer schema is refused in openDb(); here an older app only learns
+// that a newer one has been at the data, so the user can be told to update.
+function noteAppVersion(conn) {
+  newerAppVersion = null;
+  const current = app.getVersion();
+  if (!isVersion(current)) return;
+
+  let stored = null;
+  try {
+    const row = conn.prepare("SELECT value FROM settings WHERE key = ?").get(NEWEST_VERSION_KEY);
+    stored = row ? JSON.parse(row.value) : null;
+  } catch {
+    /* unreadable value: treated as missing */
+  }
+
+  if (!isVersion(stored) || compareVersions(current, stored) > 0) {
+    conn
+      .prepare(
+        "INSERT INTO settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"
+      )
+      .run(NEWEST_VERSION_KEY, JSON.stringify(current));
+  } else if (compareVersions(current, stored) < 0) {
+    newerAppVersion = stored;
+    log.warn("db", `databasen har använts med en nyare version (${stored})`);
+  }
+}
+
+/** The newer FLEXA version that has used the open database, or null. */
+function getNewerAppVersion() {
+  openDb();
+  return newerAppVersion;
 }
 
 function closeDb() {
@@ -559,6 +601,7 @@ module.exports = {
   openDb,
   closeDb,
   getDbPath,
+  getNewerAppVersion,
   inspectTarget,
   moveDatabase,
   copyDatabaseFile,
