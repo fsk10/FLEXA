@@ -262,8 +262,22 @@ function computeDaySummary(isoDate, passes, exceptionType, settings) {
   };
 }
 
+// What a year without stored settings starts with, given the nearest earlier
+// year that has them: the same working hours and vacation days per year, plus
+// the vacation days left over. Years in between are rolled through one by one.
+// usedDays(year) gives the vacation days taken that year.
+function rollYearConfig(base, year, usedDays) {
+  let cfg = base;
+  for (let y = base.year + 1; y <= year; y++) {
+    const left = cfg.vacation_days_per_year + cfg.vacation_days_carryover - usedDays(y - 1);
+    cfg = { ...cfg, year: y, vacation_days_carryover: Math.max(0, left) };
+  }
+  return cfg;
+}
+
 module.exports = {
   computeDaySummary,
+  rollYearConfig,
   timeToMinutes,
   endTimeToMinutes,
 };

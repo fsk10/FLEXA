@@ -8,6 +8,7 @@ const log = require("./log");
 const appConfig = require("./appConfig");
 const location = require("./location");
 const { isVersion, compareVersions } = require("./validate");
+const { rollYearConfig } = require("./calc");
 
 const DEFAULTS = appConfig.defaults;
 
@@ -357,6 +358,8 @@ function getYearConfig(year) {
   return dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(year) ?? null;
 }
 
+// Saved vacation days are only changed when the caller gives a number: the
+// settings page leaves them out, the welcome guide sets them.
 function setYearConfig(year, data) {
   const dbConn = openDb();
   dbConn
@@ -373,7 +376,8 @@ function setYearConfig(year, data) {
             halfday_start          = COALESCE(excluded.halfday_start,          halfday_start),
             halfday_end            = COALESCE(excluded.halfday_end,            halfday_end),
             lunch_minutes          = COALESCE(excluded.lunch_minutes,          lunch_minutes),
-            vacation_days_per_year = COALESCE(excluded.vacation_days_per_year, vacation_days_per_year)
+            vacation_days_per_year = COALESCE(excluded.vacation_days_per_year, vacation_days_per_year),
+            vacation_days_carryover = COALESCE(?, vacation_days_carryover)
     `
     )
     .run(
@@ -384,71 +388,49 @@ function setYearConfig(year, data) {
       data.halfday_end ?? DEFAULTS.halfdayEnd,
       data.lunch_minutes ?? DEFAULTS.lunchMinutes,
       data.vacation_days_per_year ?? DEFAULTS.vacationDaysPerYear,
-      data.vacation_days_carryover ?? 0
+      data.vacation_days_carryover ?? 0,
+      data.vacation_days_carryover ?? null
     );
 }
 
-// Only call for the current year. Auto-creates a row with working hours
-// copied from the previous year's config (or app defaults) and calculates
-// the carryover of unused vacation days from year-1.
-function getOrCreateYearConfig(year) {
+// Settings for a year that has no row of its own, as it will start out when it
+// becomes the current year: carried on from the nearest earlier year that has
+// settings, see rollYearConfig. Null when no earlier year has any.
+function projectYearConfig(year) {
   const dbConn = openDb();
+  const base = dbConn
+    .prepare("SELECT * FROM year_config WHERE year < ? ORDER BY year DESC LIMIT 1")
+    .get(year);
+  if (!base) return null;
 
-  const existing = dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(year);
+  const used = dbConn.prepare(
+    "SELECT COUNT(*) AS cnt FROM pass WHERE type = 'vacation' AND date >= ? AND date <= ?"
+  );
+  return rollYearConfig(base, year, (y) => used.get(`${y}-01-01`, `${y}-12-31`).cnt);
+}
+
+// Settings to calculate a year with. The current year gets a row of its own
+// the first time it is asked for; other years are only read, so looking at a
+// coming year stores nothing and its figures follow what is registered.
+function yearConfigFor(year) {
+  const existing = getYearConfig(year);
   if (existing) return existing;
 
-  const prevYear = year - 1;
-  const prevConfig = dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(prevYear);
-
-  // Copy working hours from previous year (or use defaults)
-  const fulldayStart = prevConfig?.fullday_start ?? DEFAULTS.fulldayStart;
-  const fulldayEnd = prevConfig?.fullday_end ?? DEFAULTS.fulldayEnd;
-  const halfdayStart = prevConfig?.halfday_start ?? DEFAULTS.halfdayStart;
-  const halfdayEnd = prevConfig?.halfday_end ?? DEFAULTS.halfdayEnd;
-  const lunchMinutes = prevConfig?.lunch_minutes ?? DEFAULTS.lunchMinutes;
-
-  // Vacation days per year always starts at the app default for new years
-  const vacationDaysPerYear = DEFAULTS.vacationDaysPerYear;
-
-  // Calculate carryover: unused vacation days from previous year
-  let vacationDaysCarryover = 0;
-  if (prevConfig) {
-    const totalPrev = prevConfig.vacation_days_per_year + prevConfig.vacation_days_carryover;
-    const usedRow = dbConn
-      .prepare(
-        `
-            SELECT COUNT(*) AS cnt FROM pass
-            WHERE type = 'vacation'
-              AND date >= ? AND date <= ?
-        `
-      )
-      .get(`${prevYear}-01-01`, `${prevYear}-12-31`);
-    const usedDays = usedRow?.cnt ?? 0;
-    vacationDaysCarryover = Math.max(0, totalPrev - usedDays);
+  const projected = projectYearConfig(year);
+  if (year !== new Date().getFullYear()) {
+    return projected ?? { ...getDefaultYearConfig(), year };
   }
 
-  dbConn
-    .prepare(
-      `
-        INSERT INTO year_config(
-            year, fullday_start, fullday_end, halfday_start, halfday_end,
-            lunch_minutes, vacation_days_per_year, vacation_days_carryover
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    `
-    )
-    .run(
-      year,
-      fulldayStart,
-      fulldayEnd,
-      halfdayStart,
-      halfdayEnd,
-      lunchMinutes,
-      vacationDaysPerYear,
-      vacationDaysCarryover
-    );
-
-  return dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(year);
+  setYearConfig(year, {
+    fullday_start: projected?.fullday_start,
+    fullday_end: projected?.fullday_end,
+    halfday_start: projected?.halfday_start,
+    halfday_end: projected?.halfday_end,
+    lunch_minutes: projected?.lunch_minutes,
+    vacation_days_per_year: projected?.vacation_days_per_year,
+    vacation_days_carryover: projected?.vacation_days_carryover,
+  });
+  return getYearConfig(year);
 }
 
 function listDayExceptions(year) {
@@ -610,8 +592,7 @@ module.exports = {
   clearLocalSettings,
   getYearConfig,
   setYearConfig,
-  getOrCreateYearConfig,
-  getDefaultYearConfig,
+  yearConfigFor,
   listDayExceptions,
   upsertDayException,
   deleteDayException,

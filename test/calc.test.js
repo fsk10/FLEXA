@@ -1,7 +1,12 @@
 // Unit tests for the day calculation (main/calc.js). Run with: npm test
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { computeDaySummary, timeToMinutes, endTimeToMinutes } = require("../main/calc");
+const {
+  computeDaySummary,
+  timeToMinutes,
+  endTimeToMinutes,
+  rollYearConfig,
+} = require("../main/calc");
 
 // The app's default working hours: 08:00-16:27 with 30 minutes lunch (7:57)
 const SETTINGS = {
@@ -111,4 +116,32 @@ test("a weekday without registrations gives no flex", () => {
   const r = day(MONDAY, []);
   assert.equal(r.workedMinutes, 0);
   assert.equal(r.flexMinutes, 0);
+});
+
+test("a year without settings carries on from the year before, with its unused vacation", () => {
+  const base = {
+    year: 2026,
+    fullday_start: "07:00",
+    fullday_end: "15:30",
+    lunch_minutes: 30,
+    vacation_days_per_year: 35,
+    vacation_days_carryover: 30,
+  };
+  const used = { 2026: 5, 2027: 100 };
+  const usedDays = (y) => used[y] ?? 0;
+
+  const next = rollYearConfig(base, 2027, usedDays);
+  assert.equal(next.year, 2027);
+  assert.equal(next.fullday_start, "07:00");
+  assert.equal(next.vacation_days_per_year, 35);
+  assert.equal(next.vacation_days_carryover, 60);
+
+  // More days taken than there were: nothing is carried on, never a negative number
+  const after = rollYearConfig(base, 2028, usedDays);
+  assert.equal(after.vacation_days_carryover, 0);
+  assert.equal(after.vacation_days_per_year, 35);
+
+  // Years in between are rolled through: 0 from 2027, then 35 unused in 2028
+  assert.equal(rollYearConfig(base, 2029, usedDays).vacation_days_carryover, 35);
+  assert.equal(base.vacation_days_carryover, 30);
 });

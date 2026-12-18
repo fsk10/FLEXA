@@ -13,8 +13,7 @@ const {
   clearLocalSettings,
   getYearConfig,
   setYearConfig,
-  getOrCreateYearConfig,
-  getDefaultYearConfig,
+  yearConfigFor,
   listDayExceptions,
   upsertDayException,
   deleteDayException,
@@ -727,11 +726,7 @@ function registerIpc(getWin, screen) {
     check(v.isYear(year) && v.isMonth(month));
     const db = openDb();
 
-    // Use per-year config for working hours; auto-create for current year
-    const isCurrentYear = year === new Date().getFullYear();
-    const yearCfg = isCurrentYear
-      ? getOrCreateYearConfig(year)
-      : (getYearConfig(year) ?? getDefaultYearConfig());
+    const yearCfg = yearConfigFor(year);
 
     const settings = {
       fulldayStart: yearCfg.fullday_start,
@@ -894,12 +889,12 @@ function registerIpc(getWin, screen) {
         .map((r) => [r.date, r.type])
     );
 
-    const yearCfgMap = new Map(
-      db
-        .prepare("SELECT * FROM year_config")
-        .all()
-        .map((r) => [r.year, r])
-    );
+    // Settings per year, looked up once for each year that has passes
+    const yearCfgMap = new Map();
+    const cfgFor = (y) => {
+      if (!yearCfgMap.has(y)) yearCfgMap.set(y, yearConfigFor(y));
+      return yearCfgMap.get(y);
+    };
 
     const passMap = new Map();
     for (const p of passRows) {
@@ -911,7 +906,7 @@ function registerIpc(getWin, screen) {
     let cumFlex = openingFlex;
     let ytdOvertime = 0;
     for (const [date, passes] of passMap) {
-      const cfg = yearCfgMap.get(Number(date.slice(0, 4))) ?? getDefaultYearConfig();
+      const cfg = cfgFor(Number(date.slice(0, 4)));
       const settings = {
         fulldayStart: cfg.fullday_start,
         fulldayEnd: cfg.fullday_end,
@@ -930,10 +925,7 @@ function registerIpc(getWin, screen) {
   handle("year:getSummary", (_evt, year) => {
     check(v.isYear(year));
     const db = openDb();
-    const isCurrentYear = year === new Date().getFullYear();
-    const yearCfg = isCurrentYear
-      ? getOrCreateYearConfig(year)
-      : (getYearConfig(year) ?? getDefaultYearConfig());
+    const yearCfg = yearConfigFor(year);
 
     const settings = {
       fulldayStart: yearCfg.fullday_start,
@@ -1111,8 +1103,7 @@ function registerIpc(getWin, screen) {
       weeks,
       monthCumulativeFlex,
       openingFlexMinutes: openingFlex,
-      vacationDaysTotal:
-        (yearCfg.vacation_days_per_year || 25) + (yearCfg.vacation_days_carryover || 0),
+      vacationDaysTotal: yearCfg.vacation_days_per_year + yearCfg.vacation_days_carryover,
     };
   });
 
@@ -1467,10 +1458,7 @@ function registerIpc(getWin, screen) {
   handle("activity:getYear", (_, year) => {
     check(v.isYear(year));
     const db = openDb();
-    const isCurrentYear = year === new Date().getFullYear();
-    const yearCfg = isCurrentYear
-      ? getOrCreateYearConfig(year)
-      : (getYearConfig(year) ?? getDefaultYearConfig());
+    const yearCfg = yearConfigFor(year);
 
     const settings = {
       fulldayStart: yearCfg.fullday_start,
