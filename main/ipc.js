@@ -14,6 +14,7 @@ const {
   getYearConfig,
   setYearConfig,
   yearConfigFor,
+  vacationDaysUsed,
   listDayExceptions,
   upsertDayException,
   deleteDayException,
@@ -514,10 +515,30 @@ function registerIpc(getWin, screen) {
       ) &&
         optional(data.lunch_minutes, (n) => v.isIntInRange(n, 0, 480)) &&
         optional(data.vacation_days_per_year, (n) => v.isIntInRange(n, 0, 365)) &&
-        optional(data.vacation_days_carryover, (n) => v.isIntInRange(n, -365, 365))
+        optional(data.vacation_days_left, (n) => v.isIntInRange(n, -365, 730))
     );
-    setYearConfig(year, data);
+    const config = { ...data, vacation_days_carryover: null };
+    delete config.vacation_days_left;
+
+    // The user states how many days are left to take this year. Stored is the
+    // difference to the year's own days, counting the days already registered.
+    if (data.vacation_days_left != null) {
+      const perYear = data.vacation_days_per_year ?? yearConfigFor(year).vacation_days_per_year;
+      const carryover = data.vacation_days_left + vacationDaysUsed(year) - perYear;
+      check(v.isIntInRange(carryover, -365, 365));
+      config.vacation_days_carryover = carryover;
+    }
+    setYearConfig(year, config);
     return { ok: true };
+  });
+
+  // Vacation days of a year: its own, in all, registered and left to take
+  handle("vacation:getStatus", (_evt, year) => {
+    check(v.isYear(year));
+    const cfg = yearConfigFor(year);
+    const total = cfg.vacation_days_per_year + cfg.vacation_days_carryover;
+    const used = vacationDaysUsed(year);
+    return { year, perYear: cfg.vacation_days_per_year, total, used, left: total - used };
   });
 
   handle("day:get", (_evt, isoDate) => {

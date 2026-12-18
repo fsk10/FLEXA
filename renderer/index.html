@@ -520,9 +520,9 @@
             <!-- Summary cards (5) -->
             <div class="reportSummaryRow">
               <div class="statCard" id="statVacation">
-                <div class="statCardLabel">Semester kvar</div>
+                <div class="statCardLabel">Semesterdagar kvar</div>
                 <div class="statCardValue">–</div>
-                <div class="statCardSub">– av – dagar använda</div>
+                <div class="statCardSub">– av – dagar uttagna</div>
               </div>
               <div class="statCard" id="statWorkdays">
                 <div class="statCardLabel">Arbetade dagar</div>
@@ -1121,7 +1121,9 @@
               <div class="settingsGroup">
                 <div class="settingsGroupTitle">Semester</div>
                 <div class="settingsRow">
-                  <label class="settingsLabel">Dagar du får per år</label>
+                  <label class="settingsLabel" for="settingVacationDaysPerYear"
+                    >Dagar du får per år</label
+                  >
                   <input
                     type="number"
                     id="settingVacationDaysPerYear"
@@ -1132,18 +1134,23 @@
                   />
                 </div>
                 <div class="settingsRow">
-                  <label class="settingsLabel">Inrullade dagar från föregående år</label>
+                  <label class="settingsLabel" for="settingVacationLeft"
+                    >Dagar du har kvar att ta ut <span class="vacationYear"></span
+                  ></label>
                   <input
                     type="number"
-                    id="settingVacationCarryover"
-                    class="timeInput settingsTimeInput settingsReadOnly"
-                    readonly
+                    id="settingVacationLeft"
+                    class="timeInput settingsTimeInput"
+                    min="-365"
+                    max="730"
+                    step="1"
                   />
                 </div>
-                <div class="settingsRow settingsTotalRow">
-                  <label class="settingsLabel"><strong>Totalt tillgängliga i år</strong></label>
-                  <span id="settingVacationTotal" class="settingsTotal">25</span>
-                </div>
+                <p class="settingsGroupDesc">
+                  Räkna med allt du kan ta ut i år: årets dagar och sparade dagar från tidigare år.
+                  Talet minskar när du registrerar semester i kalendern.
+                </p>
+                <p id="settingVacationSummary" class="vacationSummary" aria-live="polite"></p>
               </div>
 
               <div class="settingsGroup">
@@ -1642,7 +1649,7 @@
                 <div class="settingsGroup">
                   <div class="settingsGroupTitle">Semester</div>
                   <div class="settingsRow">
-                    <label class="settingsLabel">Dagar per år</label>
+                    <label class="settingsLabel" for="frVacationDays">Dagar du får per år</label>
                     <input
                       type="number"
                       id="frVacationDays"
@@ -1653,21 +1660,23 @@
                     />
                   </div>
                   <div class="settingsRow">
-                    <label class="settingsLabel">Sparade dagar</label>
+                    <label class="settingsLabel" for="frVacationLeft"
+                      >Dagar du har kvar att ta ut <span class="vacationYear"></span
+                    ></label>
                     <input
                       type="number"
-                      id="frVacationCarryover"
+                      id="frVacationLeft"
                       class="timeInput settingsTimeInput"
                       min="0"
-                      max="365"
+                      max="730"
                       step="1"
-                      value="0"
                     />
                   </div>
                   <p class="settingsGroupDesc">
-                    Sparade dagar är dagar du samlat på dig utöver årets kvot, dvs outnyttjade dagar
-                    från förra året.
+                    Räkna med allt du kan ta ut i år: årets dagar och sparade dagar från tidigare
+                    år.
                   </p>
+                  <p id="frVacationSummary" class="vacationSummary" aria-live="polite"></p>
                 </div>
 
                 <div class="settingsGroup">

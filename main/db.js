@@ -358,39 +358,46 @@ function getYearConfig(year) {
   return dbConn.prepare("SELECT * FROM year_config WHERE year = ?").get(year) ?? null;
 }
 
-// Saved vacation days are only changed when the caller gives a number: the
-// settings page leaves them out, the welcome guide sets them.
+// What a year gets when it is stored for the first time without a value
+const YEAR_DEFAULTS = {
+  fullday_start: DEFAULTS.fulldayStart,
+  fullday_end: DEFAULTS.fulldayEnd,
+  halfday_start: DEFAULTS.halfdayStart,
+  halfday_end: DEFAULTS.halfdayEnd,
+  lunch_minutes: DEFAULTS.lunchMinutes,
+  vacation_days_per_year: DEFAULTS.vacationDaysPerYear,
+  vacation_days_carryover: 0,
+};
+
+// Stores the values given for a year. A year that already has settings keeps
+// the ones not given; a new year gets the defaults for them.
+// vacation_days_carryover is what the year has on top of its own days: saved
+// days from earlier years, or a negative number when days were taken before
+// the app was in use.
 function setYearConfig(year, data) {
-  const dbConn = openDb();
-  dbConn
+  const cols = Object.keys(YEAR_DEFAULTS);
+  const params = { year };
+  for (const col of cols) {
+    params[col] = data[col] ?? null;
+    params[`default_${col}`] = YEAR_DEFAULTS[col];
+  }
+  openDb()
     .prepare(
-      `
-        INSERT INTO year_config(
-            year, fullday_start, fullday_end, halfday_start, halfday_end,
-            lunch_minutes, vacation_days_per_year, vacation_days_carryover
-        )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(year) DO UPDATE SET
-            fullday_start          = COALESCE(excluded.fullday_start,          fullday_start),
-            fullday_end            = COALESCE(excluded.fullday_end,            fullday_end),
-            halfday_start          = COALESCE(excluded.halfday_start,          halfday_start),
-            halfday_end            = COALESCE(excluded.halfday_end,            halfday_end),
-            lunch_minutes          = COALESCE(excluded.lunch_minutes,          lunch_minutes),
-            vacation_days_per_year = COALESCE(excluded.vacation_days_per_year, vacation_days_per_year),
-            vacation_days_carryover = COALESCE(?, vacation_days_carryover)
-    `
+      `INSERT INTO year_config(year, ${cols.join(", ")})
+       VALUES (@year, ${cols.map((col) => `COALESCE(@${col}, @default_${col})`).join(", ")})
+       ON CONFLICT(year) DO UPDATE SET
+         ${cols.map((col) => `${col} = COALESCE(@${col}, ${col})`).join(", ")}`
     )
-    .run(
-      year,
-      data.fullday_start ?? DEFAULTS.fulldayStart,
-      data.fullday_end ?? DEFAULTS.fulldayEnd,
-      data.halfday_start ?? DEFAULTS.halfdayStart,
-      data.halfday_end ?? DEFAULTS.halfdayEnd,
-      data.lunch_minutes ?? DEFAULTS.lunchMinutes,
-      data.vacation_days_per_year ?? DEFAULTS.vacationDaysPerYear,
-      data.vacation_days_carryover ?? 0,
-      data.vacation_days_carryover ?? null
-    );
+    .run(params);
+}
+
+// Vacation days registered in a year, taken or planned
+function vacationDaysUsed(year) {
+  return openDb()
+    .prepare(
+      "SELECT COUNT(DISTINCT date) AS cnt FROM pass WHERE type = 'vacation' AND date >= ? AND date <= ?"
+    )
+    .get(`${year}-01-01`, `${year}-12-31`).cnt;
 }
 
 // Settings for a year that has no row of its own, as it will start out when it
@@ -402,11 +409,7 @@ function projectYearConfig(year) {
     .prepare("SELECT * FROM year_config WHERE year < ? ORDER BY year DESC LIMIT 1")
     .get(year);
   if (!base) return null;
-
-  const used = dbConn.prepare(
-    "SELECT COUNT(*) AS cnt FROM pass WHERE type = 'vacation' AND date >= ? AND date <= ?"
-  );
-  return rollYearConfig(base, year, (y) => used.get(`${y}-01-01`, `${y}-12-31`).cnt);
+  return rollYearConfig(base, year, vacationDaysUsed);
 }
 
 // Settings to calculate a year with. The current year gets a row of its own
@@ -593,6 +596,7 @@ module.exports = {
   getYearConfig,
   setYearConfig,
   yearConfigFor,
+  vacationDaysUsed,
   listDayExceptions,
   upsertDayException,
   deleteDayException,

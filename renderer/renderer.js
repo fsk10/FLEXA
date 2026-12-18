@@ -710,13 +710,13 @@ function renderReportSummaryCards() {
   const totalFlexBalance = reportRunningFlex ?? monthCumulativeFlex.at(-1);
   const totalWorkDays = totOfficeDays + totRemoteDays;
 
-  // Semester kvar
+  // Semesterdagar kvar
   const vacLeft = vacationDaysTotal - totVacationDays;
   const statVac = document.getElementById("statVacation");
   if (statVac) {
     statVac.querySelector(".statCardValue").textContent = `${vacLeft}`;
     statVac.querySelector(".statCardSub").textContent =
-      `${totVacationDays} av ${vacationDaysTotal} dagar använda`;
+      `${totVacationDays} av ${vacationDaysTotal} dagar uttagna`;
   }
 
   // Arbetade dagar
@@ -1772,27 +1772,82 @@ const settingFulldayEndEl = document.getElementById("settingFulldayEnd");
 const settingHalfdayStartEl = document.getElementById("settingHalfdayStart");
 const settingHalfdayEndEl = document.getElementById("settingHalfdayEnd");
 const settingLunchMinutesEl = document.getElementById("settingLunchMinutes");
-const settingVacationDaysPerYearEl = document.getElementById("settingVacationDaysPerYear");
-const settingVacationCarryoverEl = document.getElementById("settingVacationCarryover");
-const settingVacationTotalEl = document.getElementById("settingVacationTotal");
-
 const SETTINGS_DEFAULTS = {
   fulldayStart: "08:00",
   fulldayEnd: "16:27",
   halfdayStart: "08:00",
   halfdayEnd: "11:57",
   lunchMinutes: 30,
-  vacationDaysPerYear: 25,
-  vacationDaysCarryover: 0,
 };
 
-function updateVacationTotal() {
-  const perYear = parseInt(settingVacationDaysPerYearEl?.value || "0", 10) || 0;
-  const carryover = parseInt(settingVacationCarryoverEl?.value || "0", 10) || 0;
-  if (settingVacationTotalEl) settingVacationTotalEl.textContent = String(perYear + carryover);
+// ── Vacation days ────────────────────────────────────────────────────────────
+// The user gives two numbers: the days they get each year and the days they
+// have left to take this year, saved days included. The rest is worked out.
+
+// Says what the two numbers give next year
+function vacationSummaryText(perYear, left, year) {
+  if (!Number.isInteger(perYear) || !Number.isInteger(left)) return "";
+  const days = (n) => `${n} ${n === 1 ? "dag" : "dagar"}`;
+  return left > 0
+    ? `${year + 1} börjar du med ${left} + ${perYear} = ${days(left + perYear)} ` +
+        `om du inte tar ut fler i år.`
+    : `${year + 1} börjar du med ${days(perYear)}.`;
 }
 
-settingVacationDaysPerYearEl?.addEventListener("input", updateVacationTotal);
+// Ties a pair of vacation fields to the text under them. With stored numbers
+// (the settings page) "left to take" follows "per year" until the user types
+// a number of their own in it. The welcome guide starts empty instead and has
+// to be filled in: nobody has a number yet, and a guess is easily left as it is.
+function bindVacationFields(perYearId, leftId, summaryId, { startEmpty = false } = {}) {
+  const perYearEl = document.getElementById(perYearId);
+  const leftEl = document.getElementById(leftId);
+  const summaryEl = document.getElementById(summaryId);
+  const year = new Date().getFullYear();
+  let loaded = { perYear: 0, left: 0 };
+  let follows = true;
+
+  const number = (el) => {
+    const raw = el.value.trim();
+    return raw !== "" && Number.isInteger(Number(raw)) ? Number(raw) : null;
+  };
+  const refresh = () => {
+    summaryEl.textContent = vacationSummaryText(number(perYearEl), number(leftEl), year);
+  };
+  perYearEl.addEventListener("input", () => {
+    const perYear = number(perYearEl);
+    if (follows && perYear !== null) leftEl.value = loaded.left + perYear - loaded.perYear;
+    refresh();
+  });
+  leftEl.addEventListener("input", () => {
+    follows = false;
+    refresh();
+  });
+
+  return {
+    perYear: () => number(perYearEl),
+    left: () => number(leftEl),
+    changed: () => number(perYearEl) !== loaded.perYear || number(leftEl) !== loaded.left,
+    async load() {
+      loaded = await window.tids.getVacationStatus(year);
+      follows = !startEmpty;
+      perYearEl.value = loaded.perYear;
+      leftEl.value = startEmpty ? "" : loaded.left;
+      refresh();
+    },
+  };
+}
+
+const settingsVacation = bindVacationFields(
+  "settingVacationDaysPerYear",
+  "settingVacationLeft",
+  "settingVacationSummary"
+);
+const guideVacation = bindVacationFields("frVacationDays", "frVacationLeft", "frVacationSummary", {
+  startEmpty: true,
+});
+for (const el of document.querySelectorAll(".vacationYear")) {
+  el.textContent = String(new Date().getFullYear());
+}
 
 function getSelectedTimePickerModeFromSettingsUI() {
   return timePickerModeSelect ? timePickerModeSelect.value : null;
@@ -1822,12 +1877,11 @@ async function openSettings() {
   if (settingHalfdayStartEl) settingHalfdayStartEl.value = cfg?.halfday_start ?? d.halfdayStart;
   if (settingHalfdayEndEl) settingHalfdayEndEl.value = cfg?.halfday_end ?? d.halfdayEnd;
   if (settingLunchMinutesEl) settingLunchMinutesEl.value = cfg?.lunch_minutes ?? d.lunchMinutes;
-  if (settingVacationDaysPerYearEl)
-    settingVacationDaysPerYearEl.value = cfg?.vacation_days_per_year ?? d.vacationDaysPerYear;
-  if (settingVacationCarryoverEl)
-    settingVacationCarryoverEl.value = cfg?.vacation_days_carryover ?? d.vacationDaysCarryover;
-
-  updateVacationTotal();
+  try {
+    await settingsVacation.load();
+  } catch (err) {
+    console.warn("Could not load vacation days:", err);
+  }
   loadHolidayRules();
 
   const settingShowWeeklyEl = document.getElementById("settingShowWeekly");
@@ -3091,7 +3145,8 @@ btnSaveSettings?.addEventListener("click", async () => {
   const halfdayStart = normalizeHHMM(settingHalfdayStartEl?.value || "");
   const halfdayEnd = normalizeHHMM(settingHalfdayEndEl?.value || "");
   const lunchMinutes = parseInt(settingLunchMinutesEl?.value || "0", 10);
-  const vacationDaysPerYear = parseInt(settingVacationDaysPerYearEl?.value || "0", 10);
+  const vacationDaysPerYear = settingsVacation.perYear();
+  const vacationDaysLeft = settingsVacation.left();
 
   if (!fulldayStart || !fulldayEnd) {
     showSettingsError("Fulldag: Ange start- och sluttid i format HH:MM.");
@@ -3113,8 +3168,12 @@ btnSaveSettings?.addEventListener("click", async () => {
     showSettingsError("Lunchtid måste vara 0 eller fler minuter.");
     return;
   }
-  if (isNaN(vacationDaysPerYear) || vacationDaysPerYear < 0) {
-    showSettingsError("Semesterdagar måste vara 0 eller fler.");
+  if (vacationDaysPerYear === null || vacationDaysPerYear < 0 || vacationDaysPerYear > 365) {
+    showSettingsError("Semesterdagar per år måste vara ett heltal mellan 0 och 365.");
+    return;
+  }
+  if (vacationDaysLeft === null || vacationDaysLeft < -365 || vacationDaysLeft > 730) {
+    showSettingsError("Semesterdagar kvar att ta ut måste vara ett heltal, högst 730.");
     return;
   }
   const officeTarget = Number(document.getElementById("settingOfficeTarget")?.value || "0");
@@ -3133,6 +3192,8 @@ btnSaveSettings?.addEventListener("click", async () => {
       halfday_end: halfdayEnd,
       lunch_minutes: lunchMinutes,
       vacation_days_per_year: vacationDaysPerYear,
+      // Left out when untouched, so the stored number stays as it is
+      vacation_days_left: settingsVacation.changed() ? vacationDaysLeft : undefined,
     });
 
     await window.tids.setSetting("ui.timePickerMode", mode);
@@ -5324,21 +5385,19 @@ async function showFirstRunWizard() {
   if (!backdrop) return;
 
   // Pre-fill from stored defaults
-  const [fdStart, fdEnd, hdStart, hdEnd, lunch, vacDays] = await Promise.all([
+  const [fdStart, fdEnd, hdStart, hdEnd, lunch] = await Promise.all([
     window.tids.getSetting("defaults.fulldayStart"),
     window.tids.getSetting("defaults.fulldayEnd"),
     window.tids.getSetting("defaults.halfdayStart"),
     window.tids.getSetting("defaults.halfdayEnd"),
     window.tids.getSetting("defaults.lunchMinutes"),
-    window.tids.getSetting("defaults.vacationDaysPerYear"),
   ]);
   document.getElementById("frFulldayStart").value = fdStart ?? "08:00";
   document.getElementById("frFulldayEnd").value = fdEnd ?? "16:27";
   document.getElementById("frHalfdayStart").value = hdStart ?? "08:00";
   document.getElementById("frHalfdayEnd").value = hdEnd ?? "11:57";
   document.getElementById("frLunchMinutes").value = lunch ?? 30;
-  document.getElementById("frVacationDays").value = vacDays ?? 25;
-  document.getElementById("frVacationCarryover").value = 0;
+  await guideVacation.load();
   document.getElementById("frFlexHours").value = 0;
   document.getElementById("frFlexMinutes").value = 0;
   document.getElementById("frFlexSign").value = "1";
@@ -5386,6 +5445,8 @@ async function showFirstRunWizard() {
       errEl.textContent = msg;
       errEl.classList.remove("hidden");
     };
+    // The message goes away as soon as the user corrects something
+    document.getElementById("firstRunBackdrop").oninput = () => errEl.classList.add("hidden");
     const field = (id) => document.getElementById(id).value.trim();
     const wholeNumber = (id, min, max) => {
       const raw = field(id);
@@ -5400,7 +5461,9 @@ async function showFirstRunWizard() {
       const halfdayEnd = normalizeHHMM(field("frHalfdayEnd"));
       const lunch = wholeNumber("frLunchMinutes", 0, 480);
       const vacation = wholeNumber("frVacationDays", 0, 365);
-      const carryover = wholeNumber("frVacationCarryover", 0, 365);
+      // Empty counts as 0 in the other fields; this one has to be filled in
+      const vacationLeft =
+        field("frVacationLeft") === "" ? null : wholeNumber("frVacationLeft", 0, 730);
       const hours = wholeNumber("frFlexHours", 0, 9999);
       const mins = wholeNumber("frFlexMinutes", 0, 59);
 
@@ -5409,8 +5472,16 @@ async function showFirstRunWizard() {
       if (!halfdayStart || !halfdayEnd || halfdayStart >= halfdayEnd)
         return showError("Halvdag: ange start- och sluttid, till exempel 08:00 och 11:57.");
       if (lunch === null) return showError("Lunch: ange ett heltal mellan 0 och 480 minuter.");
-      if (vacation === null || carryover === null)
-        return showError("Semester: ange ett heltal mellan 0 och 365 dagar.");
+      if (vacation === null)
+        return showError("Semester: ange dagar per år som ett heltal mellan 0 och 365.");
+      if (vacationLeft === null) {
+        document.getElementById("frVacationLeft").focus();
+        return showError(
+          field("frVacationLeft") === ""
+            ? `Semester: ange hur många dagar du har kvar att ta ut ${new Date().getFullYear()}.`
+            : "Semester: ange dagar kvar att ta ut som ett heltal mellan 0 och 730."
+        );
+      }
       if (hours === null || mins === null)
         return showError("Flex-saldo: ange hela timmar och minuter mellan 0 och 59.");
 
@@ -5423,7 +5494,7 @@ async function showFirstRunWizard() {
           halfday_end: halfdayEnd,
           lunch_minutes: lunch,
           vacation_days_per_year: vacation,
-          vacation_days_carryover: carryover,
+          vacation_days_left: vacationLeft,
         });
         const sign = Number(document.getElementById("frFlexSign").value) < 0 ? -1 : 1;
         await window.tids.setSetting("balance.openingFlexMinutes", sign * (hours * 60 + mins));

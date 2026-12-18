@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld("tids", {
   getCumulativeFlex: (year, month) => ipcRenderer.invoke("month:getCumulativeFlex", year, month),
   getYearConfig: (year) => ipcRenderer.invoke("yearConfig:get", year),
   setYearConfig: (year, data) => ipcRenderer.invoke("yearConfig:set", year, data),
+  getVacationStatus: (year) => ipcRenderer.invoke("vacation:getStatus", year),
   getYearSummary: (year) => ipcRenderer.invoke("year:getSummary", year),
   dayExceptions: {
     list: (year) => ipcRenderer.invoke("dayException:list", year),

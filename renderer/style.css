@@ -3069,20 +3069,18 @@ select optgroup + optgroup {
   border-color: var(--border) !important;
 }
 
-.settingsTotal {
-  font-family: var(--fontMono);
-  font-weight: 600;
-  font-size: var(--fs3);
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-  min-width: 80px;
-  text-align: center;
+/* What the vacation numbers mean, worked out while the user types */
+.vacationSummary {
+  border-top: 1px solid var(--border);
+  margin: 4px 0 0;
+  padding-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
 }
 
-.settingsTotalRow {
-  border-top: 1px solid var(--border);
-  margin-top: 4px;
-  padding-top: 10px;
+.vacationSummary:empty {
+  display: none;
 }
 
 /* Workplace toggle in day modal */

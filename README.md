@@ -13,7 +13,7 @@ Du lägger in när du kom och gick, och FLEXA räknar ut:
 
 - **Flex** per dag, vecka, månad och totalt, även över årsskiften
 - **Övertid**, skild från flexen
-- **Semester** kvar, med sparade dagar från föregående år
+- **Semester** kvar, där outnyttjade dagar följer med till nästa år
 - **Frånvaro**: sjukdom, VAB, föräldraledighet och flexledighet, hel eller del av dag
 - **Kontorsnärvaro**: andel dagar på kontoret mot ett valfritt mål
 
@@ -93,7 +93,9 @@ Första gången FLEXA startar visas en guide där du anger:
 - **Ingående flexsaldo**, det saldo du har med dig in. Det går inte att ändra
   senare, så ta med det från ditt tidigare system.
 - **Arbetstider** för heldag och halvdag, och lunchens längd.
-- **Semesterdagar** per år och sparade dagar från förra året.
+- **Semesterdagar**: hur många du får per år och hur många du har kvar att ta ut
+  i år, sparade dagar inräknade. FLEXA visar direkt vad det ger nästa år. Talen
+  kan ändras senare under _Inställningar_.
 
 Har du en säkerhetskopia från FLEXA kan du i stället importera den direkt i guiden.
 
