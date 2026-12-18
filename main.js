@@ -15,6 +15,22 @@ const MAXIMIZED_KEY = "ui.windowMaximized";
 let mainWindow;
 let saveBoundsTimer = null;
 
+// Chromium's sandbox cannot start its helper processes when the program
+// itself lies on a network location, such as a home directory on a file
+// server: the GPU process fails to launch and the app exits within seconds.
+// From such a place the app runs without the operating-system sandbox. The
+// window still has no Node access and context isolation stays on. A mapped
+// drive letter resolves to its \\server\share path here.
+function runsFromNetwork() {
+  try {
+    return fs.realpathSync.native(process.execPath).startsWith("\\\\");
+  } catch {
+    return process.execPath.startsWith("\\\\");
+  }
+}
+const sandboxOff = app.isPackaged && runsFromNetwork();
+if (sandboxOff) app.commandLine.appendSwitch("no-sandbox");
+
 // The installer copies itself (about 110 MB) to %LOCALAPPDATA%\flexa-updater
 // for auto-updates FLEXA does not have, and removes it again right after. A
 // virus scanner can keep the copy locked during install, so remove anything
@@ -399,6 +415,7 @@ if (!initLocation()) {
 
   app.whenReady().then(() => {
     log.start({ userDataPath: app.getPath("userData"), appVersion: app.getVersion() });
+    if (sandboxOff) log.warn("main", "programmet körs från en nätverksplats, utan sandlåda");
     offerExistingData();
     if (!openDatabaseOrAsk()) {
       app.exit(0);

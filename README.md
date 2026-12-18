@@ -192,6 +192,12 @@ läget. Vid en ny version: packa upp den nya zip-filen och kopiera över mappen
 Finns det redan registreringar från en installerad FLEXA på datorn frågar den
 portabla versionen vid första start om de ska kopieras in.
 
+Den portabla mappen kan ligga på en nätverksenhet, till exempel i hemkatalogen.
+Chromiums sandlåda kan inte starta sina hjälpprocesser från en nätverksplats, så
+därifrån kör FLEXA utan den (version 1.0.0 avslutades direkt vid start). Övriga
+skydd gäller som vanligt, se [Säkerhet och integritet](#säkerhet-och-integritet).
+Ha inte samma portabla mapp igång på två datorer samtidigt.
+
 ### Felsökningslogg
 
 Fel och varningar sparas i `%APPDATA%\FLEXA\logs\flexa.log`. Under
@@ -216,7 +222,10 @@ som kan försvinna.
 - **Bara lokala filer.** Fönstret visar bara appens egna filer. Navigering till
   webbsidor och nya fönster är spärrade.
 - **Isolerat gränssnitt.** Gränssnittet körs i Chromiums sandlåda utan åtkomst
-  till Node.js och når databasen bara via ett begränsat IPC-gränssnitt.
+  till Node.js och når databasen bara via ett begränsat IPC-gränssnitt. Enda
+  undantaget är den portabla versionen när den ligger på en nätverksenhet:
+  sandlådan kan inte starta därifrån och är då avstängd, medan spärren mot
+  Node.js och IPC-gränssnittet gäller som vanligt.
 - **Kontrollerad indata.** Huvudprocessen kontrollerar allt som kommer från
   gränssnittet och från importfiler innan det når databasen, och läser eller
   skriver bara filer som användaren själv har valt i en fildialog. Databasen
