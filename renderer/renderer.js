@@ -5210,6 +5210,11 @@ async function init() {
     }
   });
 
+  // A reset leaves the app as at a first start. The window is loaded again so
+  // that it also behaves like one: the welcome guide comes up, the holidays
+  // are generated and theme and zoom go back to the defaults.
+  const restartAfterReset = () => window.tids.database.reloadWindow();
+
   // Settings
   document.getElementById("btnWipeSettings")?.addEventListener("click", async () => {
     if (
@@ -5223,16 +5228,8 @@ async function init() {
     )
       return;
     const result = await window.tids.dataTransfer.wipeSettings();
-    const el = document.getElementById("wipeSettingsResult");
-    if (result.ok) {
-      el.textContent = "Återställt!";
-      el.className = "ieResultMsg ieResultOk";
-      await openSettings();
-      await renderMonth();
-      clearResultLater(el, 4000);
-    } else {
-      showCopyableError(el, result.error);
-    }
+    if (result.ok) await restartAfterReset();
+    else showCopyableError(document.getElementById("wipeSettingsResult"), result.error);
   });
 
   // Factory reset, two confirmation dialogs
@@ -5257,16 +5254,8 @@ async function init() {
     )
       return;
     const result = await window.tids.dataTransfer.factoryReset();
-    const el = document.getElementById("factoryResetResult");
-    if (result.ok) {
-      el.textContent = "Återställt!";
-      el.className = "ieResultMsg ieResultOk";
-      await openSettings();
-      await renderMonth();
-      clearResultLater(el, 4000);
-    } else {
-      showCopyableError(el, result.error);
-    }
+    if (result.ok) await restartAfterReset();
+    else showCopyableError(document.getElementById("factoryResetResult"), result.error);
   });
 
   // --- First Run ---
