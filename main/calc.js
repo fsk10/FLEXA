@@ -281,9 +281,49 @@ function rollYearConfig(base, year, usedDays) {
   return cfg;
 }
 
+// FLEXA 1.0.0 gave every new year the app's default vacation days per year,
+// whatever the year before had. Given the days per year of a year and of the
+// year before it, this returns the number to put back, or null when the year
+// does not look like that fault: it has another number than the default, or
+// the year before had the default too.
+function repairedDaysPerYear(current, previous, defaultDays) {
+  if (current == null || previous == null) return null;
+  return current === defaultDays && previous !== defaultDays ? previous : null;
+}
+
+// FLEXA 1.0.0 asked for "saved days" on top of the year's own days. It came
+// out in December, and those who started with it then gave the days they had
+// left to take, so the year showed its own days on top of them. This reads
+// the saved days as the days left instead.
+// `first` is the settings of the year 1.0.0 was set up in and `next` those of
+// the year after, if 1.0.0 has rolled the days on to it. `used` is the
+// vacation days counted in the first year, `usedOld` the same the way 1.0.0
+// counted them. Returns the values to store, or null when the next year does
+// not hold what 1.0.0 rolled on to it (it has been changed since).
+function savedDaysAsDaysLeft(first, next, used, usedOld, defaultDays) {
+  const perYear = first.vacation_days_per_year;
+  const left = first.vacation_days_carryover;
+  const result = {
+    left,
+    firstCarryover: left - perYear + used,
+    nextCarryover: null,
+    nextPerYear: perYear,
+  };
+  if (!next) return result;
+
+  if (next.vacation_days_carryover !== Math.max(0, perYear + left - usedOld)) return null;
+  result.nextCarryover = left;
+  result.nextPerYear =
+    repairedDaysPerYear(next.vacation_days_per_year, perYear, defaultDays) ??
+    next.vacation_days_per_year;
+  return result;
+}
+
 module.exports = {
   computeDaySummary,
   getDayType,
+  repairedDaysPerYear,
+  savedDaysAsDaysLeft,
   rollYearConfig,
   timeToMinutes,
   endTimeToMinutes,

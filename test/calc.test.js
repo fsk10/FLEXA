@@ -6,6 +6,8 @@ const {
   timeToMinutes,
   endTimeToMinutes,
   rollYearConfig,
+  repairedDaysPerYear,
+  savedDaysAsDaysLeft,
 } = require("../main/calc");
 
 // The app's default working hours: 08:00-16:27 with 30 minutes lunch (7:57)
@@ -161,4 +163,49 @@ test("a year without settings carries on from the year before, with its unused v
   // Years in between are rolled through: 0 from 2027, then 35 unused in 2028
   assert.equal(rollYearConfig(base, 2029, usedDays).vacation_days_carryover, 35);
   assert.equal(base.vacation_days_carryover, 30);
+});
+
+test("days per year reset to the default by 1.0.0 are taken from the year before", () => {
+  assert.equal(repairedDaysPerYear(25, 35, 25), 35);
+  // Another number than the default was set by the user
+  assert.equal(repairedDaysPerYear(30, 35, 25), null);
+  // The default both years is what the user has
+  assert.equal(repairedDaysPerYear(25, 25, 25), null);
+  // A year or the year before it without settings
+  assert.equal(repairedDaysPerYear(undefined, 35, 25), null);
+  assert.equal(repairedDaysPerYear(25, undefined, 25), null);
+});
+
+const yearRow = (perYear, carryover) => ({
+  vacation_days_per_year: perYear,
+  vacation_days_carryover: carryover,
+});
+
+test("saved days from 1.0.0 become the days left to take that year", () => {
+  // 35 a year and 10 saved, nothing registered: 10 left instead of 45
+  const r = savedDaysAsDaysLeft(yearRow(35, 10), null, 0, 0, 25);
+  assert.deepEqual(r, { left: 10, firstCarryover: -25, nextCarryover: null, nextPerYear: 35 });
+  assert.equal(35 + r.firstCarryover - 0, 10);
+
+  // Days registered before the upgrade are taken as included in the number given
+  const used = savedDaysAsDaysLeft(yearRow(35, 10), null, 3, 3, 25);
+  assert.equal(35 + used.firstCarryover - 3, 10);
+
+  // No saved days: nothing is left of the year
+  assert.equal(savedDaysAsDaysLeft(yearRow(30, 0), null, 0, 0, 25).firstCarryover, -30);
+});
+
+test("the year after is put right too when 1.0.0 has rolled the days on to it", () => {
+  // 1.0.0 made the next year with 25 a year and 35 + 10 - 2 rolled on
+  const r = savedDaysAsDaysLeft(yearRow(35, 10), yearRow(25, 43), 2, 2, 25);
+  assert.deepEqual(r, { left: 10, firstCarryover: -23, nextCarryover: 10, nextPerYear: 35 });
+
+  // The user has 25 a year: nothing to repair in the days per year
+  assert.equal(savedDaysAsDaysLeft(yearRow(25, 5), yearRow(25, 30), 0, 0, 25).nextPerYear, 25);
+
+  // 1.0.0 counted every vacation pass, this version not those on free days
+  assert.equal(savedDaysAsDaysLeft(yearRow(35, 10), yearRow(25, 42), 2, 3, 25).nextCarryover, 10);
+
+  // The next year holds something else than 1.0.0 rolled on: left alone
+  assert.equal(savedDaysAsDaysLeft(yearRow(35, 10), yearRow(35, 0), 0, 0, 25), null);
 });

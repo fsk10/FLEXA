@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("tids", {
   getAppInfo: () => ipcRenderer.invoke("app:getInfo"),
+  takeNotices: () => ipcRenderer.invoke("app:takeNotices"),
   fitToScreen: (opts) => ipcRenderer.invoke("window:fitToScreen", opts),
   setZoom: (percent) => ipcRenderer.invoke("window:setZoom", percent),
   getSetting: (key) => ipcRenderer.invoke("settings:get", key),

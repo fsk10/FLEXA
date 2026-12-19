@@ -6,6 +6,7 @@ const {
   openDb,
   getDbPath,
   getNewerAppVersion,
+  takeNotices,
   inspectTarget,
   moveDatabase,
   getSetting,
@@ -230,11 +231,16 @@ function friendlyDbError(err) {
 function resetSettingsToDefaults(db) {
   const d = appConfig.defaults;
   clearLocalSettings();
-  // Which FLEXA version has used the database is not a setting of the user's
-  const newest = db.prepare("SELECT value FROM settings WHERE key = 'app.newestVersion'").get();
+  // Which FLEXA version has used the database, and which year's vacation days
+  // have been looked over, are not settings of the user's
+  const KEPT = ["app.newestVersion", "app.vacationCheckedYear"];
+  const kept = KEPT.map((key) => ({
+    key,
+    row: db.prepare("SELECT value FROM settings WHERE key = ?").get(key),
+  }));
   db.prepare("DELETE FROM settings").run();
   const ins = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)");
-  if (newest) ins.run("app.newestVersion", newest.value);
+  for (const { key, row } of kept) if (row) ins.run(key, row.value);
   ins.run("defaults.fulldayStart", JSON.stringify(d.fulldayStart));
   ins.run("defaults.fulldayEnd", JSON.stringify(d.fulldayEnd));
   ins.run("defaults.halfdayStart", JSON.stringify(d.halfdayStart));
@@ -306,6 +312,13 @@ function registerIpc(getWin, screen) {
       // Set when a newer FLEXA has used this database, see noteAppVersion
       dbNewerVersion: getNewerAppVersion(),
     };
+  });
+
+  // What happened to the vacation days when the database was opened or a new
+  // year began. Asking makes sure the current year has its settings.
+  handle("app:takeNotices", () => {
+    yearConfigFor(new Date().getFullYear());
+    return takeNotices();
   });
 
   // ── Database location ─────────────────────────────────────────────────────

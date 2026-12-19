@@ -8,7 +8,7 @@ const log = require("./log");
 const appConfig = require("./appConfig");
 const location = require("./location");
 const { isVersion, compareVersions } = require("./validate");
-const { rollYearConfig } = require("./calc");
+const { rollYearConfig, repairedDaysPerYear, savedDaysAsDaysLeft } = require("./calc");
 
 const DEFAULTS = appConfig.defaults;
 
@@ -24,9 +24,19 @@ const LOCAL_KEYS = ["ui.windowBounds", "ui.windowMaximized", "ui.zoomLevel"];
 // The newest FLEXA that has used the database is remembered in it under this key
 const NEWEST_VERSION_KEY = "app.newestVersion";
 
+// The latest year whose vacation days have been looked over, see
+// repairVacationDaysPerYear
+const VACATION_CHECKED_KEY = "app.vacationCheckedYear";
+
+// FLEXA 1.0.0 came out in December this year, see readSavedDaysAsDaysLeft
+const FIRST_RELEASE_YEAR = 2026;
+
 let db;
 // Set when the open database has been used by a newer FLEXA than this one
 let newerAppVersion = null;
+// What the window is to tell the user about changes made here on their
+// behalf. Handed over once, see takeNotices.
+const notices = [];
 
 // An error the start-up code and the move function recognise by its code
 function dbError(code, message, cause) {
@@ -104,7 +114,9 @@ function openDb() {
 
     migrate(conn);
     seedDefaults(conn);
+    readSavedDaysAsDaysLeft(conn);
     noteAppVersion(conn);
+    repairVacationDaysPerYear(conn);
     log.info(
       "db",
       current === 0 ? `ny databas skapad (schema ${SCHEMA_VERSION})` : `öppnad (schema ${current})`
@@ -155,6 +167,94 @@ function noteAppVersion(conn) {
 function getNewerAppVersion() {
   openDb();
   return newerAppVersion;
+}
+
+// FLEXA 1.0.0 asked for "saved days" on top of the year's own. Those who set
+// it up in December, when it came out, gave the days they had left to take.
+// The first time a later version opens such a database the saved days are
+// read as the days left to take that year, and the user is told.
+// A database from 1.0.0 is known by having no newest version stored, so this
+// has to run before noteAppVersion. Left alone: a database with days
+// registered before that December (there the year's days are taken from what
+// is registered), and one with later years than 1.0.0 can have made.
+function readSavedDaysAsDaysLeft(conn) {
+  const year = FIRST_RELEASE_YEAR;
+  if (conn.prepare("SELECT 1 FROM settings WHERE key = ?").get(NEWEST_VERSION_KEY)) return;
+  const rowOf = conn.prepare("SELECT * FROM year_config WHERE year = ?");
+  const first = rowOf.get(year);
+  if (!first) return;
+  if (conn.prepare("SELECT 1 FROM year_config WHERE year > ? LIMIT 1").get(year + 1)) return;
+  if (conn.prepare("SELECT 1 FROM pass WHERE date < ? LIMIT 1").get(`${year}-12-01`)) return;
+
+  const usedOld = conn
+    .prepare("SELECT COUNT(*) FROM pass WHERE type = 'vacation' AND date >= ? AND date <= ?")
+    .pluck()
+    .get(`${year}-01-01`, `${year}-12-31`);
+  const next = rowOf.get(year + 1) ?? null;
+  const change = savedDaysAsDaysLeft(
+    first,
+    next,
+    vacationDaysUsed(year, conn),
+    usedOld,
+    DEFAULTS.vacationDaysPerYear
+  );
+  if (!change) return;
+
+  const setCarryover = conn.prepare(
+    "UPDATE year_config SET vacation_days_carryover = ? WHERE year = ?"
+  );
+  conn.transaction(() => {
+    setCarryover.run(change.firstCarryover, year);
+    if (next) setCarryover.run(change.nextCarryover, year + 1);
+  })();
+  notices.push({ type: "savedDaysAsLeft", year, left: change.left, perYear: change.nextPerYear });
+  log.info("db", "sparade semesterdagar från en äldre version räknas som dagar kvar");
+}
+
+// FLEXA 1.0.0 gave every new year the app's default vacation days per year.
+// The first time each year that this version opens the database, a row for
+// the year that is already there can only have been made by such a version
+// (this one makes it later, in yearConfigFor), so its days per year are put
+// back to those of the year before. Done once per year: the year is then
+// remembered, also across a settings reset, so that a number the user sets
+// afterwards is left alone.
+function repairVacationDaysPerYear(conn) {
+  const year = new Date().getFullYear();
+  let checked = null;
+  try {
+    const row = conn.prepare("SELECT value FROM settings WHERE key = ?").get(VACATION_CHECKED_KEY);
+    checked = row ? JSON.parse(row.value) : null;
+  } catch {
+    /* unreadable value: treated as missing */
+  }
+  if (Number.isInteger(checked) && checked >= year) return;
+
+  const daysOf = conn
+    .prepare("SELECT vacation_days_per_year FROM year_config WHERE year = ?")
+    .pluck();
+  const perYear = repairedDaysPerYear(
+    daysOf.get(year),
+    daysOf.get(year - 1),
+    DEFAULTS.vacationDaysPerYear
+  );
+  if (perYear !== null) {
+    conn
+      .prepare("UPDATE year_config SET vacation_days_per_year = ? WHERE year = ?")
+      .run(perYear, year);
+    notices.push({ type: "vacationRepaired", year, perYear });
+    log.info("db", "semesterdagar per år återställda efter en äldre version");
+  }
+  conn
+    .prepare(
+      "INSERT INTO settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"
+    )
+    .run(VACATION_CHECKED_KEY, JSON.stringify(year));
+}
+
+/** The notices gathered since the last call. Each is handed over once. */
+function takeNotices() {
+  openDb();
+  return notices.splice(0);
 }
 
 function closeDb() {
@@ -400,8 +500,8 @@ const DAY_TYPE_SQL = `COALESCE(
 
 // Vacation days registered in a year, taken or planned. Vacation on a free
 // day (weekend or public holiday) takes no day and is left out.
-function vacationDaysUsed(year) {
-  return openDb()
+function vacationDaysUsed(year, conn = openDb()) {
+  return conn
     .prepare(
       `SELECT COUNT(DISTINCT p.date) AS cnt FROM pass p
        WHERE p.type = 'vacation' AND p.date >= ? AND p.date <= ?
@@ -612,6 +712,7 @@ module.exports = {
   closeDb,
   getDbPath,
   getNewerAppVersion,
+  takeNotices,
   inspectTarget,
   moveDatabase,
   copyDatabaseFile,

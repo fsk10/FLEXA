@@ -5297,7 +5297,40 @@ async function init() {
     console.warn("Could not read app info:", err);
   }
 
+  // What the main process did to the vacation days on the user's behalf
+  try {
+    for (const notice of await window.tids.takeNotices()) {
+      const text = startNoticeText(notice);
+      if (text) showToast(text, { sticky: true });
+    }
+  } catch (err) {
+    console.warn("Could not read start-up notices:", err);
+  }
+
   await showNewsIfAny(!setupDone);
+}
+
+function startNoticeText(notice) {
+  if (notice.type === "vacationRepaired") {
+    return (
+      `Semesterdagar per år för ${notice.year} har rättats till ${notice.perYear}. ` +
+      "Kontrollera under Inställningar."
+    );
+  }
+  if (notice.type === "savedDaysAsLeft") {
+    const { year, left, perYear } = notice;
+    const what =
+      year === new Date().getFullYear()
+        ? `dagar kvar att ta ut ${year}`
+        : `dagar kvar från ${year}`;
+    const days = left > 0 ? `${left} + ${perYear} = ${left + perYear}` : `${perYear}`;
+    return (
+      `Dina sparade dagar från 1.0.0 räknas nu som ${what}: ${left}. ` +
+      `${year + 1} börjar du med ${days} semesterdagar. ` +
+      "Ändra under Inställningar om det inte stämmer."
+    );
+  }
+  return "";
 }
 
 // --- Automatic holidays ---
