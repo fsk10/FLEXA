@@ -2801,8 +2801,9 @@ btnSave.addEventListener("click", async () => {
 
   // ===== SAVE =====
   try {
+    const savedDate = activeDate;
     await window.tids.saveDay({
-      date: activeDate,
+      date: savedDate,
       workplace: getWorkplace(),
       note: noteEl.value,
       passes: passesToSave,
@@ -2811,11 +2812,30 @@ btnSave.addEventListener("click", async () => {
 
     closeModal();
     await renderMonth();
+    if (passesToSave.some((p) => p.type === "vacation")) {
+      warnIfVacationOverdrawn(Number(savedDate.slice(0, 4)));
+    }
   } catch (err) {
     console.error("saveDay failed:", err);
     showModalError("Kunde inte spara. Se konsolen för detaljer.");
   }
 });
+
+// More vacation days than there are can be registered: the number of days may
+// be wrong, and then the days taken still have to go in. The user is told.
+async function warnIfVacationOverdrawn(year) {
+  try {
+    const { left } = await window.tids.getVacationStatus(year);
+    if (left >= 0) return;
+    showToast(
+      `Du har registrerat fler semesterdagar än du har kvar ${year}. ` +
+        "Kontrollera talet under Inställningar.",
+      { ms: 15000, key: "vacationOverdrawn" }
+    );
+  } catch (err) {
+    console.warn("Could not read vacation days:", err);
+  }
+}
 
 function getSelectedYearMonth() {
   return {
@@ -5262,9 +5282,7 @@ async function init() {
   // FLEXA there. The app still works; the user is told to update this one.
   try {
     const info = await window.tids.getAppInfo();
-    if (info.dbNewerVersion) {
-      showToast([notice, newerVersionText(info)].filter(Boolean).join(" "), 20000);
-    }
+    if (info.dbNewerVersion) showToast(newerVersionText(info), { ms: 20000 });
   } catch (err) {
     console.warn("Could not read app info:", err);
   }
@@ -5319,15 +5337,50 @@ function newerVersionText(info) {
   );
 }
 
-// Short notice in the corner that goes away by itself or on click
-function showToast(message, ms = 10000) {
-  const el = document.getElementById("appToast");
-  if (!el) return;
-  el.textContent = message;
-  el.classList.remove("hidden");
-  clearTimeout(el._hideTimer);
-  el._hideTimer = setTimeout(() => el.classList.add("hidden"), ms);
-  el.onclick = () => el.classList.add("hidden");
+// Notices in the corner, each in a box of its own. An ordinary one goes away
+// by itself or on click. A sticky one stays until it is clicked: it is shown
+// once, or tells of something the user has to act on. A notice with a key
+// takes the place of an earlier one with the same key.
+function showToast(message, { ms = 10000, sticky = false, key = null } = {}) {
+  const stack = document.getElementById("appToast");
+  if (!stack) return;
+  if (key) hideToast(key);
+
+  const item = document.createElement("div");
+  item.className = "appToast";
+  if (key) item.dataset.key = key;
+  const text = document.createElement("span");
+  text.textContent = message;
+  item.appendChild(text);
+
+  const close = () => {
+    item.remove();
+    stack.classList.toggle("hidden", !stack.children.length);
+  };
+  item.addEventListener("click", close);
+  if (sticky) {
+    item.classList.add("appToastSticky");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "appToastClose";
+    btn.setAttribute("aria-label", "Stäng");
+    btn.textContent = "×";
+    item.appendChild(btn);
+  } else {
+    setTimeout(close, ms);
+  }
+
+  stack.appendChild(item);
+  stack.classList.remove("hidden");
+}
+
+function hideToast(key) {
+  const stack = document.getElementById("appToast");
+  if (!stack) return;
+  for (const item of stack.querySelectorAll(".appToast")) {
+    if (item.dataset.key === key) item.remove();
+  }
+  stack.classList.toggle("hidden", !stack.children.length);
 }
 
 // --- News dialog ---
