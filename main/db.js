@@ -549,6 +549,16 @@ function yearConfigFor(year) {
     return projected ?? { ...getDefaultYearConfig(), year };
   }
 
+  // A new year has begun: the user is told what it starts with, since the
+  // row is not changed by what is registered in earlier years after this
+  if (projected) {
+    notices.push({
+      type: "newYear",
+      year,
+      perYear: projected.vacation_days_per_year,
+      saved: projected.vacation_days_carryover,
+    });
+  }
   setYearConfig(year, {
     fullday_start: projected?.fullday_start,
     fullday_end: projected?.fullday_end,

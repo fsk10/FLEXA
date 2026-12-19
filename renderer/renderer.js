@@ -5330,6 +5330,14 @@ function startNoticeText(notice) {
       "Ändra under Inställningar om det inte stämmer."
     );
   }
+  if (notice.type === "newYear") {
+    const { year, perYear, saved } = notice;
+    const days = saved > 0 ? `${saved} + ${perYear} = ${saved + perYear}` : `${perYear}`;
+    return (
+      `${year} börjar du med ${days} semesterdagar. ` +
+      "Ändra under Inställningar om det inte stämmer."
+    );
+  }
   return "";
 }
 
