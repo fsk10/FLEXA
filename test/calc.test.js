@@ -98,6 +98,23 @@ test("flex leave uses the whole day from the flex balance, vacation does not", (
   assert.equal(vacation.flexMinutes, 0);
 });
 
+test("leave counts on working days and half days, not on free days", () => {
+  const vacation = [pass("vacation", null, null)];
+  assert.equal(day(MONDAY, vacation).leaveDay, "vacation");
+  assert.equal(day(MONDAY, vacation, "halfday").leaveDay, "vacation");
+  assert.equal(day(MONDAY, [pass("flexleave", null, null)]).leaveDay, "flexleave");
+
+  // Still shown as registered, but it takes no day
+  const weekend = day(SATURDAY, vacation);
+  assert.equal(weekend.status, "vacation");
+  assert.equal(weekend.leaveDay, null);
+  assert.equal(day(MONDAY, vacation, "holiday").leaveDay, null);
+  assert.equal(day(SATURDAY, [pass("flexleave", null, null)]).leaveDay, null);
+
+  // A half day laid in on a weekend is a working day
+  assert.equal(day(SATURDAY, vacation, "halfday").leaveDay, "vacation");
+});
+
 test("sickness for the whole day is a full-day absence without flex", () => {
   const r = day(MONDAY, [pass("sick", "08:00", "16:27")]);
   assert.equal(r.status, "sick");

@@ -2589,6 +2589,13 @@ btnSave.addEventListener("click", async () => {
   // ===== Full-day typer =====
   const fullDayRow = passesAll.find((p) => FULL_DAY_TYPES.has(p.type));
 
+  // Leave takes a working day: none can be taken on a weekend or holiday
+  if (fullDayRow && currentDaySummaries[activeDate]?.dayType === "holiday") {
+    const what = fullDayRow.type === "vacation" ? "Semester" : "Flexledig";
+    showModalError(`${what} kan inte läggas på en ledig dag (helg eller helgdag).`);
+    return;
+  }
+
   let passesToSave;
   let nextDayPass = null;
 
@@ -3311,8 +3318,8 @@ function buildSummaryBoxes(daySummaries, totals, cumulativeData = null) {
   let parentalFullDays = 0,
     parentalPartialMin = 0;
   for (const s of Object.values(daySummaries)) {
-    if (s.status === "vacation") vacationDays++;
-    if (s.status === "flexleave") flexleaveDays++;
+    if (s.leaveDay === "vacation") vacationDays++;
+    if (s.leaveDay === "flexleave") flexleaveDays++;
 
     if (s.isFullDaySick) sickFullDays++;
     else if ((s.sickMinutes || 0) > 0) sickPartialMin += s.sickMinutes;
@@ -3440,8 +3447,8 @@ function renderTableSummaryPanel(daySummaries, totals, cumulativeData) {
   let parentalFullDays = 0,
     parentalPartialMin = 0;
   for (const s of Object.values(daySummaries)) {
-    if (s.status === "vacation") vacationDays++;
-    if (s.status === "flexleave") flexleaveDays++;
+    if (s.leaveDay === "vacation") vacationDays++;
+    if (s.leaveDay === "flexleave") flexleaveDays++;
     if (s.isFullDaySick) sickFullDays++;
     else if ((s.sickMinutes || 0) > 0) sickPartialMin += s.sickMinutes;
     if (s.isFullDayVab) vabFullDays++;
@@ -3829,6 +3836,9 @@ async function renderMonth() {
   const daySummaries = monthData.days || {};
   currentMonthSettings = monthData.settings || null;
   currentDaySummaries = daySummaries;
+
+  // Everything that changes days or holidays ends up here
+  refreshFreeDayLeaveNotice();
 
   // Month totals at top
   buildSummaryBoxes(monthData.days || {}, monthData.totals, cumulativeFlexResult ?? null);
@@ -5328,6 +5338,56 @@ async function autoGenerateHolidays() {
   } catch (err) {
     console.warn("Could not generate holidays automatically:", err);
   }
+}
+
+// --- Leave on free days ---
+// Vacation or flex leave on a weekend or public holiday takes no day. The day
+// editor refuses it, but a holiday may be laid in afterwards and an imported
+// file may hold such days. They are left in the calendar and not counted, and
+// the user is told which days they are: at start, and when the list changes.
+let freeDayLeaveShown = null;
+
+async function refreshFreeDayLeaveNotice() {
+  let days;
+  try {
+    days = await window.tids.listLeaveOnFreeDays();
+  } catch (err) {
+    console.warn("Could not look for leave on free days:", err);
+    return;
+  }
+  const shown = days.map((d) => `${d.date}:${d.type}`).join(",");
+  if (shown === freeDayLeaveShown) return;
+  freeDayLeaveShown = shown;
+
+  if (!days.length) hideToast("freeDayLeave");
+  else showToast(freeDayLeaveText(days), { sticky: true, key: "freeDayLeave" });
+}
+
+function freeDayLeaveText(days) {
+  const thisYear = new Date().getFullYear();
+  const dateText = (iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d} ${monthNamesSv[m - 1].toLowerCase()}${y === thisYear ? "" : ` ${y}`}`;
+  };
+  const named = days.slice(0, 3).map((d) => dateText(d.date));
+  const more = days.length - named.length;
+  if (more > 0) named.push(more === 1 ? "en dag till" : `${more} dagar till`);
+  const list =
+    named.length === 1 ? named[0] : `${named.slice(0, -1).join(", ")} och ${named.at(-1)}`;
+
+  const types = new Set(days.map((d) => d.type));
+  const what =
+    types.size > 1
+      ? "semester eller flexledighet"
+      : types.has("vacation")
+        ? "semester"
+        : "flexledighet";
+
+  return days.length === 1
+    ? `${list} har ${what} inlagd men är en ledig dag och räknas inte. ` +
+        "Öppna dagen och ta bort passet."
+    : `${list} har ${what} inlagd men är lediga dagar och räknas inte. ` +
+        "Öppna dagarna och ta bort passen.";
 }
 
 function newerVersionText(info) {

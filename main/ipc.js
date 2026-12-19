@@ -15,6 +15,7 @@ const {
   setYearConfig,
   yearConfigFor,
   vacationDaysUsed,
+  listLeaveOnFreeDays,
   listDayExceptions,
   upsertDayException,
   deleteDayException,
@@ -28,7 +29,7 @@ const {
   setActivity,
   renameProject,
 } = require("./db");
-const { computeDaySummary, timeToMinutes, endTimeToMinutes } = require("./calc");
+const { computeDaySummary, getDayType, timeToMinutes, endTimeToMinutes } = require("./calc");
 const appConfig = require("./appConfig");
 const log = require("./log");
 const location = require("./location");
@@ -541,6 +542,10 @@ function registerIpc(getWin, screen) {
     return { year, perYear: cfg.vacation_days_per_year, total, used, left: total - used };
   });
 
+  // Vacation and flex leave on a free day, this year and later: not counted,
+  // and the user is asked to remove them
+  handle("day:listLeaveOnFreeDays", () => listLeaveOnFreeDays(`${new Date().getFullYear()}-01-01`));
+
   handle("day:get", (_evt, isoDate) => {
     check(v.isDate(isoDate));
     const db = openDb();
@@ -601,6 +606,12 @@ function registerIpc(getWin, screen) {
       }
       if (cleaned.length > 1) {
         throw v.userError("Heldagspass kan inte kombineras med andra pass.");
+      }
+      // Leave takes a working day: none can be taken on a weekend or holiday
+      const exType = db.prepare("SELECT type FROM day_exception WHERE date = ?").pluck().get(date);
+      if (getDayType(date, exType ?? null) === "holiday") {
+        const what = fullDayRows[0].type === "vacation" ? "Semester" : "Flexledig";
+        throw v.userError(`${what} kan inte läggas på en ledig dag (helg eller helgdag).`);
       }
       fullDayRows[0].start_time = null;
       fullDayRows[0].end_time = null;
@@ -1042,8 +1053,8 @@ function registerIpc(getWin, screen) {
       m.sickMinutes += s.sickMinutes;
       m.parentalMinutes += s.parentalMinutes;
 
-      if (s.status === "vacation") m.vacationDays++;
-      if (s.status === "flexleave") m.flexLeaveDays++;
+      if (s.leaveDay === "vacation") m.vacationDays++;
+      if (s.leaveDay === "flexleave") m.flexLeaveDays++;
       if (s.workedMinutes > 0) m.workdays++;
 
       if (s.isFullDaySick) {

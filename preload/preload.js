@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld("tids", {
   setSetting: (key, value) => ipcRenderer.invoke("settings:set", { key, value }),
   getDay: (isoDate) => ipcRenderer.invoke("day:get", isoDate),
   saveDay: (payload) => ipcRenderer.invoke("day:save", payload),
+  listLeaveOnFreeDays: () => ipcRenderer.invoke("day:listLeaveOnFreeDays"),
   listYearsWithData: () => ipcRenderer.invoke("stats:listYearsWithData"),
   getMonthSummaries: (year, month) => ipcRenderer.invoke("month:getSummaries", year, month),
   getCumulativeFlex: (year, month) => ipcRenderer.invoke("month:getCumulativeFlex", year, month),

@@ -391,13 +391,38 @@ function setYearConfig(year, data) {
     .run(params);
 }
 
-// Vacation days registered in a year, taken or planned
+// The day type of the date of pass p, the way getDayType in calc.js gives it:
+// a holiday or half day that is laid in decides, otherwise weekends are free.
+const DAY_TYPE_SQL = `COALESCE(
+  (SELECT e.type FROM day_exception e WHERE e.date = p.date),
+  CASE WHEN strftime('%w', p.date) IN ('0', '6') THEN 'holiday' ELSE 'fullday' END
+)`;
+
+// Vacation days registered in a year, taken or planned. Vacation on a free
+// day (weekend or public holiday) takes no day and is left out.
 function vacationDaysUsed(year) {
   return openDb()
     .prepare(
-      "SELECT COUNT(DISTINCT date) AS cnt FROM pass WHERE type = 'vacation' AND date >= ? AND date <= ?"
+      `SELECT COUNT(DISTINCT p.date) AS cnt FROM pass p
+       WHERE p.type = 'vacation' AND p.date >= ? AND p.date <= ?
+         AND ${DAY_TYPE_SQL} <> 'holiday'`
     )
     .get(`${year}-01-01`, `${year}-12-31`).cnt;
+}
+
+// Vacation and flex leave lying on a free day, from the given date on. The
+// day editor refuses them, but a holiday may be laid in afterwards and an
+// imported file may hold them.
+function listLeaveOnFreeDays(fromDate) {
+  return openDb()
+    .prepare(
+      `SELECT DISTINCT p.date, p.type FROM pass p
+       WHERE p.type IN ('vacation', 'flexleave') AND p.date >= ?
+         AND ${DAY_TYPE_SQL} = 'holiday'
+       ORDER BY p.date
+       LIMIT 50`
+    )
+    .all(fromDate);
 }
 
 // Settings for a year that has no row of its own, as it will start out when it
@@ -597,6 +622,7 @@ module.exports = {
   setYearConfig,
   yearConfigFor,
   vacationDaysUsed,
+  listLeaveOnFreeDays,
   listDayExceptions,
   upsertDayException,
   deleteDayException,

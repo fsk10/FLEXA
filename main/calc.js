@@ -98,12 +98,17 @@ function computeDaySummary(isoDate, passes, exceptionType, settings) {
   // Special case: flexleave should consume expected minutes as negative flex.
   const fullDay = (passes ?? []).find((p) => FULL_DAY_TYPES.has(p.type));
   if (fullDay) {
+    // Leave on a free day (weekend or public holiday) takes no day: it is
+    // shown as registered, but leaveDay, which is what gets counted, is empty.
+    const leaveDay = dayType === "holiday" ? null : fullDay.type;
+
     if (fullDay.type === "flexleave") {
       const expected = computeExpectedWorkMinutes(dayType, settings);
       return {
         isoDate,
         dayType,
         status: "flexleave",
+        leaveDay,
         expectedWorkMinutes: expected,
         workMinutes: 0,
         overtimeMinutes: 0,
@@ -124,6 +129,7 @@ function computeDaySummary(isoDate, passes, exceptionType, settings) {
       isoDate,
       dayType,
       status: fullDay.type, // "vacation"
+      leaveDay,
       expectedWorkMinutes: 0,
       workMinutes: 0,
       overtimeMinutes: 0,
@@ -277,6 +283,7 @@ function rollYearConfig(base, year, usedDays) {
 
 module.exports = {
   computeDaySummary,
+  getDayType,
   rollYearConfig,
   timeToMinutes,
   endTimeToMinutes,
