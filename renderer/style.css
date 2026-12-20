@@ -4153,6 +4153,10 @@ select optgroup + optgroup {
   word-break: break-all;
 }
 
+.aboutReleasesRow {
+  margin-bottom: 16px;
+}
+
 .aboutDbMove {
   margin-top: 14px;
 }

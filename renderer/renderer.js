@@ -518,10 +518,36 @@ const DEFAULT_FULLDAY_END = "16:27";
 const DEFAULT_HALFDAY_END = "11:57";
 
 // --- Versionshistorik ---
-// Shown under Inställningar, Om appen, newest version first. An entry is either
-// a plain string, shown without a label, or { type, text } where type is "new",
-// "change" or "fix".
+// Shown under Inställningar, Om appen, newest version first. Only what a user
+// notices most goes here; the full list of changes is in the release notes on
+// GitHub. An entry is either a plain string, shown without a label, or
+// { type, text } where type is "new", "change" or "fix". Within a version the
+// entries are shown grouped by type, in the order below.
+const CHANGELOG_ORDER = { new: 0, fix: 1, change: 2 };
 const CHANGELOG = [
+  {
+    version: "1.1.0",
+    date: "2026-12-20",
+    entries: [
+      {
+        type: "new",
+        text: "Databasen kan läggas i en egen mapp, till exempel hemkatalogen eller OneDrive, och användas från flera datorer",
+      },
+      {
+        type: "fix",
+        text: "Semesterdagarna räknas rätt över årsskiftet: dagar per år behålls och dagar du har kvar följer med",
+      },
+      {
+        type: "change",
+        text: "Semester anges som dagar per år och dagar kvar att ta ut i år, och kan ändras i Inställningar",
+      },
+      {
+        type: "change",
+        text: "Semester och flexledighet kan inte läggas på en helg eller helgdag",
+      },
+      { type: "change", text: "Fönstrets storlek, plats och zoom sparas per dator" },
+    ],
+  },
   {
     version: "1.0.0",
     date: "2026-12-10",
@@ -4957,7 +4983,8 @@ async function init() {
                 <span class="changelogDate">${rel.date}</span>
               </div>
               <ul class="changelogList">
-                ${rel.entries
+                ${[...rel.entries]
+                  .sort((a, b) => (CHANGELOG_ORDER[a.type] ?? 0) - (CHANGELOG_ORDER[b.type] ?? 0))
                   .map((e) => {
                     // Plain strings get no label
                     if (typeof e === "string") {
@@ -5038,16 +5065,21 @@ async function init() {
       )
     );
 
-  document.getElementById("btnCopyDbPath")?.addEventListener("click", () => {
-    const path = document.getElementById("aboutDbPath")?.textContent ?? "";
-    window.tids.writeClipboard(path);
-    const btn = document.getElementById("btnCopyDbPath");
-    const orig = btn.textContent;
-    btn.textContent = "Kopierat!";
-    setTimeout(() => {
-      btn.textContent = orig;
-    }, 1500);
-  });
+  // A "Kopiera" button puts the text of another element on the clipboard. The
+  // address to the releases is copied, not opened: the window never leaves the app.
+  const wireCopyButton = (buttonId, sourceId) => {
+    const btn = document.getElementById(buttonId);
+    btn?.addEventListener("click", () => {
+      window.tids.writeClipboard(document.getElementById(sourceId)?.textContent ?? "");
+      const orig = btn.textContent;
+      btn.textContent = "Kopierat!";
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1500);
+    });
+  };
+  wireCopyButton("btnCopyDbPath", "aboutDbPath");
+  wireCopyButton("btnCopyReleasesUrl", "aboutReleasesUrl");
 
   // Hook: load holidays when the holidays section is activated
   settingsPage?.querySelectorAll(".settingsNavItem").forEach((btn) => {

@@ -13,7 +13,7 @@ Du lägger in när du kom och gick, och FLEXA räknar ut:
 
 - **Flex** per dag, vecka, månad och totalt, även över årsskiften
 - **Övertid**, skild från flexen
-- **Semester** kvar, där outnyttjade dagar följer med till nästa år
+- **Semesterdagar** kvar, där outnyttjade dagar följer med till nästa år
 - **Frånvaro**: sjukdom, VAB, föräldraledighet och flexledighet, hel eller del av dag
 - **Kontorsnärvaro**: andel dagar på kontoret mot ett valfritt mål
 
@@ -111,8 +111,10 @@ lunchpass om lunchen var längre eller kortare.
 **Övertid.** Välj typen _Övertid_ för passet. Tid utanför ordinarie arbetstid
 räknas som övertid, tid inom den som vanlig arbetstid.
 
-**Frånvaro.** Semester och flexledighet gäller hela dagen. Sjukdom, VAB och
-föräldraledighet anges med tider och kan gälla hela eller del av dagen.
+**Frånvaro.** Semester och flexledighet gäller hela dagen och kan bara läggas på
+arbetsdagar och halvdagar, inte på helger och helgdagar. En halvdag räknas som
+en hel semesterdag. Sjukdom, VAB och föräldraledighet anges med tider och kan
+gälla hela eller del av dagen.
 
 **Pass över midnatt.** Skriv till exempel 22:00 till 02:00. Passet delas vid
 midnatt och resten läggs på nästa dag. Sluttiden 00:00 betyder dygnets slut.
